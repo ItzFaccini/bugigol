@@ -1,6 +1,6 @@
 /* Peteleco FC: física e regras, sem nada de tela.
    Só usa + - * / e raiz quadrada na simulação, para dar o mesmo resultado em qualquer aparelho. */
-const W=1100,H=660,DT=1/120,MAXV=1350,MAXT=6,BR=17,CR=46,AIM=240;
+const W=1200,H=720,DT=1/120,MAXV=1350,MAXT=6,BR=17,CR=46,AIM=240;
 const CORNERS=[[0,0],[W,0],[0,H],[W,H]];
 // r raio, m massa, v velocidade máxima, e quique, wl quique na borda, a meio lado (só o Gelo), h altura
 const TYPES={
@@ -109,7 +109,7 @@ function step(w){ // devolve o time que marcou, ou -1
 }
 const ended=w=>w.t>=MAXT||w.t>=w.min&&still(w.b);
 function simulate(g,aims,use){const w=newWorld(g,aims,use);let r=-1;while(r<0&&!ended(w))r=step(w);return {w,g:r}}
-const goalHalf=r=>100+(r>20?(r-20)*28:0);
+const goalHalf=r=>108+(r>20?(r-20)*28:0);
 function clampAim(dx,dy){const d=Math.sqrt(dx*dx+dy*dy);return d>AIM?[dx/d*AIM,dy/d*AIM]:[dx,dy]}
 function dropItem(g,rnd=Math.random){ // um poder a cada 3 rodadas, sempre na linha do meio, à mesma distância dos dois times
   if(g.round%3||g.items.length>1)return;

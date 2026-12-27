@@ -59,8 +59,8 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:6px}legend{font-weight:600
 </div></div></main>
 <footer><span id="msg"></span><div id="chips"><button id="p0"></button><button id="p1"></button></div><div><button id="quit">Sair</button><button id="undo">Voltar atrás</button><button id="clear">Limpar</button><button class="main" id="ok">Confirmar</button></div></footer>
 
-<script src="regras.js?v=4"></script>
-<script src="online.js?v=4"></script>
+<script src="regras.js?v=5"></script>
+<script src="online.js?v=5"></script>
 <script>
 {
 const $=i=>document.getElementById(i),cv=$('cv'),wrap=$('wrap');
@@ -401,7 +401,7 @@ function effects(list,now){ // no chão, antes dos bonecos
     if(f.k==='ima'){const o=bodies[f.i];for(const u of [0,.33,.66]){const m=1-((now/1400+u)%1);line(ring(o.x,o.y,o.r+10+m*150),`rgba(214,47,28,${.55*(1-m)+.1})`,4)}}
     if(f.k==='fer'&&!anim)line(ring(bodies[f.i].x,bodies[f.i].y,bodies[f.i].r*1.4+6),'#b3204f',5);
     if(f.k==='ven'){
-      const L=1300,at=(a,v)=>[f.x+f.dx*a-f.dy*v,f.y+f.dy*a+f.dx*v];
+      const L=1500,at=(a,v)=>[f.x+f.dx*a-f.dy*v,f.y+f.dy*a+f.dx*v];
       if(!anim||anim.w.t<TV){
         c.save();path(rect(0,0,W,H));c.clip(); // o vento não passa da borda da mesa
         fill([at(0,-VEN),at(L,-VEN),at(L,VEN),at(0,VEN)],'#2f86c93d');
