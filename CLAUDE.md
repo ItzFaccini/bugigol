@@ -8,5 +8,7 @@
 - A mira é de puxar para trás, com no máximo 70 px, e encolhe perto da borda da tela.
 - Nada de nomes, arte ou textos do Bobble League.
 - Online: cada aparelho calcula a rodada sozinho. Toda jogada, inclusive a própria, passa por `fillPlan`, senão um arredondamento minúsculo faz os dois lados divergirem. `mark` detecta a divergência.
+- Poder escolhido fica à mostra para o adversário na hora (`poder/` na sala) por pelo menos 4 segundos, e quem recebe ganha no mínimo 5 para reagir. Dá para voltar atrás só enquanto o outro não confirmou.
+- `PACE` muda só o ritmo da animação. Mudou `regras.js` ou `online.js`? Aumente o `?v=` no `index.html`, para ninguém jogar com versão velha.
 - Mudou `database.rules.json`? Rode `testes/seguranca.js`. Mudou o fluxo online? Rode os bots com pelo menos quatro partidas.
 - `banco_simulado.js` precisa de `firebase-server` com `firebase@7`, instalados fora do projeto.

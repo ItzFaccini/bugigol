@@ -57,10 +57,10 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:6px}legend{font-weight:600
 <main id="wrap"><canvas id="cv" aria-label="Campo de jogo: puxe uma peça para trás para mirar"></canvas>
 <div id="over" class="solid"><div id="card" role="dialog" aria-live="polite">
 </div></div></main>
-<footer><span id="msg"></span><div id="chips"><button id="p0"></button><button id="p1"></button></div><div><button id="quit">Sair</button><button id="clear">Limpar</button><button class="main" id="ok">Confirmar</button></div></footer>
+<footer><span id="msg"></span><div id="chips"><button id="p0"></button><button id="p1"></button></div><div><button id="quit">Sair</button><button id="undo">Voltar atrás</button><button id="clear">Limpar</button><button class="main" id="ok">Confirmar</button></div></footer>
 
-<script src="regras.js"></script>
-<script src="online.js"></script>
+<script src="regras.js?v=4"></script>
+<script src="online.js?v=4"></script>
 <script>
 {
 const $=i=>document.getElementById(i),cv=$('cv'),wrap=$('wrap');
@@ -70,6 +70,7 @@ const SAVE='peteleco-times',S={team:[['sal','tpa','gel','man'],['sal','tpa','gel
 try{const o=JSON.parse(localStorage.getItem(SAVE));if(o&&o.team.every(t=>t.length===4&&t.every(k=>TYPES[k])&&okTeam(t))&&o.form.every(f=>FORMS[f])&&LEVEL[o.level])Object.assign(S,o)}catch{}
 const keep=()=>{try{localStorage.setItem(SAVE,JSON.stringify(S))}catch{}};
 let G=null,bodies=kickoff(S.team,S.form),anim=null,deadline=0,drag=null,sel=-1,pick=null,note='',view={s:1};
+const PACE=.8; // velocidade em que a jogada é mostrada; não muda a física
 const blank=()=>Array(9).fill(null);
 const phone=()=>matchMedia('(pointer:coarse)').matches&&innerWidth<=600&&innerWidth<innerHeight;
 let rot=false,VW=innerWidth,VH=innerHeight; // rot: partida deitada numa tela em pé; VW e VH já contam com isso
@@ -117,34 +118,38 @@ function hud(){
   layout();
   document.querySelector('footer').hidden=!G;$('s0').textContent=G?G.score[0]:0;$('s1').textContent=G?G.score[1]:0;
   $('round').textContent=!G?'Etapa 3':G.round>20?`Gol de ouro ${G.round-20} de 5`:`Rodada ${G.round} de 20`;if(!G)$('clock').textContent='';
-  $('quit').hidden=!(G&&G.net&&G.phase==='wait');const p=!!G&&G.phase==='plan',u=p&&G.use[G.turn];$('ok').hidden=$('clear').hidden=$('chips').hidden=!p;
+  share();const back=canUndo();$('undo').hidden=!back;$('quit').hidden=!(G&&G.net&&G.phase==='wait')||back&&!away();const foe=G&&(G.phase==='plan'||G.phase==='wait')&&G.use[1-G.turn],hint=foe?`${NAME[1-G.turn]} vai usar ${POW[foe.k].nome}! `:'';const p=!!G&&G.phase==='plan',u=p&&G.use[G.turn];$('ok').hidden=$('clear').hidden=$('chips').hidden=!p;
   if(p)[0,1].forEach(j=>{const k=G.inv[G.turn][j],b=$('p'+j);b.className=k?(pick===j||u&&u.slot===j?'has on':'has'):'';b.disabled=!k;
     b.setAttribute('aria-label',k?POW[k].nome:'Espaço para poder');b.title=k?POW[k].nome:'';b.innerHTML=k?`<canvas data-p="${k}"></canvas>`:''});
   if(p)pics();
-  $('msg').textContent=p?pick!==null?`${POW[G.inv[G.turn][pick]].nome}: ${POW[G.inv[G.turn][pick]].como}`:u?`${POW[u.k].nome} pronto. Agora mire os bonecos`:G.net?`Você é o ${NAME[G.turn]}: puxe para trás`:`${NAME[G.turn]}: puxe para trás`:!G?'':G.phase==='wait'?away()?'Adversário sem conexão. Esperando ele voltar...':'Esperando o adversário...':G.phase==='think'?'Computador pensando...':G.phase==='play'?note||'Valendo!':'';
+  $('msg').textContent=p?pick!==null?`${POW[G.inv[G.turn][pick]].nome}: ${POW[G.inv[G.turn][pick]].como}`:u?`${hint}${POW[u.k].nome} pronto. Mire os bonecos`:hint?`${hint}Puxe para trás`:G.net?`Você é o ${NAME[G.turn]}: puxe para trás`:`${NAME[G.turn]}: puxe para trás`:!G?'':G.phase==='wait'?away()?'Adversário sem conexão. Esperando ele voltar...':hint?`${hint}${back?'Quer mudar a jogada?':'Esperando...'}`:holding?'Mostrando seu poder ao adversário...':'Esperando o adversário...':G.phase==='think'?'Computador pensando...':G.phase==='play'?note||'Valendo!':'';
 }
 function begin(solo){
   const team=S.team.map(t=>[...t]),form=[...S.form];if(solo){team[1]=randomTeam();form[1]=Object.keys(FORMS)[Math.floor(Math.random()*3)]}
   G={v:5,solo,level:S.level,timed:S.timed,team,form,score:[0,0],round:1,turn:0,phase:'',b:kickoff(team,form),items:[],inv:[[],[]],aims:blank(),use:[null,null]};openRound();
 }
-function deal(){dropItem(G,G.net?seeded(G.seed+G.round*7919):undefined);bodies=copy(G.b);G.aims=blank();G.use=[null,null];note=''}
+function deal(){dropItem(G,G.net?seeded(G.seed+G.round*7919):undefined);bodies=copy(G.b);G.aims=blank();G.use=[null,null];note='';shown='';shownAt=0}
 function openRound(){
   deal();if(G.net){G.first=G.net.me;return plan(G.net.me)}
   G.first=G.solo?0:(G.round+1)%2; // quem planejou por último começa: só uma troca de mãos por rodada
   G.round===1&&!G.solo?pass(G.first):plan(G.first);
 }
-function pass(t){
+function pass(t,first){
   G.phase='pass';G.turn=t;hud();$('clock').textContent='';
-  show(`<h2>Vez do ${NAME[t]}</h2><p>Passe o aparelho. O outro jogador não deve olhar a tela.</p>`,[['Estou pronto',()=>plan(t)]],true);
+  show(`<h2>Vez do ${NAME[t]}</h2><p>Passe o aparelho. O outro jogador não deve olhar a tela.</p>`,[['Estou pronto',()=>plan(t)],...(first&&(!deadline||deadline>performance.now())?[[`${NAME[1-t]} quer mudar a jogada`,()=>replan(1-t)]]:[])],true);
 }
 // com poder na mão há mais uma decisão: 5 segundos extras
-function plan(t){sel=-1;pick=null;drag=null;G.phase='plan';G.turn=t;$('over').hidden=true;deadline=G.timed?performance.now()+15000+(G.inv[t].length?5000:0):0;if(!deadline)$('clock').textContent='';hud()}
+function plan(t){sel=-1;pick=null;drag=null;G.phase='plan';G.turn=t;$('over').hidden=true;deadline=G.timed?performance.now()+15000+(G.inv[t].length?5000:0):0;if(!deadline)$('clock').textContent='';if(G.net)readFoe();if(G.solo)think();hud()}
+function replan(t){sel=-1;pick=null;drag=null;G.phase='plan';G.turn=t;$('over').hidden=true;hud()} // volta para a mira com o tempo que restava
+function think(){ // o computador decide no começo da rodada, sem ver a sua mira, e o poder dele fica à mostra
+  const g=G,n=G.round;setTimeout(()=>{if(G===g&&g.round===n&&g.phase==='plan'&&!drag){g.bot={n,m:botPlan(g,1,g.level)};g.use[1]=g.bot.m.use;hud()}},350);
+}
 function confirmPlan(){
   if(!G||G.phase!=='plan')return;drag=null;sel=-1;pick=null;
   if(G.net)return sendPlan();
-  if(!G.solo)return G.turn===G.first?pass(1-G.first):play();
+  if(!G.solo)return G.turn===G.first?pass(1-G.first,true):play();
   G.phase='think';$('clock').textContent='';hud();const g=G;
-  setTimeout(()=>{if(G!==g)return;const m=botPlan(G,1,G.level);for(let i=4;i<8;i++)G.aims[i]=m.a[i];G.use[1]=m.use;play()},40);
+  setTimeout(()=>{if(G!==g)return;const m=G.bot?.n===G.round?G.bot.m:botPlan(G,1,G.level);for(let i=4;i<8;i++)G.aims[i]=m.a[i];G.use[1]=m.use;play()},40);
 }
 function play(){G.phase='play';$('over').hidden=true;$('clock').textContent='';note='';hud();run(false)}
 function run(replay){const w=newWorld(G,G.aims,G.use);bodies=w.b;anim={w,wait:.8,acc:0,go:false,replay,had:w.inv.map(v=>v.length)}}
@@ -220,15 +225,35 @@ function onRoom(d){
     if(v[0]&&v[1]){startNet(G.net.me,G.net.j+1);return openRound()}
     if(v[1-G.net.me]&&$('rv')===null)$('card').querySelector('p').insertAdjacentHTML('afterend','<p id="rv"><b>O adversário quer revanche!</b></p>');
   }
-  if(G.phase==='wait'){hud();meet()}
+  if(G.phase==='plan'||G.phase==='wait')readFoe();if(G.phase==='plan'&&!drag)hud();if(G.phase==='wait'){hud();meet()}
 }
 function askRematch(){Online.rematch(G.net.j+1,G.net.me).catch(()=>{});$('c0').textContent='Esperando o adversário...';$('c0').disabled=true}
 function quit(){Online.leave();saveRoom('');menu()}
+let shown='',shownAt=0,holding=0; // poder que o adversário já está vendo e desde quando
+function share(){
+  if(!G||!G.net||G.phase!=='plan'||drag?.at)return;
+  const u=G.use[G.net.me],t=u?JSON.stringify(u):'';if(t===shown)return;
+  shown=t;shownAt=u?performance.now():0;Online.showPower(G.net.me,JSON.stringify({r:turnKey(),u:u||null})).catch(e=>console.warn(e));
+}
+function readFoe(){ // poder do adversário nesta rodada; se apareceu agora, garante 5 segundos para reagir
+  const t=1-G.net.me;let q=null;try{q=JSON.parse(R.poder?.[t]||'null')}catch{}
+  const u=q&&q.r===turnKey()?cleanPlan({u:q.u},t).u:null;if(JSON.stringify(u)===JSON.stringify(G.use[t]))return;
+  G.use[t]=u;if(u&&deadline)deadline=Math.max(deadline,performance.now()+5000);
+}
+const canUndo=()=>!!G&&!!G.net&&G.phase==='wait'&&!G.undoing&&!(R?.pronto?.[turnKey()]?.[1-G.net.me])&&(!deadline||deadline>performance.now());
+async function undo(){
+  if(!canUndo())return;const g=G,k=turnKey(),m=g.net.me;
+  if(holding){clearTimeout(holding);holding=0;return replan(m)}
+  g.undoing=true;hud();
+  try{await Online.undo(k,m);g.undoing=false;if(G===g&&turnKey()===k&&g.phase==='wait')replan(m)}
+  catch(e){g.undoing=false;if(G===g&&g.phase==='wait'){hud();meet()}} // o outro confirmou antes: a rodada segue
+}
 function sendPlan(){
-  const m=G.net.me;G.phase='wait';$('clock').textContent='';hud();
-  const p={a:G.aims.slice(m*4,m*4+4),u:G.use[m]};
-  Online.send(turnKey(),m,p,mark(G)).catch(e=>console.warn(e));
-  fillPlan(JSON.parse(JSON.stringify(p)),m); // passa pela mesma limpeza que o outro lado faz, para a conta ser idêntica
+  const g=G,m=g.net.me,k=turnKey(),p={a:g.aims.slice(m*4,m*4+4),u:g.use[m]};
+  share();g.phase='wait';fillPlan(JSON.parse(JSON.stringify(p)),m); // passa pela mesma limpeza que o outro lado faz, para a conta ser idêntica
+  const go=()=>{holding=0;if(G!==g||g.phase!=='wait')return;Online.send(k,m,p,mark(g)).catch(e=>console.warn(e));hud()};
+  const left=p.u?4000-(performance.now()-shownAt):0; // o poder fica pelo menos 4 segundos à vista antes de valer
+  clearTimeout(holding);holding=left>0?setTimeout(go,left):0;hud();if(!holding)go();
 }
 function cleanPlan(p,t){ // só aceita o que uma jogada de verdade poderia ter
   const n=Number.isFinite,a=Array.from({length:4},(_,i)=>{const q=p.a?.[i];return q&&n(q[0])&&n(q[1])?clampAim(q[0],q[1]):null}),u=p.u;
@@ -236,7 +261,8 @@ function cleanPlan(p,t){ // só aceita o que uma jogada de verdade poderia ter
   return {a,u:ok?u:null};
 }
 function fillPlan(p,t){const q=cleanPlan(p,t);q.a.forEach((v,i)=>G.aims[t*4+i]=v);G.use[t]=q.u}
-async function meet(){ // os dois confirmaram: busca a jogada do outro e solta a rodada
+async function meet(){
+  if(G.undoing)return; // os dois confirmaram: busca a jogada do outro e solta a rodada
   const g=G,k=turnKey(),q=R.pronto&&R.pronto[k];if(!q||!q[0]||!q[1]||g.net.got===k)return;g.net.got=k;
   if(q[0]!==q[1])return show('<h2>Os aparelhos se desencontraram</h2><p>As posições dos bonecos ficaram diferentes nos dois lados, então a partida parou aqui.</p>',[['Voltar ao início',quit]],true);
   try{const p=await Online.plan(k,1-g.net.me);if(G!==g)return;fillPlan(p,1-g.net.me);play()}catch(e){console.warn(e);g.net.got='';setTimeout(()=>G===g&&g.phase==='wait'&&meet(),1500)}
@@ -370,11 +396,12 @@ function pics(){ // retratos dos bonecos e ícones nos botões e na ajuda
 }
 function effects(list,now){ // no chão, antes dos bonecos
   for(const f of list){
-    if(f.k==='mel'){fill(ring(f.x,f.y,MEL).map(([a,b],i)=>{const m=1+.07*Math.sin(i*Math.PI*.3);return [f.x+(a-f.x)*m,f.y+(b-f.y)*m]}),'#e59a12d9');line(ring(f.x,f.y,MEL-6),'#ffd36b',4);fill(ring(f.x-26,f.y-24,11,14),'#ffe9b8')}
+    const own=COL[Math.max(0,G.use.indexOf(f))];
+    if(f.k==='mel'){fill(ring(f.x,f.y,MEL).map(([a,b],i)=>{const m=1+.07*Math.sin(i*Math.PI*.3);return [f.x+(a-f.x)*m,f.y+(b-f.y)*m]}),'#e59a12d9');line(ring(f.x,f.y,MEL-3),own,6);fill(ring(f.x-26,f.y-24,11,14),'#ffe9b8')}
     if(f.k==='ima'){const o=bodies[f.i];for(const u of [0,.33,.66]){const m=1-((now/1400+u)%1);line(ring(o.x,o.y,o.r+10+m*150),`rgba(214,47,28,${.55*(1-m)+.1})`,4)}}
     if(f.k==='fer'&&!anim)line(ring(bodies[f.i].x,bodies[f.i].y,bodies[f.i].r*1.4+6),'#b3204f',5);
     if(f.k==='ven'){
-      const L=1200,at=(a,v)=>[f.x+f.dx*a-f.dy*v,f.y+f.dy*a+f.dx*v];
+      const L=1300,at=(a,v)=>[f.x+f.dx*a-f.dy*v,f.y+f.dy*a+f.dx*v];
       if(!anim||anim.w.t<TV){
         c.save();path(rect(0,0,W,H));c.clip(); // o vento não passa da borda da mesa
         fill([at(0,-VEN),at(L,-VEN),at(L,VEN),at(0,VEN)],'#2f86c93d');
@@ -383,7 +410,7 @@ function effects(list,now){ // no chão, antes dos bonecos
         c.restore();
       }
       fill(ring(f.x+5,f.y+5,28,24),'#14213d33');
-      const [x,y,k]=view.pr(f.x,f.y,28);icon('ven',x,y,29*k);
+      const [x,y,k]=view.pr(f.x,f.y,28);line(ring(f.x,f.y,36),own,6);icon('ven',x,y,29*k);
     }
   }
 }
@@ -406,7 +433,7 @@ function draw(now=performance.now()){
   rails(half,false);WEDGE.forEach(q=>prism(q,0,16,'#153f86','#3f78d6'));
   goal(1,half,true);goal(0,half,true);
   const plan=G&&G.phase==='plan',rev=anim&&!anim.go,ball=bodies[8];
-  effects(anim?anim.w.fx:plan&&G.use[G.turn]?[G.use[G.turn]]:[],now);
+  effects(anim?anim.w.fx:G&&(plan||G.phase==='wait')?G.use.filter(Boolean):[],now);
   // sombras, bonecos de trás para a frente, poderes soltos e bola
   const items=anim?anim.w.items:G?(G.phase==='done'?G.end.items:G.items):[];
   for(const o of items)fill(ring(o.x+5,o.y+5,20,24),'#14213d33');
@@ -429,6 +456,9 @@ function arrow(o,[ax,ay]){
 let prev=0;
 function frame(now){
   const dt=Math.min(.05,(now-prev)/1000);prev=now;
+  if(G&&G.net&&G.phase==='wait'&&deadline){
+    const left=Math.ceil((deadline-now)/1000);$('clock').textContent=left>0?left:'';if(left<=0&&!$('undo').hidden)hud();
+  }
   if(G&&G.phase==='plan'&&deadline){
     const left=Math.ceil((deadline-now)/1000);$('clock').textContent=Math.max(0,left);$('clock').className=left<=5?'low':'';
     if(left<=0)confirmPlan();
@@ -437,7 +467,7 @@ function frame(now){
     const w=anim.w;
     if(!anim.go){anim.wait-=dt;if(anim.wait<=0)anim.go=true}
     else{
-      let g=-1;anim.acc+=dt*(anim.replay?.5:1);
+      let g=-1;anim.acc+=dt*(anim.replay?.45:PACE);
       while(anim.acc>=DT&&g<0&&!ended(w)){g=step(w);anim.acc-=DT}
       if(!anim.replay)[0,1].forEach(t=>{if(w.inv[t].length>anim.had[t]){anim.had[t]=w.inv[t].length;note=`${NAME[t]} pegou ${POW[w.inv[t].at(-1)].nome}!`;hud()}});
       if(g>=0||ended(w))finish(g);
@@ -490,7 +520,7 @@ function target(x,y,i){ // escolhe onde o poder age
 [0,1].forEach(j=>$('p'+j).onclick=()=>{ // toca para usar, toca de novo para desistir
   const u=G.use[G.turn],on=pick===j||u&&u.slot===j;G.use[G.turn]=null;pick=on?null:j;hud();
 });
-$('ok').onclick=confirmPlan;$('quit').onclick=quit;
+$('ok').onclick=confirmPlan;$('quit').onclick=quit;$('undo').onclick=undo;
 $('clear').onclick=()=>{G.aims=G.aims.map((a,i)=>bodies[i].t===G.turn?null:a);G.use[G.turn]=null;pick=null;hud()};
 const ro=new ResizeObserver(()=>{fit();draw()});ro.observe(wrap);
 /* guarda a partida se a página for atualizada */

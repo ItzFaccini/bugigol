@@ -43,8 +43,10 @@ const Online=(()=>{
   }
   const unwatch=()=>{stop.forEach(f=>f());stop=[]};
   const send=(key,t,plan,mark)=>db.ref().update({[`salas/${code}/pronto/${key}/${t}`]:mark,[`jogadas/${code}/${key}/${t}`]:JSON.stringify(plan)});
+  const undo=(key,t)=>db.ref().update({[`salas/${code}/pronto/${key}/${t}`]:null,[`jogadas/${code}/${key}/${t}`]:null}); // o banco recusa se o outro já confirmou
+  const showPower=(t,txt)=>db.ref(`salas/${code}/poder/${t}`).set(txt);
   const plan=async(key,t)=>JSON.parse(await read(`jogadas/${code}/${key}/${t}`));
   const rematch=(j,t)=>db.ref(`salas/${code}/rev/${j}/${t}`).set(true);
   function leave(){const c=code;unwatch();code='';if(c&&db)return db.ref().update({[`salas/${c}`]:null,[`jogadas/${c}`]:null}).catch(()=>{})}
-  return {create,join,watch,unwatch,send,plan,rematch,leave,room:c=>read(`salas/${c}`)};
+  return {create,join,watch,unwatch,send,undo,showPower,plan,rematch,leave,room:c=>read(`salas/${c}`)};
 })();

@@ -1,6 +1,6 @@
 /* Peteleco FC: física e regras, sem nada de tela.
    Só usa + - * / e raiz quadrada na simulação, para dar o mesmo resultado em qualquer aparelho. */
-const W=1000,H=600,DT=1/120,MAXV=1350,MAXT=6,BR=17,CR=46,AIM=240;
+const W=1100,H=660,DT=1/120,MAXV=1350,MAXT=6,BR=17,CR=46,AIM=240;
 const CORNERS=[[0,0],[W,0],[0,H],[W,H]];
 // r raio, m massa, v velocidade máxima, e quique, wl quique na borda, a meio lado (só o Gelo), h altura
 const TYPES={
@@ -9,6 +9,7 @@ const TYPES={
   tpa:{nome:'Tampa',dica:'Borda de silicone: quica muito. Boa para tabelas.',r:31,m:1,v:1,e:1.1,wl:1,a:0,h:21},
   gel:{nome:'Gelo',dica:'Cubo de gelo. Gira, rebate torto e bagunça a defesa.',r:33,m:1.1,v:.96,e:.9,wl:.75,a:27,h:44}};
 const KINDS=Object.keys(TYPES);
+// posições desenhadas num campo de 1000 por 600 e esticadas para o tamanho atual
 const FORMS={
   equ:{nome:'Equilibrada',p:[[75,300],[250,150],[250,450],[390,300]],l:['Gol','Meio','Meio','Ataque']},
   ret:{nome:'Retranca',p:[[75,300],[200,185],[200,415],[395,300]],l:['Gol','Zaga','Zaga','Ataque']},
@@ -18,6 +19,7 @@ const POW={
   ven:{nome:'Ventilador',faz:'Sopra um corredor de vento que empurra quem estiver na frente. A bola voa mais.',como:'ponha no campo e puxe para trás'},
   fer:{nome:'Fermento',faz:'Um boneco seu cresce e fica mais pesado.',como:'toque num boneco seu'},
   ima:{nome:'Ímã',faz:'Um boneco seu puxa a bola que estiver por perto.',como:'toque num boneco seu'}};
+for(const f of Object.values(FORMS))f.p=f.p.map(([x,y])=>[x*W/1000,y*H/600]);
 const PK=Object.keys(POW),MEL=74,IMA=300,VEN=75,TV=1.6,TI=2.5;
 
 function mk(k,t,x,y){const T=TYPES[k];return {k,t,x,y,vx:0,vy:0,r:T.r,m:T.m,e:T.e,wl:T.wl,a:T.a,c:1,s:0,w:0}}
@@ -107,11 +109,11 @@ function step(w){ // devolve o time que marcou, ou -1
 }
 const ended=w=>w.t>=MAXT||w.t>=w.min&&still(w.b);
 function simulate(g,aims,use){const w=newWorld(g,aims,use);let r=-1;while(r<0&&!ended(w))r=step(w);return {w,g:r}}
-const goalHalf=r=>90+(r>20?(r-20)*28:0);
+const goalHalf=r=>100+(r>20?(r-20)*28:0);
 function clampAim(dx,dy){const d=Math.sqrt(dx*dx+dy*dy);return d>AIM?[dx/d*AIM,dy/d*AIM]:[dx,dy]}
 function dropItem(g,rnd=Math.random){ // um poder a cada 3 rodadas, sempre na linha do meio, à mesma distância dos dois times
   if(g.round%3||g.items.length>1)return;
-  let best=300,top=-1;for(let n=0;n<12;n++){const y=80+rnd()*440;let d=1e9;for(const o of [...g.b,...g.items]){const a=o.x-W/2,b=o.y-y;d=Math.min(d,Math.sqrt(a*a+b*b))}if(d>top){top=d;best=y}if(d>95)break}
+  let best=H/2,top=-1;for(let n=0;n<12;n++){const y=80+rnd()*(H-160);let d=1e9;for(const o of [...g.b,...g.items]){const a=o.x-W/2,b=o.y-y;d=Math.min(d,Math.sqrt(a*a+b*b))}if(d>top){top=d;best=y}if(d>95)break}
   g.items.push({k:PK[Math.floor(rnd()*4)],x:W/2,y:best});
 }
 function seeded(a){return ()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296}} // sorteio igual nos dois aparelhos
@@ -135,7 +137,7 @@ function idea(g,t,pow){
   let use=null;const inv=g.inv[t];
   if(inv.length&&Math.random()<pow){
     const slot=Math.floor(Math.random()*inv.length),q=inv[slot],i=o0+Math.floor(Math.random()*4);use={k:q,slot};
-    if(q==='mel'){const e=g.b[(1-t)*4+1+Math.floor(Math.random()*3)],own=Math.random()<.5;use.x=own?(t?W-190:190):Math.max(150,Math.min(850,e.x+(ball.x-e.x)*.3));use.y=own?H/2+(ball.y-H/2)*.4:e.y+(ball.y-e.y)*.3}
+    if(q==='mel'){const e=g.b[(1-t)*4+1+Math.floor(Math.random()*3)],own=Math.random()<.5;use.x=own?(t?W-200:200):Math.max(150,Math.min(W-150,e.x+(ball.x-e.x)*.3));use.y=own?H/2+(ball.y-H/2)*.4:e.y+(ball.y-e.y)*.3}
     else if(q==='ven'){const z=Math.random();const a=z<.75?d:R(),q=z<.75?R()*.7:R(),n=Math.sqrt(a*a+q*q)||1;use.dx=a/n;use.dy=q/n;Object.assign(use,inside(ball.x-use.dx*110+R()*50,ball.y-use.dy*110+R()*50))}
     else use.i=i;
   }

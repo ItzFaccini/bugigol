@@ -31,9 +31,15 @@
         "pronto": {
           "$r": {
             "$t": {
-              ".write": "auth != null && !data.exists() && newData.exists() && root.child('salas').child($c).child('u' + $t).val() === auth.uid && newData.parent().parent().parent().parent().parent().child('jogadas').child($c).child($r).child($t).exists()",
+              ".write": "auth != null && root.child('salas').child($c).child('u' + $t).val() === auth.uid && ((!data.exists() && newData.exists() && newData.parent().parent().parent().parent().parent().child('jogadas').child($c).child($r).child($t).exists()) || (data.exists() && !newData.exists() && !(root.child('salas').child($c).child('pronto').child($r).child('0').exists() && root.child('salas').child($c).child('pronto').child($r).child('1').exists()) && !newData.parent().parent().parent().parent().parent().child('jogadas').child($c).child($r).child($t).exists()))",
               ".validate": "$r.matches(/^[0-9]+_[0-9]+$/) && newData.isString() && newData.val().length < 40"
             }
+          }
+        },
+        "poder": {
+          "$t": {
+            ".write": "auth != null && root.child('salas').child($c).child('u' + $t).val() === auth.uid",
+            ".validate": "newData.isString() && newData.val().length < 300"
           }
         },
         "rev": {
@@ -49,11 +55,11 @@
     },
     "jogadas": {
       "$c": {
-        ".write": "auth != null && !newData.exists() && (!root.child('salas').child($c).exists() || root.child('salas').child($c).child('criada').val() < now - 86400000 || root.child('salas').child($c).child('u0').val() === auth.uid || root.child('salas').child($c).child('u1').val() === auth.uid)",
+        ".write": "auth != null && !newData.exists() && (!root.child('salas').child($c).exists() || root.child('salas').child($c).child('criada').val() < now - 86400000 || ((root.child('salas').child($c).child('u0').val() === auth.uid || root.child('salas').child($c).child('u1').val() === auth.uid) && !newData.parent().parent().child('salas').child($c).exists()))",
         "$r": {
           "$t": {
             ".read": "auth != null && (root.child('salas').child($c).child('u' + $t).val() === auth.uid || ((root.child('salas').child($c).child('u0').val() === auth.uid || root.child('salas').child($c).child('u1').val() === auth.uid) && root.child('salas').child($c).child('pronto').child($r).child('0').exists() && root.child('salas').child($c).child('pronto').child($r).child('1').exists()))",
-            ".write": "auth != null && !data.exists() && newData.exists() && root.child('salas').child($c).child('u' + $t).val() === auth.uid",
+            ".write": "auth != null && root.child('salas').child($c).child('u' + $t).val() === auth.uid && ((!data.exists() && newData.exists()) || (data.exists() && !newData.exists() && !(root.child('salas').child($c).child('pronto').child($r).child('0').exists() && root.child('salas').child($c).child('pronto').child($r).child('1').exists()) && !newData.parent().parent().parent().parent().child('salas').child($c).child('pronto').child($r).child($t).exists()))",
             ".validate": "$r.matches(/^[0-9]+_[0-9]+$/) && newData.isString() && newData.val().length < 1500"
           }
         }
