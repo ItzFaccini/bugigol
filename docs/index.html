@@ -98,7 +98,7 @@ function menu(){
 }
 function help(){
   show(`<h2>Bonecos</h2><div class="pw">${KINDS.map(k=>`<canvas data-k="${k}"></canvas><p><b>${TYPES[k].nome}.</b> ${TYPES[k].dica}</p>`).join('')}</div>
-<h2>Poderes</h2><p>Um poder aparece na linha do meio a cada 3 rodadas. Encoste um boneco nele para pegar. Cada time guarda até 2 e usa 1 por rodada, em segredo.</p>
+<h2>Poderes</h2><p>Um poder aparece na linha do meio a cada 3 rodadas. Encoste um boneco nele para pegar. Cada time guarda até 2 e usa 1 por rodada. O poder escolhido fica à mostra, então o adversário pode mudar a jogada.</p>
 <div class="pw">${PK.map(k=>`<canvas data-p="${k}"></canvas><p><b>${POW[k].nome}.</b> ${POW[k].faz}</p>`).join('')}</div>
 <h2>Mira</h2><p>Quanto mais puxar, mais forte. Se faltar espaço, toque no boneco e puxe em qualquer lugar vazio do campo.</p>`,[['Voltar',menu]],true);
   pics();
