@@ -7,3 +7,6 @@
 - A câmera é uma só: 3D vista de lado. Em celular em pé, a partida é girada por CSS (classe `rot`), então toque e tamanhos usam `at`, `VW` e `VH`, nunca `clientX` e `innerWidth` direto.
 - A mira é de puxar para trás, com no máximo 70 px, e encolhe perto da borda da tela.
 - Nada de nomes, arte ou textos do Bobble League.
+- Online: cada aparelho calcula a rodada sozinho. Toda jogada, inclusive a própria, passa por `fillPlan`, senão um arredondamento minúsculo faz os dois lados divergirem. `mark` detecta a divergência.
+- Mudou `database.rules.json`? Rode `testes/seguranca.js`. Mudou o fluxo online? Rode os bots com pelo menos quatro partidas.
+- `banco_simulado.js` precisa de `firebase-server` com `firebase@7`, instalados fora do projeto.

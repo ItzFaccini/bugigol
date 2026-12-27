@@ -1,0 +1,50 @@
+/* Peteleco FC online: salas e troca de jogadas pelo Firebase. Não sabe nada de tela nem de física.
+   salas/CÓDIGO    quem está na sala, times, semente do sorteio e quem já confirmou cada rodada
+   jogadas/CÓDIGO  as miras; o banco só mostra a do adversário depois que os dois confirmam */
+const Online=(()=>{
+  const CFG={apiKey:'AIzaSyARob3xHE_TFcfqd-GMsLsV_lquNfOwYF4',authDomain:'peteleco-fc-d6dce.firebaseapp.com',databaseURL:'https://peteleco-fc-d6dce-default-rtdb.europe-west1.firebasedatabase.app',projectId:'peteleco-fc-d6dce',appId:'1:42145417422:web:d51fa7b63efa4d3f1aa89f'};
+  const LETRAS='ABCDEFGHJKLMNPQRSTUVWXYZ'; // sem I e O, que confundem com 1 e 0
+  let db=null,uid='',code='',stop=[];
+  const load=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(Error('rede'));document.head.append(s)});
+  const limit=(p,ms=12000)=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(Error('rede')),ms))]);
+  async function connect(){
+    if(db)return;
+    if(!window.firebase?.database)for(const f of ['app','auth','database'])await limit(load(`vendor/firebase-${f}-compat.js`));
+    if(!firebase.apps.length)firebase.initializeApp(CFG);
+    const t=window.TESTE_ONLINE; // usado só pelos testes, com um banco simulado
+    if(t){const d=firebase.database();d.useEmulator('localhost',t.port,{mockUserToken:{user_id:t.uid}});uid=t.uid;db=d}
+    else{uid=(await limit(firebase.auth().signInAnonymously())).user.uid;db=firebase.database()}
+  }
+  const read=async p=>(await limit(db.ref(p).once('value'))).val();
+  const denied=e=>/permission/i.test(e.code+' '+e.message);
+  async function create(time,tempo){
+    await connect();
+    for(let n=0;n<8;n++){
+      const c=Array.from({length:4},()=>LETRAS[Math.floor(Math.random()*LETRAS.length)]).join('');
+      try{
+        await limit(db.ref().update({[`salas/${c}`]:{v:1,u0:uid,criada:firebase.database.ServerValue.TIMESTAMP,semente:Math.floor(Math.random()*1e9),tempo,time:{0:JSON.stringify(time)}},[`jogadas/${c}`]:null}));
+        code=c;return c;
+      }catch(e){if(!denied(e))throw e} // código em uso: sorteia outro
+    }
+    throw Error('rede');
+  }
+  async function join(c,time){ // devolve 0 ou 1, o lado de quem entrou
+    await connect();const d=await read(`salas/${c}`);
+    if(!d)throw Error('sala');
+    if(d.u0===uid||d.u1===uid){code=c;return d.u0===uid?0:1}
+    if(d.u1||!time)throw Error(d.u1?'cheia':'sala');
+    try{await limit(db.ref(`salas/${c}`).update({u1:uid,'time/1':JSON.stringify(time)}))}catch(e){throw denied(e)?Error('cheia'):e}
+    code=c;return 1;
+  }
+  function watch(me,f){ // avisa a cada mudança na sala e marca presença
+    unwatch();const r=db.ref(`salas/${code}`),on=r.child(`on/${me}`),net=db.ref('.info/connected');
+    const a=r.on('value',s=>f(s.val()),()=>{}),b=net.on('value',s=>{if(s.val()){on.onDisconnect().remove();on.set(true).catch(()=>{})}});
+    stop=[()=>r.off('value',a),()=>net.off('value',b)];
+  }
+  const unwatch=()=>{stop.forEach(f=>f());stop=[]};
+  const send=(key,t,plan,mark)=>db.ref().update({[`salas/${code}/pronto/${key}/${t}`]:mark,[`jogadas/${code}/${key}/${t}`]:JSON.stringify(plan)});
+  const plan=async(key,t)=>JSON.parse(await read(`jogadas/${code}/${key}/${t}`));
+  const rematch=(j,t)=>db.ref(`salas/${code}/rev/${j}/${t}`).set(true);
+  function leave(){const c=code;unwatch();code='';if(c&&db)return db.ref().update({[`salas/${c}`]:null,[`jogadas/${c}`]:null}).catch(()=>{})}
+  return {create,join,watch,unwatch,send,plan,rematch,leave,room:c=>read(`salas/${c}`)};
+})();

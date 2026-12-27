@@ -109,10 +109,14 @@ const ended=w=>w.t>=MAXT||w.t>=w.min&&still(w.b);
 function simulate(g,aims,use){const w=newWorld(g,aims,use);let r=-1;while(r<0&&!ended(w))r=step(w);return {w,g:r}}
 const goalHalf=r=>90+(r>20?(r-20)*28:0);
 function clampAim(dx,dy){const d=Math.sqrt(dx*dx+dy*dy);return d>AIM?[dx/d*AIM,dy/d*AIM]:[dx,dy]}
-function dropItem(g){ // um poder a cada 3 rodadas, sempre na linha do meio, à mesma distância dos dois times
+function dropItem(g,rnd=Math.random){ // um poder a cada 3 rodadas, sempre na linha do meio, à mesma distância dos dois times
   if(g.round%3||g.items.length>1)return;
-  let best=null,top=-1;for(let n=0;n<12;n++){const y=80+Math.random()*440,d=Math.min(...[...g.b,...g.items].map(o=>Math.hypot(o.x-W/2,o.y-y)));if(d>top){top=d;best=y}if(d>95)break}
-  g.items.push({k:PK[Math.floor(Math.random()*4)],x:W/2,y:best});
+  let best=300,top=-1;for(let n=0;n<12;n++){const y=80+rnd()*440;let d=1e9;for(const o of [...g.b,...g.items]){const a=o.x-W/2,b=o.y-y;d=Math.min(d,Math.sqrt(a*a+b*b))}if(d>top){top=d;best=y}if(d>95)break}
+  g.items.push({k:PK[Math.floor(rnd()*4)],x:W/2,y:best});
+}
+function seeded(a){return ()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296}} // sorteio igual nos dois aparelhos
+function mark(g){ // resumo da posição: se os dois aparelhos não baterem, a partida para em vez de seguir errada
+  let h=7;const t=JSON.stringify([g.b.map(o=>[o.x,o.y,o.c]),g.score,g.items,g.inv]);for(let i=0;i<t.length;i++)h=Math.imul(h,31)+t.charCodeAt(i)|0;return g.round+':'+(h>>>0).toString(36);
 }
 const inside=(x,y)=>({x:Math.max(30,Math.min(W-30,x)),y:Math.max(30,Math.min(H-30,y))});
 const okTeam=t=>KINDS.every(k=>t.filter(x=>x===k).length<3);

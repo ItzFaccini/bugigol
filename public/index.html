@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <title>Peteleco FC protótipo</title>
-<meta name="claude:search" content="Protótipo jogável de um futebol de mesa por turnos simultâneos. Cada time tem quatro bonecos à escolha (Saleiro, Manteiga, Tampa e Gelo), três formações e poderes que aparecem no campo (Mel, Ventilador, Fermento e Ímã). A pessoa puxa o boneco para trás para mirar, como na sinuca, confirma, e as jogadas dos dois times acontecem juntas. Dá para jogar em dois no mesmo aparelho ou contra o computador, em três níveis. O campo é visto de lado, em 3D. Futebol de botão, peteleco.">
+<meta name="claude:search" content="Protótipo jogável de um futebol de mesa por turnos simultâneos. Cada time tem quatro bonecos à escolha (Saleiro, Manteiga, Tampa e Gelo), três formações e poderes que aparecem no campo (Mel, Ventilador, Fermento e Ímã). A pessoa puxa o boneco para trás para mirar, como na sinuca, confirma, e as jogadas dos dois times acontecem juntas. Dá para jogar em dois no mesmo aparelho, online por código ou contra o computador, em três níveis. O campo é visto de lado, em 3D. Futebol de botão, peteleco.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Lilita+One&display=swap">
 <style>
@@ -50,15 +50,17 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:6px}legend{font-weight:600
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}#card .seg button{padding:0 4px;font-size:15px}#card .seg button[aria-pressed=true]{background:#1f56b3;color:#fff}
 .team{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#card .team button{padding:6px 2px 8px;font-size:14px;line-height:1.25;display:grid;gap:2px;justify-items:center}
 .team canvas,.pw canvas{width:64px;height:64px}.team small{font-weight:400;font-size:13px}
+#cod{width:100%;height:60px;font:400 34px/1 "Lilita One",Figtree,sans-serif;text-align:center;text-transform:uppercase;letter-spacing:.2em;border:2px solid #1f56b3;border-radius:12px;background:var(--panel);color:var(--ink)}.code{font:400 64px/1 "Lilita One",Figtree,sans-serif;letter-spacing:.12em;text-align:center;margin:0}.low .code{font-size:44px}
 .pw{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center}.pw canvas{width:46px;height:46px}#dica{min-height:3em}
 .low #card{width:min(720px,100%);padding:16px 20px;gap:10px}.low #card h1,.low #card h2{font-size:30px}.low #card .b{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.low #card .b button{padding:4px 8px}.low #dica{min-height:1.5em}.low #over{padding:8px 16px}.low #card{gap:8px;font-size:15px;line-height:1.35;padding:12px 18px}.low #card .seg button{min-height:40px}.low legend{padding:0 0 2px}
 </style>
 <main id="wrap"><canvas id="cv" aria-label="Campo de jogo: puxe uma peça para trás para mirar"></canvas>
 <div id="over" class="solid"><div id="card" role="dialog" aria-live="polite">
 </div></div></main>
-<footer><span id="msg"></span><div id="chips"><button id="p0"></button><button id="p1"></button></div><div><button id="clear">Limpar</button><button class="main" id="ok">Confirmar</button></div></footer>
+<footer><span id="msg"></span><div id="chips"><button id="p0"></button><button id="p1"></button></div><div><button id="quit">Sair</button><button id="clear">Limpar</button><button class="main" id="ok">Confirmar</button></div></footer>
 
 <script src="regras.js"></script>
+<script src="online.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),cv=$('cv'),wrap=$('wrap');
@@ -86,11 +88,11 @@ function show(html,btns,solid){
 const seg=(id,opts,cur)=>`<div class="seg" id="${id}">${opts.map(([v,n])=>`<button data-v="${v}" aria-pressed="${v==cur}">${n}</button>`).join('')}</div>`;
 const onSeg=(id,f)=>{$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;for(const x of $(id).children)x.setAttribute('aria-pressed',x===b);f(b.dataset.v);keep()}};
 function menu(){
-  G=null;anim=null;bodies=kickoff(S.team,S.form);hud();
+  Online.unwatch();R=null;waiting=false;const old=lastRoom();G=null;anim=null;bodies=kickoff(S.team,S.form);hud();
   show(`<h1>Peteleco FC</h1><p>Puxe os bonecos para trás e solte, como na sinuca. Os dois times planejam escondido e tudo se mexe junto. Ganha quem fizer 3 gols primeiro ou estiver na frente após 20 rodadas.${phone()?' No celular, a partida aparece deitada: vire o aparelho.':''}</p>
 <fieldset><legend>Nível do computador</legend>${seg('lv',[[0,'Fácil'],[1,'Médio'],[2,'Difícil']],S.level)}</fieldset>
 <div><label><input type="checkbox" id="timed" ${S.timed?'checked':''}>Limite de tempo para mirar</label></div>`,
-  [['Dois jogadores neste aparelho',()=>setup(0,false)],['Jogar contra o computador',()=>setup(0,true)],['Bonecos e poderes',help]],true);
+  [...(old?[[`Voltar à sala ${old}`,()=>resume(old)]]:[]),['Jogar online',lobby],['Dois jogadores neste aparelho',()=>setup(0,false)],['Jogar contra o computador',()=>setup(0,true)],['Bonecos e poderes',help]],true);
   onSeg('lv',v=>S.level=+v);$('timed').onchange=e=>{S.timed=e.target.checked;keep()};
 }
 function help(){
@@ -100,12 +102,12 @@ function help(){
 <h2>Mira</h2><p>Quanto mais puxar, mais forte. Se faltar espaço, toque no boneco e puxe em qualquer lugar vazio do campo.</p>`,[['Voltar',menu]],true);
   pics();
 }
-function setup(t,solo){
+function setup(t,solo,go,back){ // go: o que fazer com o time pronto, no online
   const T=S.team[t],F=()=>FORMS[S.form[t]];
   show(`<h2>Time ${NAME[t]}</h2><p>Toque num boneco para trocar. No máximo 2 iguais.</p>
 <div class="team">${T.map((k,i)=>`<button id="m${i}"><small></small><canvas></canvas><span></span></button>`).join('')}</div><p id="dica"></p>
 <fieldset><legend>Formação</legend>${seg('fm',Object.entries(FORMS).map(([k,f])=>[k,f.nome]),S.form[t])}</fieldset>`,
-  [[solo||t?'Começar':'Escolher o outro time',()=>{keep();solo?begin(true):t?begin(false):setup(1,false)}],['Voltar',()=>t?setup(0,solo):menu()]],true);
+  [[go?'Pronto':solo||t?'Começar':'Escolher o outro time',()=>{keep();go?go():solo?begin(true):t?begin(false):setup(1,false)}],['Voltar',()=>back?back():t?setup(0,solo):menu()]],true);
   const paint=()=>T.forEach((k,i)=>{const b=$('m'+i);b.children[0].textContent=F().l[i];b.children[1].dataset.k=k;b.children[1].dataset.t=t;b.children[2].textContent=TYPES[k].nome});
   const tip=k=>$('dica').textContent=`${TYPES[k].nome}: ${TYPES[k].dica}`;
   T.forEach((_,i)=>$('m'+i).onclick=()=>{let n=KINDS.indexOf(T[i]);do{n=(n+1)%4;T[i]=KINDS[n]}while(!okTeam(T));paint();pics();tip(T[i]);keep()});
@@ -114,19 +116,20 @@ function setup(t,solo){
 function hud(){
   layout();
   document.querySelector('footer').hidden=!G;$('s0').textContent=G?G.score[0]:0;$('s1').textContent=G?G.score[1]:0;
-  $('round').textContent=!G?'Etapa 2':G.round>20?`Gol de ouro ${G.round-20} de 5`:`Rodada ${G.round} de 20`;if(!G)$('clock').textContent='';
-  const p=!!G&&G.phase==='plan',u=p&&G.use[G.turn];$('ok').hidden=$('clear').hidden=$('chips').hidden=!p;
+  $('round').textContent=!G?'Etapa 3':G.round>20?`Gol de ouro ${G.round-20} de 5`:`Rodada ${G.round} de 20`;if(!G)$('clock').textContent='';
+  $('quit').hidden=!(G&&G.net&&G.phase==='wait');const p=!!G&&G.phase==='plan',u=p&&G.use[G.turn];$('ok').hidden=$('clear').hidden=$('chips').hidden=!p;
   if(p)[0,1].forEach(j=>{const k=G.inv[G.turn][j],b=$('p'+j);b.className=k?(pick===j||u&&u.slot===j?'has on':'has'):'';b.disabled=!k;
     b.setAttribute('aria-label',k?POW[k].nome:'Espaço para poder');b.title=k?POW[k].nome:'';b.innerHTML=k?`<canvas data-p="${k}"></canvas>`:''});
   if(p)pics();
-  $('msg').textContent=p?pick!==null?`${POW[G.inv[G.turn][pick]].nome}: ${POW[G.inv[G.turn][pick]].como}`:u?`${POW[u.k].nome} pronto. Agora mire os bonecos`:`${NAME[G.turn]}: puxe para trás`:!G?'':G.phase==='think'?'Computador pensando...':G.phase==='play'?note||'Valendo!':'';
+  $('msg').textContent=p?pick!==null?`${POW[G.inv[G.turn][pick]].nome}: ${POW[G.inv[G.turn][pick]].como}`:u?`${POW[u.k].nome} pronto. Agora mire os bonecos`:G.net?`Você é o ${NAME[G.turn]}: puxe para trás`:`${NAME[G.turn]}: puxe para trás`:!G?'':G.phase==='wait'?away()?'Adversário sem conexão. Esperando ele voltar...':'Esperando o adversário...':G.phase==='think'?'Computador pensando...':G.phase==='play'?note||'Valendo!':'';
 }
 function begin(solo){
   const team=S.team.map(t=>[...t]),form=[...S.form];if(solo){team[1]=randomTeam();form[1]=Object.keys(FORMS)[Math.floor(Math.random()*3)]}
   G={v:5,solo,level:S.level,timed:S.timed,team,form,score:[0,0],round:1,turn:0,phase:'',b:kickoff(team,form),items:[],inv:[[],[]],aims:blank(),use:[null,null]};openRound();
 }
+function deal(){dropItem(G,G.net?seeded(G.seed+G.round*7919):undefined);bodies=copy(G.b);G.aims=blank();G.use=[null,null];note=''}
 function openRound(){
-  dropItem(G);bodies=copy(G.b);G.aims=blank();G.use=[null,null];note='';
+  deal();if(G.net){G.first=G.net.me;return plan(G.net.me)}
   G.first=G.solo?0:(G.round+1)%2; // quem planejou por último começa: só uma troca de mãos por rodada
   G.round===1&&!G.solo?pass(G.first):plan(G.first);
 }
@@ -138,6 +141,7 @@ function pass(t){
 function plan(t){sel=-1;pick=null;drag=null;G.phase='plan';G.turn=t;$('over').hidden=true;deadline=G.timed?performance.now()+15000+(G.inv[t].length?5000:0):0;if(!deadline)$('clock').textContent='';hud()}
 function confirmPlan(){
   if(!G||G.phase!=='plan')return;drag=null;sel=-1;pick=null;
+  if(G.net)return sendPlan();
   if(!G.solo)return G.turn===G.first?pass(1-G.first):play();
   G.phase='think';$('clock').textContent='';hud();const g=G;
   setTimeout(()=>{if(G!==g)return;const m=botPlan(G,1,G.level);for(let i=4;i<8;i++)G.aims[i]=m.a[i];G.use[1]=m.use;play()},40);
@@ -149,18 +153,111 @@ function finish(g){
   G.last=g;G.end={b:rest(w.b),items:w.items,inv:w.inv};if(g>=0)G.score[g]++;
   G.phase='done';hud();after(g);
 }
+const over=()=>{const [a,b]=G.score;return a>=3||b>=3||(G.round>=20&&a!==b)||G.round>=25};
+function forward(g){G.b=g>=0?kickoff(G.team,G.form):G.end.b;G.items=G.end.items;G.inv=G.end.inv;G.round++}
+let auto=0;
 function after(g){
-  const [a,b]=G.score,lead=a===b?-1:a>b?0:1;
-  if(a>=3||b>=3||(G.round>=20&&lead>=0)||G.round>=25){
-    const bt=[['Revanche',()=>begin(G.solo)]];if(g>=0)bt.push(['Rever o gol',again]);bt.push(['Voltar ao início',menu]);
-    return show(`<h2>${lead<0?'Empate!':`${NAME[lead]} venceu!`}</h2><p>Placar final: ${a} a ${b}, em ${G.round} rodadas.</p>`,bt);
+  clearTimeout(auto);const [a,b]=G.score,lead=a===b?-1:a>b?0:1,N=G.net;
+  if(over()){
+    const bt=[['Revanche',()=>N?askRematch():begin(G.solo)]];if(g>=0)bt.push(['Rever o gol',again]);bt.push([N?'Sair da sala':'Voltar ao início',N?quit:menu]);
+    show(`<h2>${lead<0?'Empate!':N?lead===N.me?'Você venceu!':'Você perdeu':`${NAME[lead]} venceu!`}</h2><p>Placar final: ${a} a ${b}, em ${G.round} rodadas.</p>`,bt);
+    return N&&onRoom(R);
   }
-  const next=()=>{G.b=g>=0?kickoff(G.team,G.form):G.end.b;G.items=G.end.items;G.inv=G.end.inv;G.round++;openRound()};
+  const next=()=>{clearTimeout(auto);forward(g);openRound()};
   if(g>=0)show(`<h2>Gol do ${NAME[g]}!</h2><p>${a} a ${b}. Os bonecos voltam ao começo.</p>`,[['Continuar',next],['Rever o gol',again]]);
   else if(G.round===20)show('<h2>Gol de ouro</h2><p>Quem marcar primeiro ganha. A cada rodada os gols ficam mais largos.</p>',[['Continuar',next]]);
-  else next();
+  else return next();
+  if(N)auto=setTimeout(next,7000); // online ninguém fica preso esperando o outro tocar em Continuar
 }
-function again(){$('over').hidden=true;run(true)}
+function again(){clearTimeout(auto);$('over').hidden=true;run(true)}
+
+/* ---------- Online ---------- */
+let R=null,waiting=false; // R: última notícia da sala; waiting: esperando alguém entrar
+const ROOM='peteleco-sala',away=()=>!!R&&!R.on?.[1-G.net.me],turnKey=()=>`${G.net.j}_${G.round}`;
+const saveRoom=c=>{try{c?localStorage.setItem(ROOM,JSON.stringify([c,Date.now()])):localStorage.removeItem(ROOM)}catch{}};
+function lastRoom(){try{const [c,t]=JSON.parse(localStorage.getItem(ROOM));return Date.now()-t<6*36e5?c:''}catch{return ''}}
+const myTeam=t=>({team:S.team[t],form:S.form[t]});
+function busy(t){show(`<h2>${t}</h2><p>Só um instante.</p>`,[['Cancelar',()=>{Online.leave();menu()}]],true)}
+function trouble(e){
+  const m={sala:'Não achei essa sala. Confira o código com quem criou.',cheia:'Essa sala já tem dois jogadores.'}[e.message]||'Não consegui conectar. Confira a internet e tente de novo.';
+  if(e.message==='sala')saveRoom('');console.warn(e);show(`<h2>Não deu certo</h2><p>${m}</p>`,[['Tentar de novo',lobby],['Voltar ao início',menu]],true);
+}
+function lobby(){
+  show('<h2>Jogar online</h2><p>Crie uma sala e mande o código para um amigo, ou entre na sala dele. Cada um joga no próprio aparelho.</p>',
+    [['Criar sala',()=>setup(0,false,host,lobby)],['Entrar com código',()=>askCode()],['Voltar',menu]],true);
+}
+function askCode(c=''){
+  show('<h2>Código da sala</h2><p>São 4 letras.</p><input id="cod" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Código da sala">',
+    [['Continuar',()=>{const v=$('cod').value.trim().toUpperCase();if(/^[A-Z]{4}$/.test(v))setup(1,false,()=>guest(v),()=>askCode(v));else $('cod').focus()}],['Voltar',lobby]],true);
+  $('cod').value=c;$('cod').focus();$('cod').onkeydown=e=>{if(e.key==='Enter')$('c0').click()};
+}
+async function host(){
+  busy('Criando a sala');
+  try{const c=await Online.create(myTeam(0),S.timed);saveRoom(c);wait(c)}catch(e){trouble(e)}
+}
+function wait(c){
+  waiting=true;Online.watch(0,onRoom);const link=`${location.origin}${location.pathname}?sala=${c}`;
+  show(`<h2>Sala criada</h2><p>Mande este código para o seu amigo. A partida começa quando ele entrar.</p><p class="code">${c}</p><p id="ok2"></p>`,
+    [['Mandar convite',async()=>{try{if(navigator.share)await navigator.share({title:'Peteleco FC',text:`Bora jogar Peteleco FC? Código: ${c}`,url:link});else{await navigator.clipboard.writeText(link);$('ok2').textContent='Link copiado. É só colar na conversa.'}}catch{}}],
+     ['Cancelar',quit]],true);
+}
+async function guest(c){
+  busy('Entrando na sala');
+  try{const me=await Online.join(c,myTeam(1));saveRoom(c);if(me===0||(await Online.room(c)).pronto)return resume(c);enter(me)}catch(e){trouble(e)}
+}
+function enter(me){waiting=true;Online.watch(me,d=>{if(d&&waiting){R=d;startNet(me,0);openRound()}onRoom(d)})}
+function startNet(me,j){
+  waiting=false;const T=[0,1].map(t=>JSON.parse(R.time[t]));
+  const team=T.map(t=>t.team.length===4&&t.team.every(k=>TYPES[k])&&okTeam(t.team)?t.team:['sal','tpa','gel','man']),form=T.map(t=>FORMS[t.form]?t.form:'equ');
+  G={v:5,net:{me,j},seed:R.semente+j*977,solo:false,timed:!!R.tempo,team,form,score:[0,0],round:1,turn:me,phase:'',b:kickoff(team,form),items:[],inv:[[],[]],aims:blank(),use:[null,null]};
+}
+function onRoom(d){
+  if(!d){if(!G&&!waiting)return;const w=waiting;Online.unwatch();saveRoom('');clearTimeout(auto);anim=null;G=null;waiting=false;hud();
+    return show(`<h2>${w?'Sala encerrada':'O adversário saiu'}</h2><p>${w?'Essa sala não existe mais.':'A partida acabou.'}</p>`,[['Voltar ao início',menu]],true)}
+  R=d;if(waiting&&d.u1&&d.time[1]){startNet(0,0);return openRound()}
+  if(!G||!G.net)return;const v=d.rev&&d.rev[G.net.j+1];
+  if(G.phase==='done'&&over()&&v){
+    if(v[0]&&v[1]){startNet(G.net.me,G.net.j+1);return openRound()}
+    if(v[1-G.net.me]&&$('rv')===null)$('card').querySelector('p').insertAdjacentHTML('afterend','<p id="rv"><b>O adversário quer revanche!</b></p>');
+  }
+  if(G.phase==='wait'){hud();meet()}
+}
+function askRematch(){Online.rematch(G.net.j+1,G.net.me).catch(()=>{});$('c0').textContent='Esperando o adversário...';$('c0').disabled=true}
+function quit(){Online.leave();saveRoom('');menu()}
+function sendPlan(){
+  const m=G.net.me;G.phase='wait';$('clock').textContent='';hud();
+  const p={a:G.aims.slice(m*4,m*4+4),u:G.use[m]};
+  Online.send(turnKey(),m,p,mark(G)).catch(e=>console.warn(e));
+  fillPlan(JSON.parse(JSON.stringify(p)),m); // passa pela mesma limpeza que o outro lado faz, para a conta ser idêntica
+}
+function cleanPlan(p,t){ // só aceita o que uma jogada de verdade poderia ter
+  const n=Number.isFinite,a=Array.from({length:4},(_,i)=>{const q=p.a?.[i];return q&&n(q[0])&&n(q[1])?clampAim(q[0],q[1]):null}),u=p.u;
+  const ok=u&&G.inv[t][u.slot]===u.k&&(u.k==='mel'?n(u.x)&&n(u.y):u.k==='ven'?n(u.x)&&n(u.y)&&n(u.dx)&&n(u.dy)&&Math.abs(u.dx)<=1&&Math.abs(u.dy)<=1:Number.isInteger(u.i)&&u.i>=t*4&&u.i<t*4+4);
+  return {a,u:ok?u:null};
+}
+function fillPlan(p,t){const q=cleanPlan(p,t);q.a.forEach((v,i)=>G.aims[t*4+i]=v);G.use[t]=q.u}
+async function meet(){ // os dois confirmaram: busca a jogada do outro e solta a rodada
+  const g=G,k=turnKey(),q=R.pronto&&R.pronto[k];if(!q||!q[0]||!q[1]||g.net.got===k)return;g.net.got=k;
+  if(q[0]!==q[1])return show('<h2>Os aparelhos se desencontraram</h2><p>As posições dos bonecos ficaram diferentes nos dois lados, então a partida parou aqui.</p>',[['Voltar ao início',quit]],true);
+  try{const p=await Online.plan(k,1-g.net.me);if(G!==g)return;fillPlan(p,1-g.net.me);play()}catch(e){console.warn(e);g.net.got='';setTimeout(()=>G===g&&g.phase==='wait'&&meet(),1500)}
+}
+async function resume(c){ // volta para a sala refazendo todas as rodadas já jogadas
+  busy('Voltando para a sala');
+  try{
+    const me=await Online.join(c);R=await Online.room(c);if(!R.u1)return wait(c);
+    let j=0;while(R.rev?.[j+1]?.[0]&&R.rev[j+1][1])j++;
+    startNet(me,j);deal();
+    for(let q;(q=R.pronto?.[turnKey()])&&q[0]&&q[1];){
+      for(const t of [0,1])fillPlan(await Online.plan(turnKey(),t),t);
+      const s=simulate(G,G.aims,G.use);G.last=s.g;G.end={b:rest(s.w.b),items:s.w.items,inv:s.w.inv};if(s.g>=0)G.score[s.g]++;
+      if(over()){G.phase='done';bodies=copy(G.end.b);hud();Online.watch(me,onRoom);return after(s.g)}
+      forward(s.g);deal();
+    }
+    if(R.pronto?.[turnKey()]?.[me]){fillPlan(await Online.plan(turnKey(),me),me);G.first=G.turn=me;G.phase='wait';$('over').hidden=true;hud()}
+    else{G.first=me;plan(me)}
+    Online.watch(me,onRoom);
+  }catch(e){G=null;hud();trouble(e)}
+}
 
 /* ---------- Câmera e desenho ----------
    Sempre em 3D, vista da lateral do campo. A física não sabe da câmera. */
@@ -393,16 +490,16 @@ function target(x,y,i){ // escolhe onde o poder age
 [0,1].forEach(j=>$('p'+j).onclick=()=>{ // toca para usar, toca de novo para desistir
   const u=G.use[G.turn],on=pick===j||u&&u.slot===j;G.use[G.turn]=null;pick=on?null:j;hud();
 });
-$('ok').onclick=confirmPlan;
+$('ok').onclick=confirmPlan;$('quit').onclick=quit;
 $('clear').onclick=()=>{G.aims=G.aims.map((a,i)=>bodies[i].t===G.turn?null:a);G.use[G.turn]=null;pick=null;hud()};
 const ro=new ResizeObserver(()=>{fit();draw()});ro.observe(wrap);
 /* guarda a partida se a página for atualizada */
 fit();
-const hot=window.claude?.hot;hot?.snapshot(()=>G);
+const hot=window.claude?.hot;hot?.snapshot(()=>G&&G.net?null:G);
 function start(d){
   if(d&&d.v===5){G=d;bodies=copy(G.b);hud();
     if(G.phase==='pass')pass(G.turn);else if(G.phase==='plan'||G.phase==='think')plan(G.turn);else if(G.phase==='play')play();else{bodies=copy(G.end.b);after(G.last)}}
-  else menu();
+  else{menu();const c=new URLSearchParams(location.search).get('sala');if(c&&/^[A-Za-z]{4}$/.test(c)){history.replaceState(null,'',location.pathname);c.toUpperCase()===lastRoom()?resume(c.toUpperCase()):askCode(c.toUpperCase())}}
   requestAnimationFrame(frame);
 }
 hot?.ready?hot.ready(start):start(hot?.data);
