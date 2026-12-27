@@ -6,9 +6,9 @@ O nome é provisório.
 
 ## Pastas
 
-- `public/index.html`: telas, desenho em 3D e controles.
-- `public/regras.js`: física, bonecos, poderes e computador, sem nada de tela.
-- `public/online.js`: salas por código e troca de jogadas pelo Firebase.
+- `docs/index.html`: telas, desenho em 3D e controles.
+- `docs/regras.js`: física, bonecos, poderes e computador, sem nada de tela.
+- `docs/online.js`: salas por código e troca de jogadas pelo Firebase.
 - `database.rules.json`: regras de segurança do banco. Mudou aqui, publique também no console do Firebase.
 - `testes/equilibrio.js`: simula partidas para conferir se nada está forte demais.
 - `testes/seguranca.js`: tenta burlar as regras do banco.
@@ -16,7 +16,7 @@ O nome é provisório.
 
 ## Como jogar no computador
 
-Abra `public/index.html` no navegador.
+Abra `docs/index.html` no navegador.
 
 ## Etapas
 

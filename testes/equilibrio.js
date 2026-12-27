@@ -1,7 +1,7 @@
 // Simula partidas do computador contra ele mesmo e mostra as taxas de vitória.
 // Uso: node testes/equilibrio.js 200        (200 partidas, nível médio)
 //      node testes/equilibrio.js 40 2,0     (difícil contra fácil)
-const fs=require('fs'),vm=require('vm');vm.runInThisContext(fs.readFileSync(__dirname+'/../public/regras.js','utf8')+';globalThis.X={kickoff,simulate,botPlan,randomTeam,rest,dropItem,KINDS,PK,FORMS,still,W,H}');
+const fs=require('fs'),vm=require('vm');vm.runInThisContext(fs.readFileSync(__dirname+'/../docs/regras.js','utf8')+';globalThis.X={kickoff,simulate,botPlan,randomTeam,rest,dropItem,KINDS,PK,FORMS,still,W,H}');
 const {kickoff,simulate,botPlan,randomTeam,rest,dropItem,KINDS,PK,FORMS,W,H}=X;
 const N=+process.argv[2],lv=(process.argv[3]||'1,1').split(',').map(Number);
 const win={},use={},res=[0,0,0],F={};let rounds=0,goals=0,bad=0,over=0,det=0,first=true,ms=0,calls=0;
