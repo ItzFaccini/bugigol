@@ -21,6 +21,7 @@ button.main{background:#3b7f1f;color:#fff}button:disabled{opacity:.55}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
+:root{--cl:0px;--cr:0px} /* espaço da câmera do celular, de cada lado; quem preenche é app.js */
 header{position:absolute;inset:0 0 auto;z-index:2;pointer-events:none;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:8px 16px}
 .t{display:flex;align-items:center;gap:10px;font-weight:700}.t.b{flex-direction:row-reverse}
 .pts{font-size:34px;min-width:44px;text-align:center;border-radius:10px;padding:4px 8px}
@@ -84,12 +85,20 @@ body:not(.casa) #mute{display:none}main:has(#over:is(.solid,.dim):not([hidden]))
 #chips button{position:relative}.balao{display:none;position:absolute;z-index:9;left:50%;bottom:calc(100% + 12px);transform:translateX(-50%);width:220px;padding:9px 12px 10px;border-radius:12px;background:#fff;color:#14213d;font-size:13.5px;font-weight:500;line-height:1.35;text-align:center;white-space:normal;box-shadow:0 4px 14px #0004;pointer-events:none}.balao b{display:block;font:400 20px/1.2 "Lilita One",Figtree,sans-serif}.balao::after{content:"";position:absolute;left:50%;top:100%;margin-left:-8px;border:8px solid transparent;border-top-color:#fff;border-bottom:0}.slim .balao{left:0;transform:none}.slim .balao::after{left:24px}
 @media(hover:hover){#chips button:hover .balao{display:block}}#chips button:focus-visible .balao{display:block}
 .dir{justify-self:end;display:flex;align-items:center;gap:8px}#gear{pointer-events:auto;flex:none;width:46px;height:46px;min-height:0;padding:0;display:grid;place-items:center;background:#0f2c61cc;color:#fff;border-radius:14px}#gear svg{width:26px;height:26px}.low #gear{width:44px;height:38px}.slim #gear{width:42px;height:42px}.slim .dir{gap:5px}.slim header{grid-template-columns:1fr 1fr}.slim #info{grid-row:2;grid-column:1/-1;justify-self:center}
-#tv{position:fixed;inset:0;z-index:20;background:#0b2350;display:grid;place-items:center}#tv[hidden]{display:none}#tv canvas{position:absolute;inset:0;margin:auto;height:min(100%,calc(100vw*16/9));width:auto;aspect-ratio:9/16}
-#card video{display:block;margin:auto;height:min(400px,46vh);width:auto;aspect-ratio:9/16;border-radius:12px;background:#0f2c61}.low #card video{height:150px}
+#tv{position:fixed;inset:0;z-index:20;background:#0b2350;display:grid;place-items:center}#tv[hidden]{display:none}#tv #tvf{position:absolute;inset:-12%;width:124%;height:124%;filter:blur(18px) brightness(.55)}@media(min-aspect-ratio:1/1){#stop{left:auto;right:max(24px,var(--cr));transform:none}}
+#tv #tvc{position:absolute;inset:0;margin:auto;height:min(100%,calc(100vw*16/9));width:auto;aspect-ratio:9/16}
+#card video{display:block;margin:auto;height:min(400px,46vh);width:auto;aspect-ratio:9/16;border-radius:12px;background:#0f2c61}.low #card:has(video){grid-template-columns:auto 1fr;column-gap:24px!important;align-content:center}.low #card:has(video)>*{grid-column:2}.low #card:has(video) video{grid-column:1;grid-row:1/6;height:min(330px,82vh);margin:0 18px 0 0}.low #card:has(video) h2{align-self:end}.low #card:has(video) .b{grid-template-columns:1fr}
 #cod{width:100%;height:60px;font:400 34px/1 "Lilita One",Figtree,sans-serif;text-align:center;text-transform:uppercase;letter-spacing:.2em;border:2px solid #1f56b3;border-radius:12px;background:var(--panel);color:var(--ink)}.code{font:400 64px/1 "Lilita One",Figtree,sans-serif;letter-spacing:.12em;text-align:center;margin:0}.low .code{font-size:44px}
 .pw{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center}.pw canvas{width:46px;height:46px}#dica{min-height:3em}
 .low #card{width:min(720px,100%);padding:16px 20px;gap:10px}.low #card h1,.low #card h2{font-size:30px}.low #card .b{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.low #card .b button{padding:4px 8px}.low #dica{min-height:1.5em}.low #over{padding:8px 16px}.low #card{gap:8px;font-size:15px;line-height:1.35;padding:12px 18px}.low #card .seg button{min-height:40px;font-size:14px}.low label{min-height:36px}.low .team canvas{width:44px;height:44px}.low #card h2{font-size:26px!important}.low #card{gap:6px!important}.low legend{padding:0 0 2px}.low #over:not(.home){padding:4px 12px}.low #over:not(.home) #card{gap:4px!important;padding:8px 18px}.low #card .team button{padding:3px 2px 5px}
 #over.home{background:none;padding:14px 16px 18px;align-items:flex-end}
+/* Celular deitado: o desenho ocupa a tela toda e os botões ficam numa coluna à direita, ao alcance do polegar */
+.low header{padding-left:max(16px,var(--cl))!important;padding-right:max(10px,var(--cr))!important}.low #over{padding-left:max(16px,var(--cl))!important;padding-right:max(16px,var(--cr))!important}.casa #mute{right:max(10px,var(--cr))}
+.low:not(.slim) footer{position:absolute;z-index:2;right:max(10px,var(--cr));bottom:10px;width:112px;height:auto;padding:0;background:none;display:flex;flex-direction:column;align-items:stretch;gap:8px;pointer-events:none}
+.low:not(.slim) footer button{pointer-events:auto;padding:0 6px}.low:not(.slim) footer div{flex-direction:column}.low:not(.slim) footer #chips{flex-direction:row;justify-content:space-between}.low:not(.slim) #chips button{width:52px;height:50px;background:#0f2c61b0}.low:not(.slim) #chips button.has{background:#fff}.low:not(.slim) #ok{min-height:58px}
+.low:not(.slim) #msg{max-height:none;background:#0f2c61cc;border-radius:12px;padding:6px 10px;font-size:13px;line-height:1.25;text-align:center}.low #msg:empty{display:none}.low:not(.slim) .balao{left:auto;right:0;transform:none}.low:not(.slim) .balao::after{display:none}
+.low #tip{top:4px;max-width:min(520px,calc(100% - 400px));padding:5px 14px;font-size:15px;line-height:1.2}.low:has(#tip:not([hidden])) #info{visibility:hidden}
+.low #card:has(#cod){width:min(560px,100%)}.curto #card:has(#cod) :is(h2,p){display:none}.curto #card:has(#cod){grid-template-columns:1fr auto;align-items:center}.curto #cod{height:48px;font-size:28px}
 .home #card{background:none;color:#fff;padding:0;width:min(420px,100%);margin:auto auto 0;gap:12px;min-height:100%;grid-template-rows:auto 1fr auto}
 .home #card h1{font-size:clamp(56px,17vw,92px);text-align:center;color:#fff;-webkit-text-stroke:10px #17438f;paint-order:stroke fill;line-height:.95;padding-top:6px}
 .home #card .b{grid-template-columns:1fr 1fr;align-self:end}.home #card .b button:last-child:nth-child(even){grid-column:1/-1}.low .home #card .b button:last-child:nth-child(even){grid-column:auto/span 2}.home #card .b .main{grid-column:1/-1;min-height:60px;font-size:20px}.home #card .b button:not(.main){background:#fff;color:#14213d;padding:6px 8px;line-height:1.2}
@@ -101,8 +110,8 @@ body:not(.casa) #mute{display:none}main:has(#over:is(.solid,.dim):not([hidden]))
 <div id="over" class="solid"><div id="card" role="dialog" aria-live="polite">
 </div></div></main>
 <footer><span id="msg"></span><div id="chips"><button id="p0"></button><button id="p1"></button></div><div><button id="undo">Voltar atrás</button><button id="clear">Limpar</button><button class="main" id="ok">Confirmar</button></div></footer>
-<div id="tv" hidden><canvas aria-label="Replay do gol"></canvas><button id="stop">Voltar</button></div>
-<script src="app.js?v=1"></script>
+<div id="tv" hidden><canvas id="tvf" width="48" height="27" aria-hidden="true"></canvas><canvas id="tvc" aria-label="Replay do gol"></canvas><button id="stop">Voltar</button></div>
+<script src="app.js?v=2"></script>
 <script src="regras.js?v=6"></script>
 <script src="som.js?v=2"></script>
 <script src="video.js?v=2"></script>
@@ -133,7 +142,7 @@ const phone=()=>matchMedia('(pointer:coarse)').matches&&innerWidth<=600&&innerWi
 let rot=false,VW=innerWidth,VH=innerHeight; // rot: partida deitada numa tela em pé; VW e VH já contam com isso
 function layout(){
   rot=!!G&&phone()&&!upright;VW=rot?innerHeight:innerWidth;VH=rot?innerWidth:innerHeight;const b=document.body;
-  b.classList.toggle('casa',!G);b.classList.toggle('rot',rot);b.classList.toggle('slim',VW<=620);b.classList.toggle('low',VH<=480);
+  b.classList.toggle('casa',!G);b.classList.toggle('rot',rot);b.classList.toggle('slim',VW<=620);b.classList.toggle('low',VH<=480);b.classList.toggle('curto',VH<=240);
   b.style.width=rot?VW+'px':'';b.style.height=rot?VH+'px':'';b.style.transform=rot?`translateX(${VH}px) rotate(90deg)`:'';
 }
 addEventListener('resize',()=>{layout();fit()});
@@ -216,6 +225,7 @@ function begin(solo){
 function deal(){dropItem(G,G.net?seeded(G.seed+G.round*7919):undefined);bodies=copy(G.b);G.aims=blank();G.use=[null,null];note='';shown='';shownAt=0}
 function openRound(){
   upright=false;  deal();if(G.net){G.first=G.net.me;return plan(G.net.me)}
+  if(G.cup){G.first=0;guarda()}
   G.first=G.solo?0:(G.round+1)%2; // quem planejou por último começa: só uma troca de mãos por rodada
   G.round===1&&!G.solo?pass(G.first):plan(G.first);
 }
@@ -237,7 +247,7 @@ function confirmPlan(){
   G.phase='think';$('clock').textContent='';hud();const g=G;
   setTimeout(()=>{if(G!==g)return;const m=G.bot?.n===G.round?G.bot.m:botPlan(G,1,G.level);for(let i=4;i<8;i++)G.aims[i]=m.a[i];G.use[1]=m.use;play()},40);
 }
-function play(){G.phase='play';$('over').hidden=true;$('clock').textContent='';note='';hud();run()}
+function play(){if(G.cup)guarda({vai:true});G.phase='play';$('over').hidden=true;$('clock').textContent='';note='';hud();run()}
 const halfNow=()=>anim?anim.w.half:party?party.w.half:G?.tut?150:goalHalf(G?G.round:1);
 function run(){const h=halfNow(),w=newWorld(G,G.aims,G.use);w.half=h;bodies=w.b;anim={w,wait:.8,acc:0,go:false,had:w.inv.map(v=>v.length)}}
 function finish(g){
@@ -290,11 +300,11 @@ let tv=null,upright=false; // upright: telas dos gols ficam em pé também no ce
 function closeTV(){job++;if(tv)Som.slide(0);tv=null;$('tv').hidden=true}
 function stand(v){if(upright!==v){upright=v;hud()}}
 function watch(L){
-  closeTV();const cvs=$('tv').querySelector('canvas');$('tv').hidden=false;$('stop').focus({preventScroll:true});
+  closeTV();const cvs=$('tvc'),fx=$('tvf').getContext('2d');$('tv').hidden=false;$('stop').focus({preventScroll:true});
   const d=Math.min(1.5,Math.max(.75,cvs.clientWidth*Math.min(devicePixelRatio||1,3)/FW)),s=scene(L,60,d,cvs,Som),me=tv={},t0=performance.now();let n=0;
   const go=now=>{
     if(tv!==me)return;const to=Math.min(s.frames,Math.max(1,Math.floor((now-t0)/1000*60)+1));
-    while(n<to)s.step(n++);s.render();n<s.frames?requestAnimationFrame(go):replays();
+    while(n<to)s.step(n++);s.render();if(innerWidth>innerHeight)fx.drawImage(cvs,0,cvs.height*.3,cvs.width,cvs.width*9/16,0,0,48,27);n<s.frames?requestAnimationFrame(go):replays();
   };requestAnimationFrame(go);
 }
 function goalStep(q){const w=newWorld(q,q.aims,q.use);w.half=goalHalf(q.round);while(step(w)<0&&!ended(w));return w.n}
@@ -417,8 +427,8 @@ function cup(ver){
   const e=eqDe(K.eu),art=e.de==='da'?'A':'O',camp=K.mata[1]&&(m=>m[2]>m[3]?m[0]:m[1])(K.mata[1][0]);
   const txt=K.fim==='ganhou'?`<b>Campeão da casa!</b> ${art} ${e.nome} levou a taça${K.tacas>1?`. Já são ${K.tacas}`:''}.`:K.fim?`${K.fim==='fora'?`${art} ${e.nome} terminou em ${pos}º e ficou fora da semifinal.`:`${art} ${e.nome} caiu no mata-mata.`} Campeão: <b>${N(camp)}</b>.`:'';
   const lado=(id,b)=>`<span class="lado${b?' dele':''}">${cara(id)}<span><b>${N(id)}</b><small>${t.findIndex(q=>q.id===id)+1}º lugar</small></span></span>`;
-  const prox=K.fim||!A?'':`<div class="prox"><small>Próximo jogo: ${titulo(f).toLowerCase()}</small><div>${lado(K.eu)}<i>x</i>${lado(A,1)}</div></div>`;
-  const bt=ver==='tabela'?[['Voltar',()=>cup()]]:K.fim?[['Novo campeonato',pickCup],['Ver tabela',()=>cup('tabela')],['Voltar',menu]]:[['Continuar',cupCard],['Mudar meu time',()=>setup(0,false,()=>cup(),()=>cup(),K.eu)],...(f?[['Ver tabela',()=>cup('tabela')]]:[]),['Recomeçar',()=>show('<h2>Recomeçar o campeonato?</h2><p>A tabela atual será apagada.</p>',[['Continuar no atual',()=>cup()],['Recomeçar',pickCup]],true)],['Voltar',menu]];
+  const J=!K.fim&&K.jogo,prox=K.fim||!A?'':`<div class="prox"><small>${J?`Jogo em andamento: ${J.score[0]} a ${J.score[1]}, rodada ${J.round}`:`Próximo jogo: ${titulo(f).toLowerCase()}`}</small><div>${lado(K.eu)}<i>x</i>${lado(A,1)}</div></div>`;
+  const bt=ver==='tabela'?[['Voltar',()=>cup()]]:K.fim?[['Novo campeonato',pickCup],['Ver tabela',()=>cup('tabela')],['Voltar',menu]]:[...(J?[['Voltar ao jogo',retomar]]:[['Continuar',cupCard],['Mudar meu time',()=>setup(0,false,()=>cup(),()=>cup(),K.eu)]]),...(f?[['Ver tabela',()=>cup('tabela')]]:[]),['Recomeçar',()=>show('<h2>Recomeçar o campeonato?</h2><p>A tabela atual será apagada.</p>',[['Continuar no atual',()=>cup()],['Recomeçar',pickCup]],true)],['Voltar',menu]];
   show(`<h2 class="copa">${K.fim==='ganhou'?TACA:''}Campeonato da casa</h2>${prox}${corpo}${prox?'':`<p>${txt}</p>`}`,bt,true);
   $('card').classList.add('larga');pics();
 }
@@ -446,7 +456,7 @@ function snapshot(cvs,m){ // desenha uma partida parada num quadrinho
 function cupEnd(){
   const [a,b]=G.score,won=a>b,eu=eqDe(K.eu),art=eu.de==='da'?'A':'O';
   if(!G.done){
-    G.done=true;G.fase=fase();playRound([a,b]);
+    G.done=true;delete K.jogo;G.fase=fase();playRound([a,b]);
     if(!G.fase){if(fase()&&!foe())K.fim='fora'}else if(!won)K.fim='perdeu';else if(fase()===3){K.fim='ganhou';TACAS=++K.tacas}
     if(K.fim)while(fase()<3)playRound();else sorteio();saveCup();
   }
@@ -454,19 +464,32 @@ function cupEnd(){
   const txt=f===0?`${won?'Mais 3 pontos':a===b?'Mais 1 ponto':'Nenhum ponto'}. ${art} ${eu.nome} ${K.liga.length<7?'está':'terminou'} em ${pos}º${K.liga.length<7?'':pos<5?' e vai à semifinal!':' e ficou fora da semifinal'}`:camp?`${art} ${eu.nome} é o time campeão da casa`:won?`${art} ${eu.nome} está na final!`:`${DE[1]==='da'?'A':'O'} ${NAME[1]} ${f===2?'levou a taça':'vai à final'}`;
   show(`<h2 class="copa">${camp?TACA:''}${camp?'Campeão!':won?'Você venceu!':a===b?'Empate!':f?'Fim da linha':'Você perdeu'}</h2><p>Placar final: ${a} a ${b}. ${txt}${/!$/.test(txt)?'':'.'}</p>`,bt);
 }
+/* A partida do campeonato fica guardada em K.jogo a cada rodada, e a jogada vale assim que é confirmada (vai).
+   Sair, fechar o app ou ficar sem bateria não apaga o placar: a pessoa volta para a mesma rodada. */
+function guarda(mais){const {bot,...g}=G;K.jogo={...JSON.parse(JSON.stringify(g)),...mais};saveCup()}
+function retomar(){
+  const {vai,resta,...g}=JSON.parse(JSON.stringify(K.jogo));G=g;bodies=copy(G.b);note='';upright=false;$('over').hidden=true;
+  if(!vai){hud();plan(0);if(resta&&deadline)deadline=performance.now()+Math.max(3000,resta);return}
+  const s=simulate(G,G.aims,G.use);G.last=s.g;G.end={b:rest(s.w.b),items:s.w.items,inv:s.w.inv};if(s.g>=0)G.score[s.g]++;keepRound(s.g);
+  if(over()){G.phase='done';bodies=copy(G.end.b);hud();return after(s.g)}
+  forward(s.g);openRound();
+}
+function desistir(){
+  show('<h2>Desistir da partida?</h2><p>Vale como derrota por 3 a 0 no campeonato.</p>',[['Continuar jogando',()=>{pausa=false;$('over').hidden=true;hud()}],['Desistir',()=>{pausa=false;anim=null;endCheer();clearTimeout(auto);G.score=[0,3];G.end={b:copy(G.b),items:[],inv:[[],[]]};bodies=copy(G.b);G.phase='done';hud();cupEnd()}]]);
+}
 /* Engrenagem: continuar, som e sair. Fora do online, a partida e o relógio param enquanto ela está aberta */
 let pausa=false;
 function options(){
   if(!G||!$('over').hidden)return;const N=G.net,T=G.tut;drag=null;pausa=!N;if(pausa)Som.slide(0);
-  const volta=()=>{pausa=false;$('over').hidden=true;hud()},sai=()=>{pausa=false;T?menu():G.cup?cup():N?quit():menu()};
-  show(`<h2>${T?'Treino':pausa?'Partida pausada':'Opções'}</h2><p>${T?'Você pode voltar ao tutorial quando quiser.':G.cup?'Se sair, o campeonato fica guardado, mas esta partida recomeça do zero.':N?'No online o tempo continua correndo. Se você sair, a partida acaba para os dois.':'Se sair, esta partida se perde.'}</p>`,
-    [['Continuar',volta],[S.mute?'Ligar o som':'Desligar o som',()=>{$('mute').click();$('c1').textContent=S.mute?'Ligar o som':'Desligar o som'}],[T?'Sair do treino':N?'Sair da sala':'Sair da partida',sai]]);
+  const volta=()=>{pausa=false;$('over').hidden=true;hud()},sai=()=>{pausa=false;if(G.cup&&G.phase==='plan'&&deadline&&K.jogo){K.jogo.resta=deadline-performance.now();saveCup()}T?menu():G.cup?cup():N?quit():menu()};
+  show(`<h2>${T?'Treino':pausa?'Partida pausada':'Opções'}</h2><p>${T?'Você pode voltar ao tutorial quando quiser.':G.cup?'Se sair, a partida fica guardada com este placar e continua desta rodada.':N?'No online o tempo continua correndo. Se você sair, a partida acaba para os dois.':'Se sair, esta partida se perde.'}</p>`,
+    [['Continuar',volta],[S.mute?'Ligar o som':'Desligar o som',()=>{$('mute').click();$('c1').textContent=S.mute?'Ligar o som':'Desligar o som'}],[T?'Sair do treino':N?'Sair da sala':G.cup?'Sair e continuar depois':'Sair da partida',sai],...(G.cup?[['Desistir da partida',desistir]]:[])]);
 }
 
 /* ---------- Treino: três jogadas em que sempre dá para marcar ---------- */
 const LESSON=[null,
   {put:{3:[W-430,H/2+30],8:[W-250,H/2+30]},only:[3],say:'Toque na Manteiga, puxe para trás e solte. Ela vai para o lado contrário, como na sinuca.',then:'Isso! Agora toque em Confirmar.',from:3},
-  {put:{0:[150,H/2],2:[W-560,H/2+140],8:[W-430,H/2-20]},only:[],inv:['ven'],say:'Agora um poder: o Vento. Toque no ventilador, aqui embaixo.',then:'Ventilador apontado. Toque em Confirmar e veja a bola voar.'},
+  {put:{0:[150,H/2],2:[W-560,H/2+140],8:[W-430,H/2-20]},only:[],inv:['ven'],say:'Agora um poder: o Vento. Toque no botão do ventilador.',then:'Ventilador apontado. Toque em Confirmar e veja a bola voar.'},
   {put:{0:[110,H/2],1:[W-520,H/2-150],2:[W-540,H/2+150],3:[W-400,H/2+10],8:[W-290,H/2],4:[W-90,H/2-130],7:[W-480,H/2+250]},only:[0,1,2,3],inv:['fer'],say:'Jogo de verdade: mire quantos bonecos quiser. Tudo se mexe junto, até o adversário.',then:'Quando estiver bom, toque em Confirmar.',from:3}];
 function tutorial(){
   const team=[['sal','tpa','gel','man'],['gel','tpa','sal','man']];
@@ -652,11 +675,12 @@ function aimCamera(){
   if(!G){ // tela inicial: perto dos bonecos, deixando lugar para o título e os botões
     const low=h<=480;const q=raw(W/2,HOME,0);s=Math.min(low?w*.52/400:Math.min(w,640)/430,h/(low?330:600))/q[2];ox=low?w*.27:w/2;oy=(low?h*.68:Math.min(h*.56,h-350))-s*q[1];
   }else{
+    const lado=box.pad===undefined&&VH<=480&&VW>620,cl=lado?App.corte.l:0,cr=lado?Math.max(10,App.corte.r)+118:0; // celular deitado: câmera do aparelho e coluna de botões
     const pad=box.pad??document.querySelector('header').offsetHeight,H0=h-pad; // o placar fica por cima da cozinha
     let a=1e9,b=-1e9,c0=1e9,d0=-1e9;
     for(const x of [-58,W+58])for(const y of [-22,H+22])for(const z of [0,50]){const q=raw(x,y,z);a=Math.min(a,q[0]);b=Math.max(b,q[0]);c0=Math.min(c0,q[1]);d0=Math.max(d0,q[1])}
-    s=Math.min((w-8)/(b-a),(H0-8)/(d0-c0));const topo=raw(W*.18,-145,h<=480?96:128)[1];s=Math.min(s,(h-8)/(d0-topo)); // os técnicos cabem inteiros, entre os placares
-    ox=w/2-s*(a+b)/2;const room=H0-s*(d0-c0);oy=Math.min(h-4-s*d0,Math.max(pad+room*.62-s*c0,4-s*topo)); // sobra mais espaço em cima, onde está a bancada
+    s=Math.min((w-8-cl-cr)/(b-a),(H0-8)/(d0-c0));const topo=raw(W*.18,-145,142)[1];s=Math.min(s,(h-10)/(d0-topo)); // os técnicos cabem inteiros, entre os placares
+    ox=(w+cl-cr)/2-s*(a+b)/2;const room=H0-s*(d0-c0);oy=Math.min(h-4-s*d0,Math.max(pad+room*.62-s*c0,6-s*topo)); // sobra mais espaço em cima, onde está a bancada
   }
   view={s,S,K,pr:(x,y,z=0)=>{const q=raw(x,y,z);return [ox+q[0]*s,oy+q[1]*s,q[2]*s]},
     inv:(u,v)=>{u=(u-ox)/s;v=(v-oy)/s;const Y=v*CAM/(S*CAM+v*K),X=u*(CAM-Y*K)/CAM;return [W/2+X,H/2+Y]}};

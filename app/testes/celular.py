@@ -86,16 +86,19 @@ print(p.js("navigator.userAgent"), p.js("[innerWidth,innerHeight,devicePixelRati
 p.js("window.ERROS=[];addEventListener('error',e=>ERROS.push(e.message));addEventListener('unhandledrejection',e=>ERROS.push(String(e.reason)));0")
 confere('reconhece que está no app', p.js('App.on'))
 confere('letras do jogo', p.js(LETRAS))
+corte = p.js('[App.corte.l,App.corte.r,innerWidth,innerHeight].join()'); print('espaço da câmera e tela:', corte)
+tela = [int(x) for x in re.findall(r'(\d+)x(\d+)', adb('shell', 'wm', 'size'))[-1]]
+confere('deitado e até a borda', p.js('innerWidth>innerHeight') and abs(p.js('innerWidth*devicePixelRatio') - max(tela)) < 8, corte)
 print('video:', p.js("(async()=>{const o=[];for(const c of ['avc1.640028','avc1.4d0028','avc1.42001f'])try{o.push(c+' '+(await VideoEncoder.isConfigSupported({codec:c,width:1080,height:1920,bitrate:6e6,framerate:30})).supported)}catch(e){o.push(c+' '+e)}try{o.push('aac '+(await AudioEncoder.isConfigSupported({codec:'mp4a.40.2',sampleRate:48000,numberOfChannels:1,bitrate:96000})).supported)}catch(e){o.push('audio '+e)}return o.join(', ')})()"))
 
 # mira com um dedo de verdade: no tutorial, Confirmar só liga depois de mirar
 p.toca('Tutorial'); p.espera("!document.getElementById('ok').hidden&&document.getElementById('ok').disabled", 20); time.sleep(3)
-tam = [int(x) for x in re.findall(r'(\d+)x(\d+)', adb('shell', 'wm', 'size'))[-1]]
+tam = [int(x) for x in re.findall(r'(\d+)x(\d+)', adb('shell', 'wm', 'size'))[-1]][::-1]
 antes, achou = p.js("document.getElementById('ok').disabled"), False
-for fy in range(12, 80, 4):
-    for fx in range(28, 76, 6):
+for fy in range(30, 92, 5):
+    for fx in range(18, 74, 3):
         x, y = tam[0] * fx // 100, tam[1] * fy // 100
-        adb('shell', 'input', 'swipe', str(x), str(y), str(x), str(y - 170), '200')
+        adb('shell', 'input', 'swipe', str(x), str(y), str(x - 170), str(y), '200')
         if not p.js("document.getElementById('ok').disabled"):
             achou = True
             break
@@ -152,6 +155,15 @@ confere('sem erros no jogo', not p.js('ERROS.length'), str(p.js('ERROS.join(" | 
 p = abre(); p.toca('Jogar online'); time.sleep(.5); p.toca('Criar sala'); time.sleep(.5); p.toca('Pronto')
 confere('criar sala online', p.espera("!!document.querySelector('#card .code')", 40), p.js(CARTAO).replace('\n', ' ')[:160]); foto('10-sala')
 p.toca('Mandar convite'); time.sleep(3); foto('11-convite'); adb('shell', 'input', 'keyevent', '4'); time.sleep(1); p.toca('Cancelar'); time.sleep(2)
+
+# teclado aberto: o campo do código e o botão continuam à vista
+p.toca('Entrar com código'); time.sleep(1); adb('shell', 'input', 'tap', str(tela[1] // 2), str(tela[0] // 2)); time.sleep(4)
+print('altura com teclado:', p.js('innerHeight'), p.js("(()=>{const a=document.getElementById('cod').getBoundingClientRect(),b=document.getElementById('c0').getBoundingClientRect();return [a.top,a.bottom,b.top,b.bottom].map(Math.round).join()})()")); foto('11b-teclado')
+
+# campeonato: fechar o app no meio da partida não apaga o placar
+p = abre(); p.toca('Campeonato'); time.sleep(1); p.js("document.getElementById('eq0').click()"); time.sleep(1); foto('11c-tabela'); p.toca('Continuar'); time.sleep(1); p.toca('Jogar'); time.sleep(3); foto('11d-campeonato')
+p = abre(); p.toca('Campeonato'); time.sleep(1)
+confere('partida do campeonato guardada', p.toca('Voltar ao jogo'))
 
 # sem internet
 adb('shell', 'cmd', 'connectivity', 'airplane-mode', 'enable'); time.sleep(3)

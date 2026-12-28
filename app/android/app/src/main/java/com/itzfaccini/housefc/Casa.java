@@ -9,6 +9,7 @@ import android.os.Environment;
 import android.provider.MediaStore;
 import android.util.Base64;
 import androidx.core.content.FileProvider;
+import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
@@ -45,6 +46,22 @@ public class Casa extends Plugin {
             int n;
             while ((n = e.read(b)) > 0) para.write(b, 0, n);
         }
+    }
+
+    private static JSObject corte = new JSObject();
+
+    /** O espaço da câmera do celular, em cada lado, para o jogo desenhar até a borda sem esconder botões. */
+    void avisaCorte(int esquerda, int direita) {
+        JSObject q = new JSObject();
+        q.put("l", esquerda);
+        q.put("r", direita);
+        corte = q;
+        notifyListeners("corte", q);
+    }
+
+    @PluginMethod
+    public void corte(PluginCall call) {
+        call.resolve(corte);
     }
 
     @PluginMethod
