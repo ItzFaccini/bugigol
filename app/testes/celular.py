@@ -67,7 +67,7 @@ ABERTO = "!document.getElementById('over').hidden"
 CARTAO = "document.getElementById('card').innerText"
 LETRAS = "(async()=>{const a=await Promise.all(['20px \"Lilita One\"','20px Figtree','700 20px Figtree'].map(f=>document.fonts.load(f)));return a.every(x=>x.length&&x[0].status==='loaded')})()"
 # o celular virtual não tem placa de vídeo: o vídeo de teste é pequeno e curto, mas passa por todo o caminho de verdade
-VIDEO_CURTO = "(()=>{const m=Video.make;Video.make=o=>{const k=document.createElement('canvas');k.width=360;k.height=640;const x=k.getContext('2d');let t0=performance.now(),d=0;return m({...o,w:360,h:640,frames:Math.min(o.frames,30),paint:i=>{const a=performance.now();x.drawImage(o.paint(i),0,0,360,640);d+=performance.now()-a;window.TEMPO=`desenho ${Math.round(d/(i+1))} ms, total ${Math.round((performance.now()-t0)/(i+1))} ms por quadro`;return k}})}})()"
+VIDEO_CURTO = "(()=>{const m=Video.make;Video.make=o=>{const k=document.createElement('canvas');k.width=360;k.height=640;const x=k.getContext('2d');let t0=performance.now(),d=0;return m({...o,w:360,h:640,frames:Math.min(o.frames,12),paint:i=>{const a=performance.now();x.drawImage(o.paint(i),0,0,360,640);d+=performance.now()-a;window.TEMPO=`desenho ${Math.round(d/(i+1))} ms, total ${Math.round((performance.now()-t0)/(i+1))} ms por quadro`;return k}})}})()"
 
 
 def abre():
@@ -78,6 +78,7 @@ def abre():
 
 adb('install', '-r', 'app/house-fc-teste.apk')
 adb('logcat', '-c')
+adb('shell', 'settings', 'put', 'secure', 'immersive_mode_confirmations', 'confirmed') # sem isto, o aviso de tela cheia do Android cobre o jogo e engole os toques
 p = abre()
 time.sleep(4)
 foto('1-inicio')
@@ -87,6 +88,27 @@ confere('reconhece que está no app', p.js('App.on'))
 confere('letras do jogo', p.js(LETRAS))
 print('video:', p.js("(async()=>{const o=[];for(const c of ['avc1.640028','avc1.4d0028','avc1.42001f'])try{o.push(c+' '+(await VideoEncoder.isConfigSupported({codec:c,width:1080,height:1920,bitrate:6e6,framerate:30})).supported)}catch(e){o.push(c+' '+e)}try{o.push('aac '+(await AudioEncoder.isConfigSupported({codec:'mp4a.40.2',sampleRate:48000,numberOfChannels:1,bitrate:96000})).supported)}catch(e){o.push('audio '+e)}return o.join(', ')})()"))
 
+# mira com um dedo de verdade: no tutorial, Confirmar só liga depois de mirar
+p.toca('Tutorial'); p.espera("!document.getElementById('ok').hidden&&document.getElementById('ok').disabled", 20); time.sleep(3)
+tam = [int(x) for x in re.findall(r'(\d+)x(\d+)', adb('shell', 'wm', 'size'))[-1]]
+antes, achou = p.js("document.getElementById('ok').disabled"), False
+for fy in range(12, 80, 4):
+    for fx in range(28, 76, 6):
+        x, y = tam[0] * fx // 100, tam[1] * fy // 100
+        adb('shell', 'input', 'swipe', str(x), str(y), str(x), str(y - 170), '200')
+        if not p.js("document.getElementById('ok').disabled"):
+            achou = True
+            break
+    if achou:
+        break
+time.sleep(.5); foto('1b-mira')
+confere('mirar com o dedo', bool(antes and achou), f'antes desligado: {antes}, ponto {fx},{fy}')
+p = abre(); time.sleep(3); p.js("window.ERROS=[];addEventListener('error',e=>ERROS.push(e.message));addEventListener('unhandledrejection',e=>ERROS.push(String(e.reason)));0")
+print('quadro de vídeo:', p.js('''(async()=>{const o=[],T=()=>performance.now();for(const [w,h] of [[360,640],[1080,1920]])for(const willReadFrequently of [false,true]){
+ const k=document.createElement('canvas');k.width=w;k.height=h;const x=k.getContext('2d',{willReadFrequently});let q=0,a=0,b=0,r=0;const e=new VideoEncoder({output:()=>q++,error:z=>o.push(String(z))});
+ e.configure({codec:'vp09.00.40.08',width:w,height:h,bitrate:4e6,framerate:30});for(let i=0;i<3;i++){let t=T();x.fillStyle=['red','lime','blue'][i];x.fillRect(0,0,w,h);const f=new VideoFrame(k,{timestamp:i*33333});a+=T()-t;t=T();e.encode(f);f.close();while(q<=i&&T()-t<30000)await new Promise(z=>setTimeout(z,1));b+=T()-t;t=T();await new Promise(z=>{const c=new MessageChannel();c.port1.onmessage=z;c.port2.postMessage(0)});r+=T()-t}
+ e.close();o.push(`${w} leitura ${willReadFrequently}: criar ${Math.round(a/3)} codificar ${Math.round(b/3)} respiro ${Math.round(r/3)} ms`)}return o.join(' | ')})()'''))
+
 # partida
 p.toca('Contra o computador'); time.sleep(1.5); foto('2-time')
 p.js("(()=>{const t=document.getElementById('timed');if(t.checked)t.click()})()")
@@ -95,24 +117,6 @@ adb('shell', 'input', 'keyevent', '4'); p.espera(ABERTO, 15); time.sleep(1)
 confere('voltar abre as opções na partida', p.js(ABERTO) and 'pausada' in p.js(CARTAO)); foto('4-opcoes')
 adb('shell', 'input', 'keyevent', '4'); p.espera('!(' + ABERTO + ')', 15)
 confere('voltar fecha as opções', not p.js(ABERTO))
-
-# um toque de verdade: puxa um boneco para trás com o dedo
-g = p.js("(()=>{const r=document.getElementById('cv').getBoundingClientRect();return [r.left,r.top,r.width,r.height,devicePixelRatio]})()")
-print('campo na tela', g)
-tam = [int(x) for x in re.findall(r'(\d+)x(\d+)', adb('shell', 'wm', 'size'))[-1]]
-antes = p.js("document.getElementById('ok').disabled")
-achou = False
-for fx in range(30, 75, 6):
-    for fy in range(12, 50, 5):
-        x, y = tam[0] * fx // 100, tam[1] * fy // 100
-        adb('shell', 'input', 'swipe', str(x), str(y), str(x), str(y - 160), '250')
-        if not p.js("document.getElementById('ok').disabled"):
-            achou = True
-            break
-    if achou:
-        break
-time.sleep(.5); foto('5-mira')
-confere('mirar com o dedo', achou, f'botão antes desligado: {antes}')
 
 # joga até o fim
 fim = time.time() + 420
