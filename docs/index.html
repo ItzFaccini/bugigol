@@ -106,7 +106,7 @@ body:not(.casa) #mute{display:none}main:has(#over:is(.solid,.dim):not([hidden]))
 <script src="regras.js?v=6"></script>
 <script src="som.js?v=2"></script>
 <script src="video.js?v=2"></script>
-<script src="comodos.js?v=5"></script>
+<script src="comodos.js?v=6"></script>
 <script src="online.js?v=5"></script>
 <script>
 {
@@ -858,6 +858,7 @@ function bottle(t,x,y,z,ball,mood,at,skin=G?.skin?.[t]){ // mood: 1 fez gol, -1 
   const v0=view,u=mood>0?hop(at):0,q=mood<0?1-.12*Math.min(1,at*2):1,lean=mood<0?0:Math.max(-13,Math.min(13,(ball.x-x)/45));
   view={...v0,pr:(a,b,h=0)=>v0.pr(a+(h-z)/150*lean,b,z+(h-z)*q+u)};const P=h=>z+h,[side,col,edge]=[SIDE[t],COL[t],EDGE[t]];
   skin=skin||'coz'+t;const casa=casaDe(skin),eq=eqDe(skin),mos=skin==='coz1';let f=y+41,olho=74,boca=50,ink='#14213d',lado=14;
+  if(mood>0&&eq.atras){const w=view;view=v0;eq.atras({x,y,z:z+u,v:at});c.globalAlpha=1;view=w}
   if(eq.tecnico){const a=eq.tecnico(x,y,P,col,side,edge);f=y+a.f;olho=a.olho;boca=a.boca;ink=a.ink;lado=a.lado||14}else{
   cyl(x,y,37,41,P(0),P(90),side,side,edge);cyl(x,y,41,19,P(90),P(114),col,col,edge);cyl(x,y,41,41,P(4),P(88),col,col,col);
   cyl(x,y,23,23,P(112),P(124),'#dfe5ee','#fff','#5b6678');cyl(x,y,12,4,P(124),P(156),'#dfe5ee','#fff','#5b6678');
@@ -867,7 +868,7 @@ function bottle(t,x,y,z,ball,mood,at,skin=G?.skin?.[t]){ // mood: 1 fez gol, -1 
   const m=mood>0?-9:mood<0?6:-3;line([-1,-.5,0,.5,1].map(k=>[x+k*13*lado/14,f+1,P(boca+m*(1-k*k)-(mood<0?3:0))]),ink,4,0,true);
   eyes([-lado,lado].map(k=>[x+k,f,P(olho)]),mood<0?{x,y:y+900}:ball,1.35);
   if(mood>0&&eq.festa){view=v0;eq.festa({x,y,z:z+u,v:at});c.globalAlpha=1}
-  else if(mood>0)for(let i=0;i<26;i++){const g=at-.12-i*.07,jato=[col,edge];if(g<0||g>1)continue;const a=((i*.618)%1-.5)*230,[X,Y,k]=v0.pr(x+a*g,y,P(160)+300*g-470*g*g);c.beginPath();c.arc(X,Y,(5+i%3)*k,0,7);c.fillStyle=jato[0];c.fill();c.lineWidth=1.5*k;c.strokeStyle=jato[1];c.stroke()}
+  else if(mood>0&&!eq.atras)for(let i=0;i<26;i++){const g=at-.12-i*.07,jato=[col,edge];if(g<0||g>1)continue;const a=((i*.618)%1-.5)*230,[X,Y,k]=v0.pr(x+a*g,y,P(160)+300*g-470*g*g);c.beginPath();c.arc(X,Y,(5+i%3)*k,0,7);c.fillStyle=jato[0];c.fill();c.lineWidth=1.5*k;c.strokeStyle=jato[1];c.stroke()}
   view=v0;
 }
 function coaches(){
