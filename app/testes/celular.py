@@ -138,7 +138,12 @@ v = adb('shell', 'ls', '/sdcard/Movies/House*FC/').split('\n')[0]
 adb('pull', f'/sdcard/Movies/House FC/{v}', 'fotos/video.mp4')
 p.toca('Compartilhar'); time.sleep(4)
 confere('janela de compartilhar', bool(re.search('Chooser|Resolver', adb('shell', 'dumpsys', 'activity', 'activities')))); foto('9-compartilhar')
-adb('shell', 'input', 'keyevent', '4'); time.sleep(4)
+na_frente = lambda: PKG + '/' in (re.findall(r'mCurrentFocus=.*', adb('shell', 'dumpsys', 'window')) or [''])[-1]
+for n in range(5): # fecha a janela de compartilhar
+    if na_frente():
+        break
+    adb('shell', 'input', 'keyevent', '4'); time.sleep(3)
+print('janela de compartilhar fechada depois de', n, 'toques; tela:', p.js("document.querySelector('#card h2').textContent"))
 adb('shell', 'input', 'keyevent', '4'); p.espera("/Replays da partida/.test(" + CARTAO + ")", 15)
 confere('voltar sai do vídeo para os replays', 'Replays da partida' in p.js(CARTAO))
 confere('sem erros no jogo', not p.js('ERROS.length'), str(p.js('ERROS.join(" | ")')))
