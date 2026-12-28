@@ -7,7 +7,7 @@ const App=(()=>{
   }
   const corte={l:0,r:0}; // espaço da câmera do celular, em cada lado da tela
   if(on){const usa=q=>{if(!q)return;corte.l=q.l||0;corte.r=q.r||0;const s=document.documentElement.style;s.setProperty('--cl',corte.l+'px');s.setProperty('--cr',corte.r+'px');dispatchEvent(new Event('resize'))};N.Casa.addListener('corte',usa);N.Casa.corte().then(usa).catch(()=>{})}
-  return {on,site,corte,
+  return {on,site,corte,lan:on&&N.Lan||null,
     salvar:async(blob,nome)=>{await envia(blob);return N.Casa.salvarVideo({nome})},
     mandar:async(blob,nome)=>{await envia(blob);return N.Casa.compartilharVideo({nome})},
     texto:texto=>N.Casa.compartilharTexto({texto}),

@@ -16,6 +16,7 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onCreate(Bundle estado) {
         registerPlugin(Casa.class);
+        registerPlugin(Lan.class);
         super.onCreate(estado);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); // a tela não apaga enquanto alguém pensa na jogada
         getBridge().getWebView().getSettings().setTextZoom(100); // letra grande do sistema não desmonta as telas do jogo

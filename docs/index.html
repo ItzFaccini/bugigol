@@ -88,6 +88,7 @@ body:not(.casa) #mute{display:none}main:has(#over:is(.solid,.dim):not([hidden]))
 #tv{position:fixed;inset:0;z-index:20;background:#0b2350;display:grid;place-items:center}#tv[hidden]{display:none}#tv #tvf{position:absolute;inset:-12%;width:124%;height:124%;filter:blur(18px) brightness(.55)}@media(min-aspect-ratio:1/1){#stop{left:auto;right:max(24px,var(--cr));transform:none}}
 #tv #tvc{position:absolute;inset:0;margin:auto;height:min(100%,calc(100vw*16/9));width:auto;aspect-ratio:9/16}
 #card video{display:block;margin:auto;height:min(400px,46vh);width:auto;aspect-ratio:9/16;border-radius:12px;background:#0f2c61}.low:not(.slim) .campo{margin-right:14px}.low #card:has(video){grid-template-columns:auto 1fr;column-gap:24px!important;align-content:center}.low #card:has(video)>*{grid-column:2}.low #card:has(video) video{grid-column:1;grid-row:1/6;height:min(330px,82vh);margin:0 18px 0 0}.low #card:has(video) h2{align-self:end}.low #card:has(video) .b{grid-template-columns:1fr}
+#perto{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}#card #perto button{background:#ffc21a;color:#14213d}
 #cod{width:100%;height:60px;font:400 34px/1 "Lilita One",Figtree,sans-serif;text-align:center;text-transform:uppercase;letter-spacing:.2em;border:2px solid #1f56b3;border-radius:12px;background:var(--panel);color:var(--ink)}.code{font:400 64px/1 "Lilita One",Figtree,sans-serif;letter-spacing:.12em;text-align:center;margin:0}.low .code{font-size:44px}
 .pw{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center}.pw canvas{width:46px;height:46px}#dica{min-height:3em}
 .low #card{width:min(720px,100%);padding:16px 20px;gap:10px}.low #card h1,.low #card h2{font-size:30px}.low #card .b{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.low #card .b button{padding:4px 8px}.low #dica{min-height:1.5em}.low #over{padding:8px 16px}.low #card{gap:8px;font-size:15px;line-height:1.35;padding:12px 18px}.low #card .seg button{min-height:40px;font-size:14px}.low label{min-height:36px}.low .team canvas{width:44px;height:44px}.low #card h2{font-size:26px!important}.low #card{gap:6px!important}.low legend{padding:0 0 2px}.low #over:not(.home){padding:4px 12px}.low #over:not(.home) #card{gap:4px!important;padding:8px 18px}.low #card .team button{padding:3px 2px 5px}
@@ -111,12 +112,13 @@ body:not(.casa) #mute{display:none}main:has(#over:is(.solid,.dim):not([hidden]))
 </div></div></main>
 <footer><span id="msg"></span><div id="chips"><button id="p0"></button><button id="p1"></button></div><div><button id="undo">Voltar atrás</button><button id="clear">Limpar</button><button class="main" id="ok">Confirmar</button></div></footer>
 <div id="tv" hidden><canvas id="tvf" width="48" height="27" aria-hidden="true"></canvas><canvas id="tvc" aria-label="Replay do gol"></canvas><button id="stop">Voltar</button></div>
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 <script src="regras.js?v=6"></script>
 <script src="som.js?v=2"></script>
 <script src="video.js?v=2"></script>
 <script src="comodos.js?v=6"></script>
 <script src="online.js?v=5"></script>
+<script src="lan.js?v=1"></script>
 <script>
 {
 const $=i=>document.getElementById(i),cv=$('cv'),wrap=$('wrap');
@@ -156,9 +158,9 @@ function show(html,btns,solid){
 const seg=(id,opts,cur)=>`<div class="seg" id="${id}">${opts.map(([v,n])=>`<button data-v="${v}" aria-pressed="${v==cur}">${n}</button>`).join('')}</div>`;
 const onSeg=(id,f)=>{$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;for(const x of $(id).children)x.setAttribute('aria-pressed',x===b);f(b.dataset.v);keep()}};
 function menu(){
-  Online.unwatch();R=null;waiting=false;const old=lastRoom();G=null;anim=null;party=null;parts=[];clearTimeout(auto);bodies=homeTeam();hud();
+  Rede.unwatch();R=null;waiting=false;const old=lastRoom();G=null;anim=null;party=null;parts=[];clearTimeout(auto);bodies=homeTeam();hud();
   const tut=[`<span class="tut"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 1 8.5 12 14l8-4v6h2V9z"/><path d="M5 12.6V16c0 1.7 3.1 3.2 7 3.2s7-1.5 7-3.2v-3.4L12 16z"/></svg><span><b>Tutorial</b><small>${S.tut?'Rever as 3 jogadas':'Aprenda a jogar em 3 jogadas'}</small></span></span>`,tutorial];
-  show('<h1>House FC</h1><span></span>',[...(old?[[`Voltar à sala ${old}`,()=>resume(old)]]:[]),...(S.tut?[]:[tut]),['Jogar online',lobby],['Campeonato',()=>cup()],['Contra o computador',()=>setup(0,true)],['Dois neste aparelho',()=>setup(0,false)],...(S.tut?[tut]:[]),['Bonecos e poderes',help]],true);
+  show('<h1>House FC</h1><span></span>',[...(old?[[`Voltar à sala ${old}`,()=>goBack(old)]]:[]),...(S.tut?[]:[tut]),['Jogar online',lobby],...(Lan.on?[['Mesmo Wi-Fi',perto]]:[]),['Campeonato',()=>cup()],['Contra o computador',()=>setup(0,true)],['Dois neste aparelho',()=>setup(0,false)],...(S.tut?[tut]:[]),['Bonecos e poderes',help]],true);
   $('over').className='home';$('card').querySelector('.tut').closest('button').classList.add('btut');fit();
 }
 // tela inicial: os quatro bonecos juntos, com os olhos seguindo o dedo ou o mouse
@@ -482,7 +484,7 @@ let pausa=false;
 function options(){
   if(!G||!$('over').hidden)return;const N=G.net,T=G.tut;drag=null;pausa=!N;if(pausa)Som.slide(0);
   const volta=()=>{pausa=false;$('over').hidden=true;hud()},sai=()=>{pausa=false;if(G.cup&&G.phase==='plan'&&deadline&&K.jogo){K.jogo.resta=deadline-performance.now();saveCup()}T?menu():G.cup?cup():N?quit():menu()};
-  show(`<h2>${T?'Treino':pausa?'Partida pausada':'Opções'}</h2><p>${T?'Você pode voltar ao tutorial quando quiser.':G.cup?'Se sair, a partida fica guardada com este placar e continua desta rodada.':N?'No online o tempo continua correndo. Se você sair, a partida acaba para os dois.':'Se sair, esta partida se perde.'}</p>`,
+  show(`<h2>${T?'Treino':pausa?'Partida pausada':'Opções'}</h2><p>${T?'Você pode voltar ao tutorial quando quiser.':G.cup?'Se sair, a partida fica guardada com este placar e continua desta rodada.':N?'O tempo continua correndo. Se você sair, a partida acaba para os dois.':'Se sair, esta partida se perde.'}</p>`,
     [['Continuar',volta],[S.mute?'Ligar o som':'Desligar o som',()=>{$('mute').click();$('c1').textContent=S.mute?'Ligar o som':'Desligar o som'}],[T?'Sair do treino':N?'Sair da sala':G.cup?'Sair e continuar depois':'Sair da partida',sai],...(G.cup?[['Desistir da partida',desistir]]:[])]);
 }
 
@@ -526,7 +528,7 @@ const lesson={
     if(g!==0){G.miss=(G.miss||0)+1;lesson.start(G.tut);$('tip').textContent=G.tut===2?'Quase! Ponha o ventilador atrás da bola e aponte para o gol da direita.':'Quase! Mire na bola, na direção do gol da direita.';return}
     G.miss=0;if(G.tut<3)return lesson.start(G.tut+1);
     S.tut=true;keep();G=null;bodies=homeTeam();hud();fit();
-    show('<h2>Você já sabe jogar!</h2><p>Mire, use os poderes e ganhe quem fizer 3 gols primeiro ou estiver na frente depois de 20 rodadas.</p>',[['Jogar online',lobby],['Campeonato',()=>cup()],['Contra o computador',()=>setup(0,true)],['Voltar ao início',menu]],true);
+    show('<h2>Você já sabe jogar!</h2><p>Mire, use os poderes e ganhe quem fizer 3 gols primeiro ou estiver na frente depois de 20 rodadas.</p>',[['Jogar online',lobby],...(Lan.on?[['Mesmo Wi-Fi',perto]]:[]),['Campeonato',()=>cup()],['Contra o computador',()=>setup(0,true)],['Voltar ao início',menu]],true);
   }
 };
 function coach(){ // balão com a instrução do momento
@@ -542,40 +544,58 @@ function ghost(now){ // mostra o gesto: um dedo puxando o boneco para trás
 }
 
 /* ---------- Online ---------- */
+let Rede=Online; // por onde a partida passa: a internet (Online) ou a mesma rede Wi-Fi (Lan)
 let R=null,waiting=false; // R: última notícia da sala; waiting: esperando alguém entrar
 const ROOM='peteleco-sala',away=()=>!!R&&!R.on?.[1-G.net.me],turnKey=()=>`${G.net.j}_${G.round}`;
-const saveRoom=c=>{try{c?localStorage.setItem(ROOM,JSON.stringify([c,Date.now()])):localStorage.removeItem(ROOM)}catch{}};
+const saveRoom=c=>{try{c?localStorage.setItem(ROOM,JSON.stringify([c,Date.now(),Rede===Lan?1:0])):localStorage.removeItem(ROOM)}catch{}};
 function lastRoom(){try{const [c,t]=JSON.parse(localStorage.getItem(ROOM));return Date.now()-t<6*36e5?c:''}catch{return ''}}
+function goBack(c){try{Rede=JSON.parse(localStorage.getItem(ROOM))[2]&&Lan.on?Lan:Online}catch{}resume(c)}
+let pedido=0; // muda quando a pessoa cancela a espera
 const myTeam=t=>({team:S.team[t],form:S.form[t],skin:S.skin});
-function busy(t){show(`<h2>${t}</h2><p>Só um instante.</p>`,[['Cancelar',()=>{Online.leave();menu()}]],true)}
+function busy(t){const n=++pedido;show(`<h2>${t}</h2><p>Só um instante.</p>`,[['Cancelar',()=>{pedido++;Rede.leave();menu()}]],true);return n}
 function trouble(e){
-  const m={sala:'Não achei essa sala. Confira o código com quem criou.',cheia:'Essa sala já tem dois jogadores.'}[e.message]||'Não consegui conectar. Confira a internet e tente de novo.';
-  if(e.message==='sala')saveRoom('');console.warn(e);show(`<h2>Não deu certo</h2><p>${m}</p>`,[['Tentar de novo',lobby],['Voltar ao início',menu]],true);
+  const m={sala:'Não achei essa sala. Confira o código com quem criou.',cheia:'Essa sala já tem dois jogadores.',semwifi:'Este celular não está em nenhuma rede Wi-Fi. Entre numa rede ou ligue o ponto de acesso.',versao:'Os dois celulares precisam da mesma versão do jogo.'}[Rede===Lan&&e.message==='sala'?'':e.message]||(Rede===Lan?'Não achei a sala. Confira se os dois celulares estão na mesma rede Wi-Fi e se a sala continua aberta.':'Não consegui conectar. Confira a internet e tente de novo.');
+  if(e.message==='sala')saveRoom('');console.warn(e);show(`<h2>Não deu certo</h2><p>${m}</p>`,[['Tentar de novo',()=>Rede===Lan?perto():lobby()],['Voltar ao início',menu]],true);
 }
 function lobby(){
+  Rede=Online;
   show('<h2>Jogar online</h2><p>Crie uma sala e mande o código para um amigo, ou entre na sala dele. Cada um joga no próprio aparelho.</p>',
     [['Criar sala',()=>setup(0,false,host,lobby)],['Entrar com código',()=>askCode()],['Voltar',menu]],true);
 }
+/* Mesma rede Wi-Fi: as salas abertas aparecem sozinhas; o código fica de reserva */
+function perto(){
+  Rede=Lan;const n=++pedido;
+  show('<h2>Mesmo Wi-Fi</h2><p>Os dois celulares precisam estar na mesma rede Wi-Fi, ou um no ponto de acesso do outro. Não usa internet.</p><div id="perto" aria-live="polite"><p>Procurando salas por perto...</p></div>',
+    [['Criar sala',()=>setup(0,false,host,perto)],['Entrar com código',()=>askCode()],['Voltar',menu]],true);
+  let antes='';const busca=async()=>{
+    let l=[];try{l=await Lan.salas()}catch(e){console.warn(e)}
+    if(n!==pedido||!$('perto'))return;const t=l.map(q=>q.ip).join();
+    if(t!==antes){antes=t;$('perto').innerHTML=l.length?l.map((q,i)=>`<button data-i="${i}">Entrar na sala ${q.c}</button>`).join(''):'<p>Procurando salas por perto...</p>';
+      for(const b of $('perto').querySelectorAll('button'))b.onclick=()=>{const q=l[b.dataset.i];pedido++;setup(1,false,()=>guest(q.c,q.ip),perto)}}
+    setTimeout(busca,800)};busca();
+}
 function askCode(c=''){
   show('<h2>Código da sala</h2><p>São 4 letras.</p><input id="cod" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Código da sala">',
-    [['Continuar',()=>{const v=$('cod').value.trim().toUpperCase();if(/^[A-Z]{4}$/.test(v))setup(1,false,()=>guest(v),()=>askCode(v));else $('cod').focus()}],['Voltar',lobby]],true);
+    [['Continuar',()=>{const v=$('cod').value.trim().toUpperCase();if(/^[A-Z]{4}$/.test(v))setup(1,false,()=>guest(v),()=>askCode(v));else $('cod').focus()}],['Voltar',()=>Rede===Lan?perto():lobby()]],true);
   $('cod').value=c;$('cod').focus();$('cod').onkeydown=e=>{if(e.key==='Enter')$('c0').click()};
 }
 async function host(){
-  busy('Criando a sala');
-  try{const c=await Online.create(myTeam(0),S.timed);saveRoom(c);wait(c)}catch(e){trouble(e)}
+  const n=busy('Criando a sala');
+  try{const c=await Rede.create(myTeam(0),S.timed);if(n!==pedido)return Rede.leave();saveRoom(c);wait(c)}catch(e){if(n===pedido)trouble(e)}
 }
 function wait(c){
-  waiting=true;Online.watch(0,onRoom);const link=`${App.on?App.site:location.origin+location.pathname}?sala=${c}`;
+  waiting=true;Rede.watch(0,onRoom);
+  if(Rede===Lan)return show(`<h2>Sala criada</h2><p>No outro celular, toque em <b>Mesmo Wi-Fi</b>: esta sala aparece na lista. Se não aparecer, use o código.</p><p class="code">${c}</p>`,[['Cancelar',quit]],true);
+  const link=`${App.on?App.site:location.origin+location.pathname}?sala=${c}`;
   show(`<h2>Sala criada</h2><p>Mande este código para o seu amigo. A partida começa quando ele entrar.</p><p class="code">${c}</p><p id="ok2"></p>`,
     [['Mandar convite',async()=>{try{if(App.on)await App.texto(`Bora jogar House FC? Código: ${c}\n${link}`);else if(navigator.share)await navigator.share({title:'House FC',text:`Bora jogar House FC? Código: ${c}`,url:link});else{await navigator.clipboard.writeText(link);$('ok2').textContent='Link copiado. É só colar na conversa.'}}catch{}}],
      ['Cancelar',quit]],true);
 }
-async function guest(c){
-  busy('Entrando na sala');
-  try{const me=await Online.join(c,myTeam(1));saveRoom(c);if(me===0||(await Online.room(c)).pronto)return resume(c);enter(me)}catch(e){trouble(e)}
+async function guest(c,onde){
+  const n=busy('Entrando na sala');
+  try{const me=await Rede.join(c,myTeam(1),onde);if(n!==pedido)return Rede.leave();saveRoom(c);if(me===0||(await Rede.room(c)).pronto)return resume(c);enter(me)}catch(e){if(n===pedido)trouble(e)}
 }
-function enter(me){waiting=true;Online.watch(me,d=>{if(d&&waiting){R=d;startNet(me,0);openRound()}onRoom(d)})}
+function enter(me){waiting=true;Rede.watch(me,d=>{if(d&&waiting){R=d;startNet(me,0);openRound()}onRoom(d)})}
 function startNet(me,j){
   waiting=false;const T=[0,1].map(t=>JSON.parse(R.time[t]));
   const team=T.map(t=>t.team.length===4&&t.team.every(k=>TYPES[k])&&okTeam(t.team)?t.team:['sal','tpa','gel','man']),form=T.map(t=>FORMS[t.form]?t.form:'equ');
@@ -585,7 +605,7 @@ function startNet(me,j){
   G.skin=duelo(...sk);G.room=tira(Object.keys(LAR));setTimeout(()=>G&&G.round===1&&flash(`${NAME[0]} x ${NAME[1]}. Campo: ${LAR[G.room].nome}.`),300);
 }
 function onRoom(d){
-  if(!d){if(!G&&!waiting)return;const w=waiting;Online.unwatch();saveRoom('');clearTimeout(auto);anim=null;closeTV();endCheer();Som.slide(0);G=null;waiting=false;bodies=homeTeam();hud();fit();
+  if(!d){if(!G&&!waiting)return;const w=waiting;Rede.unwatch();saveRoom('');clearTimeout(auto);anim=null;closeTV();endCheer();Som.slide(0);G=null;waiting=false;bodies=homeTeam();hud();fit();
     return show(`<h2>${w?'Sala encerrada':'O adversário saiu'}</h2><p>${w?'Essa sala não existe mais.':'A partida acabou.'}</p>`,[['Voltar ao início',menu]],true)}
   R=d;if(waiting&&d.u1&&d.time[1]){startNet(0,0);return openRound()}
   if(!G||!G.net)return;const v=d.rev&&d.rev[G.net.j+1];
@@ -595,14 +615,14 @@ function onRoom(d){
   }
   if(G.phase==='plan'||G.phase==='wait')readFoe();if(G.phase==='plan'&&!drag)hud();if(G.phase==='wait'){hud();meet()}
 }
-function askRematch(){Online.rematch(G.net.j+1,G.net.me).catch(()=>{});waitRematch()}
+function askRematch(){Rede.rematch(G.net.j+1,G.net.me).catch(()=>{});waitRematch()}
 function waitRematch(){if(!$('c0').textContent.startsWith('Revanche'))return;$('c0').textContent='Esperando o adversário...';$('c0').disabled=true}
-function quit(){Online.leave();saveRoom('');menu()}
+function quit(){Rede.leave();saveRoom('');menu()}
 let shown='',shownAt=0,holding=0; // poder que o adversário já está vendo e desde quando
 function share(){
   if(!G||!G.net||G.phase!=='plan'||drag?.at)return;
   const u=G.use[G.net.me],t=u?JSON.stringify(u):'';if(t===shown)return;
-  shown=t;shownAt=u?performance.now():0;Online.showPower(G.net.me,JSON.stringify({r:turnKey(),u:u||null})).catch(e=>console.warn(e));
+  shown=t;shownAt=u?performance.now():0;Rede.showPower(G.net.me,JSON.stringify({r:turnKey(),u:u||null})).catch(e=>console.warn(e));
 }
 function readFoe(){ // poder do adversário nesta rodada; se apareceu agora, garante 5 segundos para reagir
   const t=1-G.net.me;let q=null;try{q=JSON.parse(R.poder?.[t]||'null')}catch{}
@@ -614,13 +634,13 @@ async function undo(){
   if(!canUndo())return;const g=G,k=turnKey(),m=g.net.me;
   if(holding){clearTimeout(holding);holding=0;return replan(m)}
   g.undoing=true;hud();
-  try{await Online.undo(k,m);g.undoing=false;if(G===g&&turnKey()===k&&g.phase==='wait')replan(m)}
+  try{await Rede.undo(k,m);g.undoing=false;if(G===g&&turnKey()===k&&g.phase==='wait')replan(m)}
   catch(e){g.undoing=false;if(G===g&&g.phase==='wait'){hud();meet()}} // o outro confirmou antes: a rodada segue
 }
 function sendPlan(){
   const g=G,m=g.net.me,k=turnKey(),p={a:g.aims.slice(m*4,m*4+4),u:g.use[m]};
   share();g.phase='wait';fillPlan(JSON.parse(JSON.stringify(p)),m); // passa pela mesma limpeza que o outro lado faz, para a conta ser idêntica
-  const go=()=>{holding=0;if(G!==g||g.phase!=='wait')return;Online.send(k,m,p,mark(g)).catch(e=>console.warn(e));hud()};
+  const go=()=>{holding=0;if(G!==g||g.phase!=='wait')return;Rede.send(k,m,p,mark(g)).catch(e=>console.warn(e));hud()};
   const left=p.u?4000-(performance.now()-shownAt):0; // o poder fica pelo menos 4 segundos à vista antes de valer
   clearTimeout(holding);holding=left>0?setTimeout(go,left):0;hud();if(!holding)go();
 }
@@ -634,23 +654,23 @@ async function meet(){
   if(G.undoing)return; // os dois confirmaram: busca a jogada do outro e solta a rodada
   const g=G,k=turnKey(),q=R.pronto&&R.pronto[k];if(!q||!q[0]||!q[1]||g.net.got===k)return;g.net.got=k;
   if(q[0]!==q[1])return show('<h2>Os aparelhos se desencontraram</h2><p>As posições dos bonecos ficaram diferentes nos dois lados, então a partida parou aqui.</p>',[['Voltar ao início',quit]],true);
-  try{const p=await Online.plan(k,1-g.net.me);if(G!==g)return;fillPlan(p,1-g.net.me);play()}catch(e){console.warn(e);g.net.got='';setTimeout(()=>G===g&&g.phase==='wait'&&meet(),1500)}
+  try{const p=await Rede.plan(k,1-g.net.me);if(G!==g)return;fillPlan(p,1-g.net.me);play()}catch(e){console.warn(e);g.net.got='';setTimeout(()=>G===g&&g.phase==='wait'&&meet(),1500)}
 }
 async function resume(c){ // volta para a sala refazendo todas as rodadas já jogadas
   busy('Voltando para a sala');
   try{
-    const me=await Online.join(c);R=await Online.room(c);if(!R.u1)return wait(c);
+    const me=await Rede.join(c);R=await Rede.room(c);if(!R.u1)return wait(c);
     let j=0;while(R.rev?.[j+1]?.[0]&&R.rev[j+1][1])j++;
     startNet(me,j);deal();
     for(let q;(q=R.pronto?.[turnKey()])&&q[0]&&q[1];){
-      for(const t of [0,1])fillPlan(await Online.plan(turnKey(),t),t);
+      for(const t of [0,1])fillPlan(await Rede.plan(turnKey(),t),t);
       const s=simulate(G,G.aims,G.use);G.last=s.g;G.end={b:rest(s.w.b),items:s.w.items,inv:s.w.inv};if(s.g>=0)G.score[s.g]++;keepRound(s.g);
-      if(over()){G.phase='done';bodies=copy(G.end.b);hud();Online.watch(me,onRoom);return after(s.g)}
+      if(over()){G.phase='done';bodies=copy(G.end.b);hud();Rede.watch(me,onRoom);return after(s.g)}
       forward(s.g);deal();
     }
-    if(R.pronto?.[turnKey()]?.[me]){fillPlan(await Online.plan(turnKey(),me),me);G.first=G.turn=me;G.phase='wait';$('over').hidden=true;hud()}
+    if(R.pronto?.[turnKey()]?.[me]){fillPlan(await Rede.plan(turnKey(),me),me);G.first=G.turn=me;G.phase='wait';$('over').hidden=true;hud()}
     else{G.first=me;plan(me)}
-    Online.watch(me,onRoom);
+    Rede.watch(me,onRoom);
   }catch(e){G=null;hud();trouble(e)}
 }
 
@@ -1038,7 +1058,7 @@ const hot=window.claude?.hot;hot?.snapshot(()=>G&&G.net?null:G);
 function start(d){
   if(d&&d.v===5&&!d.tut){G=d;bodies=copy(G.b);hud();
     if(G.phase==='pass')pass(G.turn);else if(G.phase==='plan'||G.phase==='think')plan(G.turn);else if(G.phase==='play')play();else{bodies=copy(G.end.b);after(G.last)}}
-  else{menu();const c=new URLSearchParams(location.search).get('sala');if(c&&/^[A-Za-z]{4}$/.test(c)){history.replaceState(null,'',location.pathname);c.toUpperCase()===lastRoom()?resume(c.toUpperCase()):askCode(c.toUpperCase())}}
+  else{menu();const c=new URLSearchParams(location.search).get('sala');if(c&&/^[A-Za-z]{4}$/.test(c)){history.replaceState(null,'',location.pathname);c.toUpperCase()===lastRoom()?goBack(c.toUpperCase()):askCode(c.toUpperCase())}}
   requestAnimationFrame(frame);
 }
 /* Botão voltar do Android: fecha a tela de cima; na partida, abre as opções; na tela inicial, sai do app */

@@ -156,6 +156,71 @@ p = abre(); p.toca('Jogar online'); time.sleep(.5); p.toca('Criar sala'); time.s
 confere('criar sala online', p.espera("!!document.querySelector('#card .code')", 40), p.js(CARTAO).replace('\n', ' ')[:160]); foto('10-sala')
 p.toca('Mandar convite'); time.sleep(3); foto('11-convite'); adb('shell', 'input', 'keyevent', '4'); time.sleep(1); p.toca('Cancelar'); time.sleep(2)
 
+# mesma rede Wi-Fi, com sockets de verdade: o computador faz o papel do outro celular
+import socket
+LETRAS = 'ABCDEFGHJKLMNPQRSTUVWXYZ'
+
+
+def codigo(ip):
+    c, d = [int(x) for x in ip.split('.')[2:]]
+    x, t = ((c * 256 + d) * 77711 + 90001) % 24 ** 4, ''
+    for _ in range(4):
+        t, x = LETRAS[x % 24] + t, x // 24
+    return t
+
+
+class Outro:
+    def __init__(self, s): s.settimeout(20); self.s, self.f = s, s.makefile('r', encoding='utf-8')
+    def fala(self, **o): self.s.sendall((json.dumps(o) + '\n').encode())
+    def ate(self, cond):
+        while True:
+            q = json.loads(self.f.readline())
+            if q.get('pulso'):
+                self.fala(pulso=1)
+            elif cond(q):
+                return q
+
+
+TIME = json.dumps({'team': ['sal', 'tpa', 'gel', 'man'], 'form': 'equ', 'skin': ''})
+RODADA = "document.getElementById('round').textContent"
+JOGA = "(()=>{const b=document.getElementById('ok');if(!b.hidden&&!b.disabled){b.click();return true}})()"
+p = abre(); versao = p.js("document.querySelector('script[src*=\"regras.js\"]').src.split('v=')[1]")
+print('endereços:', p.js("Capacitor.Plugins.Lan.enderecos().then(r=>r.l.join())"))
+p.toca('Mesmo Wi-Fi'); time.sleep(2); foto('13-wifi'); p.toca('Criar sala'); time.sleep(1); p.toca('Pronto')
+confere('criar sala no Wi-Fi', p.espera("!!document.querySelector('#card .code')", 15), p.js(CARTAO).replace('\n', ' ')); foto('14-sala-wifi')
+achou = p.js("Capacitor.Plugins.Lan.procurar({ms:1500}).then(r=>JSON.stringify(r.l))")
+confere('sala aparece na busca', bool(re.search(r'[A-Z]{12} 0', achou)), achou)
+adb('forward', 'tcp:47654', 'tcp:47653')
+try:
+    o = Outro(socket.create_connection(('localhost', 47654), 10))
+    o.fala(op='entra', n=1, uid='COMPUTADOR', v=versao, time=TIME, id='')
+    r = o.ate(lambda q: q.get('n') == 1); sala = o.ate(lambda q: 's' in q)['s']
+    confere('outro aparelho entra na sala', r.get('ok') == 1 and p.espera(RODADA + ".startsWith('Rodada 1')", 15), str(r)); time.sleep(1); foto('15-partida-wifi')
+    p.espera(JOGA, 15); s0 = o.ate(lambda q: (q.get('s') or {}).get('pronto', {}).get('0_1', {}).get('0'))
+    escondida = '0' not in s0['j'].get('0_1', {})
+    o.fala(op='joga', n=2, k='0_1', p={'a': [None] * 4, 'u': None}, m=s0['s']['pronto']['0_1']['0'])
+    r = o.ate(lambda q: q.get('n') == 2)
+    confere('rodada pelo Wi-Fi', r.get('ok') == 1 and p.espera(RODADA + ".startsWith('Rodada 2')", 40), str(r))
+    confere('jogada fica escondida até os dois confirmarem', escondida)
+    o.fala(op='sai', n=3)
+    confere('avisa quando o outro sai', p.espera("/saiu/.test(" + CARTAO + ")", 15))
+except Exception as e:
+    confere('partida como dono da sala', False, repr(e))
+
+# agora o app é quem entra
+srv = socket.create_server(('0.0.0.0', 47653)); srv.settimeout(25)
+p = abre(); p.toca('Mesmo Wi-Fi'); time.sleep(1); p.toca('Entrar com código'); time.sleep(1); p.js("document.getElementById('cod').value='" + codigo('10.0.2.2') + "'"); p.toca('Continuar'); time.sleep(1); p.toca('Pronto')
+try:
+    o = Outro(srv.accept()[0]); q = o.ate(lambda q: q.get('op') == 'entra')
+    o.fala(n=q['n'], ok=1, id='ABCDEFGHJKLM')
+    o.fala(s={'v': 1, 'id': 'ABCDEFGHJKLM', 'u0': 'X', 'u1': q['uid'], 'semente': 123, 'tempo': False, 'time': {'0': TIME, '1': q['time']}, 'on': {'0': True, '1': True}}, j={})
+    ok = p.espera(RODADA + ".startsWith('Rodada 1')", 15); time.sleep(1); foto('16-convidado'); p.espera(JOGA, 15)
+    q = o.ate(lambda q: q.get('op') == 'joga')
+    confere('entrar pelo código', ok and q['k'] == '0_1', str(q)[:120]); o.fala(n=q['n'], ok=1); o.fala(s=None)
+except Exception as e:
+    confere('entrar pelo código', False, repr(e) + ' ' + p.js(CARTAO).replace('\n', ' '))
+srv.close()
+
 # teclado aberto: o campo do código e o botão continuam à vista
 p = abre(); p.toca('Jogar online'); time.sleep(1); p.toca('Entrar com código'); time.sleep(1); adb('shell', 'input', 'tap', str(tela[1] // 2), str(tela[0] // 2)); time.sleep(4)
 print('altura com teclado:', p.js('innerHeight'), p.js("(()=>{const a=document.getElementById('cod').getBoundingClientRect(),b=document.getElementById('c0').getBoundingClientRect();return [a.top,a.bottom,b.top,b.bottom].map(Math.round).join()})()")); foto('11b-teclado')
