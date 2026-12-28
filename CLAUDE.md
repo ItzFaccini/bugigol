@@ -18,3 +18,5 @@
 - A cozinha é desenhada uma vez só, em `kitchen()`, e reaproveitada. Não desenhe nada pesado dela a cada quadro.
 - Replay só no fim da partida (`goals`), a pedido do dono: durante o jogo não dava tempo. Cada gol é guardado por `keepGoal`, inclusive ao voltar para uma sala.
 - Vídeo (`docs/video.js`, `scene`): refaz o gol num campo escondido trocando as variáveis de desenho por um instante (`on`). Criou variável nova que `draw`, `cheering` ou `salt` usam? Inclua na lista de `on`. O MP4 é montado no aparelho, sem servidor.
+- Replay e vídeo usam a mesma cena (`scene`), em pé (720 por 1280 unidades), com a câmera atrás de quem marcou (`box.att`), a pedido do dono, para postar em stories. Só ali a câmera muda; a partida continua de lado. Mantenha livres os 160 de cima e os 160 de baixo.
+- Desenho novo na mesa precisa funcionar nas duas câmeras: não suponha que "perto de quem vê" é `y` maior; use `view.pr` e `view.right`.

@@ -8,8 +8,8 @@ const Video=(()=>{
   const breathe=()=>new Promise(r=>{wait.push(r);ch.port2.postMessage(0)}); // solta a tela sem parar se a aba ficar escondida
   async function pick(E,list){for(const [name,cfg] of list)try{if((await E.isConfigSupported(cfg)).supported)return [name,cfg]}catch{}return null}
   async function make({w,h,fps,frames,paint,sound,tick,stop}){
-    await lib();const len=frames/fps,base={width:w,height:h,bitrate:4e6,framerate:fps};
-    const v=await pick(VideoEncoder,[...['avc1.4d001f','avc1.42001f','avc1.42e01f','avc1.4d0028'].map(codec=>['avc',{...base,codec,avc:{format:'avc'}}]),['vp9',{...base,codec:'vp09.00.31.08'}]]);
+    await lib();const len=frames/fps,base={width:w,height:h,bitrate:w>720?6e6:4e6,framerate:fps};
+    const v=await pick(VideoEncoder,[...['avc1.640028','avc1.4d0028','avc1.420028','avc1.4d001f','avc1.42001f','avc1.42e01f'].map(codec=>['avc',{...base,codec,avc:{format:'avc'}}]),['vp9',{...base,codec:'vp09.00.40.08'}]]);
     if(!v)throw new Error('codec');
     let au=null;if('AudioEncoder' in window&&sound){const a={sampleRate:48000,numberOfChannels:1,bitrate:96000};au=await pick(AudioEncoder,[['aac',{...a,codec:'mp4a.40.2'}],['opus',{...a,codec:'opus'}]])}
     const target=new Mp4Muxer.ArrayBufferTarget(),mux=new Mp4Muxer.Muxer({target,fastStart:'in-memory',firstTimestampBehavior:'offset',video:{codec:v[0],width:w,height:h,frameRate:fps},...(au?{audio:{codec:au[0],sampleRate:48000,numberOfChannels:1}}:{})});

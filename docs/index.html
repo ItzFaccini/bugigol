@@ -32,7 +32,7 @@ body.low header{padding:3px 16px}.low .pts{font-size:26px;min-width:38px;padding
 body.rot{position:fixed;left:0;top:0;transform-origin:0 0}
 .t,#info{background:#0f2c61cc;border-radius:14px;padding:4px 12px 4px 4px;justify-self:start}.t:last-child{padding:4px 4px 4px 12px;justify-self:end}#info{padding:5px 14px}
 #gol,#tip{position:absolute;z-index:2;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;border-radius:16px;padding:8px 18px;text-align:center}
-#gol{top:23%;color:#fff;font:400 clamp(26px,5vw,44px)/1.05 "Lilita One",Figtree,sans-serif;white-space:nowrap;box-shadow:0 6px 0 #0003;animation:pop .35s cubic-bezier(.2,1.6,.4,1)}#gol.g1{color:#14213d}#stop{position:absolute;z-index:3;left:50%;bottom:12px;transform:translateX(-50%);background:#0f2c61e0;color:#fff;padding:0 22px}
+#gol{top:23%;color:#fff;font:400 clamp(26px,5vw,44px)/1.05 "Lilita One",Figtree,sans-serif;white-space:nowrap;box-shadow:0 6px 0 #0003;animation:pop .35s cubic-bezier(.2,1.6,.4,1)}#gol.g1{color:#14213d}#stop{position:absolute;z-index:3;left:50%;bottom:16px;transform:translateX(-50%);background:#0f2c61e0;color:#fff;padding:0 22px}
 #tip{top:62px;background:#fff;color:#14213d;font-weight:600;width:max-content;max-width:min(560px,92%);line-height:1.3}.low #tip{top:46px;padding:6px 14px}
 @keyframes pop{from{transform:translateX(-50%) scale(.4)}}
 #mute{position:absolute;z-index:4;right:10px;bottom:10px;width:46px;padding:0;background:#0f2c61cc;color:#fff;display:grid;place-items:center}.casa #mute{bottom:auto;top:10px}#mute svg{width:24px}.two{display:grid;gap:14px}.low .two{grid-template-columns:1fr 1fr;gap:16px}#mute .x{display:none}#mute[aria-pressed=true] .x{display:block}#mute[aria-pressed=true] .w{display:none}
@@ -62,7 +62,8 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:6px}legend{font-weight:600
 .low #gol{top:4px;padding:3px 12px;font-size:24px;border-radius:12px;box-shadow:none}
 #card .gols{list-style:none;margin:0;padding:0;display:grid;gap:8px}.gols li{display:grid;grid-template-columns:1fr auto auto auto;gap:8px;align-items:center}.gols span{font-weight:700;margin-right:6px}#card .gols button{padding:0 14px}
 main:has(#over:is(.solid,.dim):not([hidden])) #mute{display:none}
-#card video{display:block;width:100%;aspect-ratio:16/9;border-radius:12px;background:#0f2c61}.low #card video{width:min(100%,330px);margin:auto}
+#tv{position:fixed;inset:0;z-index:20;background:#0b2350;display:grid;place-items:center}#tv[hidden]{display:none}#tv canvas{position:absolute;inset:0;margin:auto;height:min(100%,calc(100vw*16/9));width:auto;aspect-ratio:9/16}
+#card video{display:block;margin:auto;height:min(400px,46vh);width:auto;aspect-ratio:9/16;border-radius:12px;background:#0f2c61}.low #card video{height:150px}
 #cod{width:100%;height:60px;font:400 34px/1 "Lilita One",Figtree,sans-serif;text-align:center;text-transform:uppercase;letter-spacing:.2em;border:2px solid #1f56b3;border-radius:12px;background:var(--panel);color:var(--ink)}.code{font:400 64px/1 "Lilita One",Figtree,sans-serif;letter-spacing:.12em;text-align:center;margin:0}.low .code{font-size:44px}
 .pw{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center}.pw canvas{width:46px;height:46px}#dica{min-height:3em}
 .low #card{width:min(720px,100%);padding:16px 20px;gap:10px}.low #card h1,.low #card h2{font-size:30px}.low #card .b{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.low #card .b button{padding:4px 8px}.low #dica{min-height:1.5em}.low #over{padding:8px 16px}.low #card{gap:8px;font-size:15px;line-height:1.35;padding:12px 18px}.low #card .seg button{min-height:40px;font-size:14px}.low label{min-height:36px}.low .team canvas{width:44px;height:44px}.low #card h2{font-size:26px!important}.low #card{gap:6px!important}.low legend{padding:0 0 2px}.low #over:not(.home){padding:4px 12px}.low #over:not(.home) #card{gap:4px!important;padding:8px 18px}.low #card .team button{padding:3px 2px 5px}
@@ -73,15 +74,15 @@ main:has(#over:is(.solid,.dim):not([hidden])) #mute{display:none}
 .low .home#over{padding:10px 16px}.low .home #card{width:min(340px,46%);margin:0 0 0 auto;gap:8px;min-height:0;align-self:center;grid-template-rows:auto auto}.low .home #card h1{font-size:46px;-webkit-text-stroke-width:8px}.low .home #card .b{grid-template-columns:1fr 1fr;gap:8px}.low .home #card .b .main{min-height:48px;font-size:18px}
 </style>
 <main id="wrap"><canvas id="cv" aria-label="Campo de jogo: puxe uma peça para trás para mirar"></canvas>
-<div id="gol" hidden><span></span></div><button id="stop" hidden>Voltar</button><div id="tip" hidden></div>
+<div id="gol" hidden><span></span></div><div id="tip" hidden></div>
 <button id="mute" aria-label="Silenciar o som" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button>
 <div id="over" class="solid"><div id="card" role="dialog" aria-live="polite">
 </div></div></main>
 <footer><span id="msg"></span><div id="chips"><button id="p0"></button><button id="p1"></button></div><div><button id="quit">Sair</button><button id="undo">Voltar atrás</button><button id="clear">Limpar</button><button class="main" id="ok">Confirmar</button></div></footer>
-
+<div id="tv" hidden><canvas aria-label="Replay do gol"></canvas><button id="stop">Voltar</button></div>
 <script src="regras.js?v=5"></script>
 <script src="som.js?v=2"></script>
-<script src="video.js?v=1"></script>
+<script src="video.js?v=2"></script>
 <script src="online.js?v=5"></script>
 <script>
 {
@@ -97,7 +98,7 @@ const blank=()=>Array(9).fill(null);
 const phone=()=>matchMedia('(pointer:coarse)').matches&&innerWidth<=600&&innerWidth<innerHeight;
 let rot=false,VW=innerWidth,VH=innerHeight; // rot: partida deitada numa tela em pé; VW e VH já contam com isso
 function layout(){
-  rot=!!G&&phone();VW=rot?innerHeight:innerWidth;VH=rot?innerWidth:innerHeight;const b=document.body;
+  rot=!!G&&phone()&&!upright;VW=rot?innerHeight:innerWidth;VH=rot?innerWidth:innerHeight;const b=document.body;
   b.classList.toggle('casa',!G);b.classList.toggle('rot',rot);b.classList.toggle('slim',VW<=620);b.classList.toggle('low',VH<=480);
   b.style.width=rot?VW+'px':'';b.style.height=rot?VH+'px':'';b.style.transform=rot?`translateX(${VH}px) rotate(90deg)`:'';
 }
@@ -158,7 +159,7 @@ function begin(solo){
 }
 function deal(){dropItem(G,G.net?seeded(G.seed+G.round*7919):undefined);bodies=copy(G.b);G.aims=blank();G.use=[null,null];note='';shown='';shownAt=0}
 function openRound(){
-  deal();if(G.net){G.first=G.net.me;return plan(G.net.me)}
+  upright=false;  deal();if(G.net){G.first=G.net.me;return plan(G.net.me)}
   G.first=G.solo?0:(G.round+1)%2; // quem planejou por último começa: só uma troca de mãos por rodada
   G.round===1&&!G.solo?pass(G.first):plan(G.first);
 }
@@ -184,14 +185,14 @@ function play(){G.phase='play';$('over').hidden=true;$('clock').textContent='';n
 const halfNow=()=>anim?anim.w.half:party?party.w.half:G?.tut?150:goalHalf(G?G.round:1);
 function run(){const h=halfNow(),w=newWorld(G,G.aims,G.use);w.half=h;bodies=w.b;anim={w,wait:.8,acc:0,go:false,had:w.inv.map(v=>v.length)}}
 function finish(g){
-  const {w}=anim;anim=null;Som.slide(0);if(reel){G.end.items=w.items.map(o=>({...o}));tally(reel[0].score);return cheer(reel[0].t,w,reel[0].score)}
+  const {w}=anim;anim=null;Som.slide(0);
   G.last=g;G.end={b:rest(w.b),items:w.items.map(o=>({...o})),inv:w.inv.map(v=>[...v])};if(g>=0){G.score[g]++;keepGoal(g)}
   G.phase='done';hud();if(g>=0)cheer(g,w);else after(g);
 }
 /* Gol: o jogo não para. As peças terminam de correr e o time que marcou comemora por 3 segundos. */
 const CHEER=3.2;let snd=Som,party=null,parts=[];
-function cheer(t,w,sc=G.score){
-  w.items=[];party={t,at:0,w,acc:0};parts=[];Som.toast();const [a,b]=sc;
+function cheer(t,w){
+  w.items=[];party={t,at:0,w,acc:0};parts=[];Som.toast();const [a,b]=G.score;
   $('gol').className='g'+t;$('gol').style.background=COL[t];$('gol').querySelector('span').textContent=G.tut?'Gol!':`Gol do ${NAME[t]}! ${a} a ${b}`;$('gol').hidden=false;
 }
 function endCheer(){party=null;parts=[];$('gol').hidden=true}
@@ -199,7 +200,7 @@ function cheering(dt){
   const p=party,w=p.w,g0=H/2-w.half+BR,g1=H/2+w.half-BR,o=w.b[8];p.at+=dt;p.acc+=dt*PACE;
   while(p.acc>=DT){p.acc-=DT;step(w); // a bola fica presa na rede
     if(o.x<-BR||o.x>W+BR){const m=o.x<0?-30:W+30;if((o.x-m)*(o.x<0?-1:1)>0){o.x=m;o.vx*=-.25}o.vx*=.985;o.vy*=.985;o.y=Math.max(g0,Math.min(g1,o.y))}}
-  if(p.at>=CHEER){endCheer();if(reel){reel.shift();return nextGoal()}after(G.last)}
+  if(p.at>=CHEER){endCheer();after(G.last)}
 }
 // quanto tempo o boneco está comemorando, ou -1
 const joy=(o,i,now)=>o.t<0?-1:!G?(v=>v<CHEER?v:-1)((now/1000+[0,2.6,1.3,3.9][i])%5.2):party&&party.t===o.t?party.at:-1;
@@ -214,7 +215,7 @@ const over=()=>{const [a,b]=G.score;return a>=3||b>=3||(G.round>=20&&a!==b)||G.r
 function forward(g){G.b=g>=0?kickoff(G.team,G.form):G.end.b;G.items=G.end.items;G.inv=G.end.inv;G.round++}
 let auto=0,tipT=0,inGame=null;
 function after(g){
-  clearTimeout(auto);if(G.tut)return lesson.after(g);const [a,b]=G.score,lead=a===b?-1:a>b?0:1,N=G.net;
+  clearTimeout(auto);stand(false);if(G.tut)return lesson.after(g);const [a,b]=G.score,lead=a===b?-1:a>b?0:1,N=G.net;
   if(over()){
     const bt=[['Revanche',()=>N?askRematch():begin(G.solo)]];if(G.goals?.length)bt.push([G.goals.length>1?'Ver os gols':'Ver o gol',goals]);bt.push([N?'Sair da sala':'Voltar ao início',N?quit:menu]);
     show(`<h2>${lead<0?'Empate!':N?lead===N.me?'Você venceu!':'Você perdeu':`${NAME[lead]} venceu!`}</h2><p>Placar final: ${a} a ${b}, em ${G.round} rodadas.</p>`,bt);
@@ -224,18 +225,22 @@ function after(g){
   if(g<0&&G.round===21)flash('Gol de ouro! Quem marcar primeiro ganha, e os gols ficam mais largos a cada rodada.');
 }
 function flash(t){$('tip').textContent=t;$('tip').hidden=false;clearTimeout(tipT);tipT=setTimeout(()=>$('tip').hidden=true,5000)}
-/* Replay: só no fim da partida, sem pressa. reel é a fila de gols para assistir. */
-let reel=null;
-function watch(L){job++;reel=[...L];$('over').hidden=true;$('stop').hidden=false;$('stop').focus({preventScroll:true});nextGoal()}
-function nextGoal(){
-  const q=reel[0];if(!q)return stopReel();tally(q.score.map((v,t)=>v-(t===q.t)));$('round').textContent='Replay';
-  const w=newWorld(q,q.aims,q.use);w.half=goalHalf(q.round);G.aims=q.aims;bodies=w.b;anim={w,wait:1.2,acc:0,go:false,n:goalStep(q),had:[9,9]};
+/* Replay: só no fim da partida, sem pressa. Passa na "TV": a mesma cena do vídeo, em pé, por cima de tudo. */
+let tv=null,upright=false; // upright: telas dos gols ficam em pé também no celular
+function closeTV(){job++;if(tv)Som.slide(0);tv=null;$('tv').hidden=true}
+function stand(v){if(upright!==v){upright=v;hud()}}
+function watch(L){
+  closeTV();const cvs=$('tv').querySelector('canvas');$('tv').hidden=false;$('stop').focus({preventScroll:true});
+  const d=Math.min(1.5,Math.max(.75,cvs.clientWidth*Math.min(devicePixelRatio||1,3)/FW)),s=scene(L,60,d,cvs,Som),me=tv={},t0=performance.now();let n=0;
+  const go=now=>{
+    if(tv!==me)return;const to=Math.min(s.frames,Math.max(1,Math.floor((now-t0)/1000*60)+1));
+    while(n<to)s.step(n++);s.render();n<s.frames?requestAnimationFrame(go):goals();
+  };requestAnimationFrame(go);
 }
-function stopReel(){reel=null;anim=null;endCheer();Som.slide(0);$('stop').hidden=true;bodies=copy(G.end.b);hud();goals()}
 function goalStep(q){const w=newWorld(q,q.aims,q.use);w.half=goalHalf(q.round);while(step(w)<0&&!ended(w));return w.n}
 const slow=(w,n)=>(n-w.n)*DT<.3?.3:PACE; // câmera lenta na hora do gol
 function goals(){
-  job++;const L=G.goals,many=L.length>1;
+  closeTV();stand(true);const L=G.goals,many=L.length>1;
   show(`<h2>${many?'Gols da partida':'Gol da partida'}</h2><ul class="gols">${L.map((q,i)=>`<li><b>${NAME[q.t]}</b><span>${q.score[0]} a ${q.score[1]}</span><button data-v="${i}">Ver</button><button data-d="${i}">Baixar</button></li>`).join('')}</ul>`,
     [...(many?[['Ver todos',()=>watch(L)],['Baixar todos',()=>shoot(L,'gols')]]:[]),['Voltar',()=>after(G.last)]],true);
   $('card').querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>watch([L[b.dataset.v]]));
@@ -244,15 +249,17 @@ function goals(){
 }
 
 /* ---------- Vídeo dos gols ----------
-   Cada gol guarda como a rodada começou e as jogadas; o vídeo refaz tudo num campo escondido. */
-const FPS=30,FW=1280,FH=720;let job=0,film='';
+   Cada gol guarda como a rodada começou e as jogadas; a cena refaz tudo, vista de trás de quem ataca, em pé (9:16).
+   O topo e o rodapé ficam sem nada importante: é onde os stories põem os botões. */
+const FPS=30,FW=720,FH=1280;let job=0,film='';
 function keepGoal(g){if(!G.tut)(G.goals=G.goals||[]).push(JSON.parse(JSON.stringify({t:g,team:G.team,form:G.form,round:G.round,score:G.score,b:G.b,items:G.items,inv:G.inv,aims:G.aims,use:G.use})))}
 async function shoot(L,name){
   if(!Video.ok())return show('<h2>Vídeo não disponível</h2><p>Este navegador não consegue montar vídeos. Abra o jogo no Chrome atualizado.</p>',[['Voltar',goals]],true);
   const me=++job,g=G,quitted=()=>me!==job||G!==g;
   show('<h2>Montando o vídeo</h2><p>Fica pronto em instantes: <b id="pct">0%</b></p>',[['Cancelar',goals]],true);
   try{
-    const s=scene(L),blob=await Video.make({w:FW,h:FH,fps:FPS,frames:s.frames,paint:s.paint,sound:n=>Som.track(s.ev,n),stop:quitted,tick:v=>{const e=$('pct');if(e&&!quitted())e.textContent=Math.floor(v*100)+'%'}});
+    let s,blob;const film1=d=>{const q=document.createElement('canvas');s=scene(L,FPS,d,q);return Video.make({w:FW*d,h:FH*d,fps:FPS,frames:s.frames,paint:i=>{s.step(i);s.render();return q},sound:n=>Som.track(s.ev,n),stop:quitted,tick:v=>{const e=$('pct');if(e&&!quitted())e.textContent=Math.floor(v*100)+'%'}})};
+    try{blob=await film1(1.5)}catch(e){console.warn(e);if(quitted())return;blob=await film1(1)} // 1080 por 1920; se o aparelho não der conta, 720 por 1280
     if(!blob||quitted())return;
     if(film)URL.revokeObjectURL(film);film=URL.createObjectURL(blob);const file=new File([blob],`peteleco-fc-${name}.mp4`,{type:'video/mp4'});
     const save=()=>{const a=document.createElement('a');a.href=film;a.download=file.name;document.body.append(a);a.click();a.remove()};
@@ -260,33 +267,40 @@ async function shoot(L,name){
     show(`<h2>Vídeo pronto</h2><video src="${film}" controls playsinline loop></video><p>${(blob.size/1048576).toFixed(1).replace('.',',')} MB</p>`,bt,true);if(G.net)onRoom(R);
   }catch(e){console.warn(e);if(!quitted())show('<h2>O vídeo não saiu</h2><p>Não deu para montar o vídeo neste aparelho. Tente de novo ou abra o jogo no Chrome atualizado.</p>',[['Tentar de novo',()=>shoot(L,name)],['Voltar',goals]],true)}
 }
-function scene(L){
-  const mk=()=>{const q=document.createElement('canvas');q.width=FW;q.height=FH;return q},can=mk(),back=mk(),ev=[],sec=1/FPS,AIM_T=.9,FEST=2.8;
-  const log={slide:v=>ev.push([T,'slide',v]),knock:v=>ev.push([T,'knock',v])};let T=0,F=null;
+function scene(L,fps,d,can,live){ // step(i) anda um quadro, render() desenha; com live, o som sai na hora
+  can.width=FW*d;can.height=FH*d;const back=document.createElement('canvas');back.width=can.width;back.height=can.height;
+  const ev=[],sec=1/fps,AIM_T=1,FEST=2.8;let T=0,F=null,cur=null,zoom=0,mudo=true;
+  const say=(k,v)=>{if(mudo)return;live?live[k](v):ev.push([T,k,v])},log={slide:v=>say('slide',v),knock:v=>say('knock',v),toast:()=>say('toast')};
   // troca a mesa do jogo pela do filme, faz fn e devolve tudo ao lugar
   const on=fn=>{const o=[c,box,view,bg,bodies,anim,party,parts,G,drag,pick,snd];[c,box,view,bg,bodies,anim,party,parts,G,drag,pick,snd]=F;try{return fn()}finally{F=[c,box,view,bg,bodies,anim,party,parts,G,drag,pick,snd];[c,box,view,bg,bodies,anim,party,parts,G,drag,pick,snd]=o}};
   function* play(q){
+    box.att=q.t;aimCamera();zoom=0;
     G={...JSON.parse(JSON.stringify(q)),phase:'play'};parts=[];party=null;const n=goalStep(q),w=newWorld(q,q.aims,q.use);w.half=goalHalf(q.round);bodies=w.b;anim={w,wait:0,go:false};let goal=false;const before=q.score.map((v,t)=>v-(t===q.t));
     for(let t=0;t<AIM_T;t+=sec)yield before;
     anim.go=true;let acc=0;
-    while(!goal){const old=w.b.map(o=>[o.vx,o.vy]);acc+=sec*slow(w,n);while(acc>=DT&&!goal){acc-=DT;goal=step(w)>=0||ended(w)}noise(w.b,old,sec);if(!goal)yield before}
-    G.phase='done';G.end={items:w.items.map(o=>({...o}))};w.items=[];anim=null;party={t:q.t,at:0,w,acc:0};ev.push([T,'toast']);
-    while(party.at<FEST){const old=w.b.map(o=>[o.vx,o.vy]);cheering(sec);noise(w.b,old,sec);salt(sec,T*1000);yield q.score}
+    while(!goal){const old=w.b.map(o=>[o.vx,o.vy]);acc+=sec*slow(w,n);while(acc>=DT&&!goal){acc-=DT;goal=step(w)>=0||ended(w)}noise(w.b,old,sec);if((n-w.n)*DT<.55)zoom=Math.min(1,zoom+sec/1.1);if(!goal)yield before}
+    G.phase='done';G.end={items:w.items.map(o=>({...o}))};w.items=[];anim=null;party={t:q.t,at:0,w,acc:0};snd.toast();
+    while(party.at<FEST){const old=w.b.map(o=>[o.vx,o.vy]);cheering(sec);noise(w.b,old,sec);salt(sec,T*1000);if(party.at>.5)zoom=Math.max(0,zoom-sec/1.1);yield q.score}
     snd.slide(0);
   }
   function* all(){for(const q of L)yield* play(q)}
-  const init=()=>{F=[can.getContext('2d'),{w:FW,h:FH,d:1,pad:70},view,back,[],null,null,[],{round:1},null,null,log];on(()=>{aimCamera();const f=c;c=back.getContext('2d');c.lineCap=c.lineJoin='round';kitchen();c=f})};
-  const pill=(x,y,w,h,col)=>{c.beginPath();c.roundRect(x,y,w,h,16);c.fillStyle=col;c.fill()},LF='"Lilita One",Figtree,sans-serif';
-  function board(sc,q){
-    c.setTransform(1,0,0,1,0,0);c.textBaseline='middle';
-    [0,1].forEach(t=>{const w=230,x=t?FW-w-20:20;pill(x,14,w,60,'#0f2c61e0');pill(t?x+w-54:x+6,20,48,48,COL[t]);c.font='400 34px '+LF;c.textAlign='center';c.fillStyle=t?'#14213d':'#fff';c.fillText(sc[t],t?x+w-30:x+30,46);c.font='700 25px Figtree,sans-serif';c.fillStyle='#fff';c.fillText(NAME[t],t?x+w/2-27:x+w/2+27,45)});
-    if(party){const k=Math.min(1,party.at/.18),s=.7+.3*k*(2-k);c.save();c.translate(FW/2,140);c.scale(s,s);c.font='400 48px '+LF;c.textAlign='center';const m=`Gol do ${NAME[party.t]}! ${sc[0]} a ${sc[1]}`,w=c.measureText(m).width+56;pill(-w/2,-34,w,74,'#0003');pill(-w/2,-40,w,74,COL[party.t]);c.fillStyle=party.t?'#14213d':'#fff';c.fillText(m,0,-1);c.restore()}
-    c.font='400 30px '+LF;c.textAlign='right';c.lineWidth=7;c.strokeStyle='#17438f';c.strokeText('Peteleco FC',FW-24,FH-28);c.fillStyle='#fff';c.fillText('Peteleco FC',FW-24,FH-28);c.textAlign='left';c.textBaseline='alphabetic';
+  const init=()=>{F=[can.getContext('2d'),{w:FW,h:FH,d,att:0},view,back,[],null,null,[],{round:1},null,null,log];on(()=>{aimCamera();const f=c,v=view;c=back.getContext('2d');c.setTransform(d,0,0,d,0,0);c.lineCap=c.lineJoin='round';view=v.room;kitchen();view=v;c=f})};
+  const pill=(x,y,w,h,col,q=16)=>{c.beginPath();c.roundRect(x,y,w,h,q);c.fillStyle=col;c.fill()},LF='"Lilita One",Figtree,sans-serif';
+  function board(sc){
+    c.setTransform(d,0,0,d,0,0);c.textBaseline='middle';const y=168;
+    [0,1].forEach(t=>{const w=232,x=t?FW/2+8:FW/2-w-8;pill(x,y,w,62,'#0f2c61e6');pill(t?x+6:x+w-56,y+6,50,50,COL[t],12);c.font='400 36px '+LF;c.textAlign='center';c.fillStyle=t?'#14213d':'#fff';c.fillText(sc[t],t?x+31:x+w-31,y+33);c.font='700 26px Figtree,sans-serif';c.fillStyle='#fff';c.fillText(NAME[t],t?x+w/2+27:x+w/2-27,y+32)});
+    if(party){const k=Math.min(1,party.at/.18),s=.7+.3*k*(2-k);c.save();c.translate(FW/2,930);c.scale(s,s);c.font='400 56px '+LF;const m=`Gol do ${NAME[party.t]}!`,w=c.measureText(m).width+60;pill(-w/2,-36,w,84,'#0003');pill(-w/2,-42,w,84,COL[party.t]);c.fillStyle=party.t?'#14213d':'#fff';c.fillText(m,0,0);c.restore()}
+    c.font='400 44px '+LF;c.textAlign='center';c.lineWidth=10;c.strokeStyle='#17438f';c.strokeText('Peteleco FC',FW/2,1092);c.fillStyle='#fff';c.fillText('Peteleco FC',FW/2,1092);c.textAlign='left';c.textBaseline='alphabetic';
   }
   // primeiro só conta os quadros, para saber o tamanho; depois desenha de verdade
   init();let frames=0;{const it=all();while(!on(()=>it.next().done))frames++}
-  ev.length=0;T=0;init();const it=all();
-  return {frames,ev,paint:i=>{T=i/FPS;on(()=>{const v=it.next();draw(T*1000);board(v.value,0)});return can}};
+  mudo=false;T=0;init();const it=all();
+  const step1=i=>{T=i/fps;on(()=>{const v=it.next();if(!v.done)cur=v.value})};
+  const render=()=>on(()=>{
+    const e=zoom*zoom*(3-2*zoom),z=1+.45*e,[gx,gy]=view.pr(box.att?0:W,H/2); // aproxima do gol na hora do chute final
+    box.zoom=[z,(1-z)*gx,(1-z)*gy];draw(T*1000);board(cur);
+  });
+  return {frames,ev,step:step1,render};
 }
 
 /* ---------- Treino: três jogadas em que sempre dá para marcar ---------- */
@@ -385,11 +399,11 @@ function startNet(me,j){
   G={v:5,net:{me,j},seed:R.semente+j*977,solo:false,timed:!!R.tempo,team,form,score:[0,0],round:1,turn:me,phase:'',b:kickoff(team,form),items:[],inv:[[],[]],aims:blank(),use:[null,null]};
 }
 function onRoom(d){
-  if(!d){if(!G&&!waiting)return;const w=waiting;Online.unwatch();saveRoom('');clearTimeout(auto);anim=reel=null;job++;$('stop').hidden=true;endCheer();Som.slide(0);G=null;waiting=false;bodies=homeTeam();hud();fit();
+  if(!d){if(!G&&!waiting)return;const w=waiting;Online.unwatch();saveRoom('');clearTimeout(auto);anim=null;closeTV();endCheer();Som.slide(0);G=null;waiting=false;bodies=homeTeam();hud();fit();
     return show(`<h2>${w?'Sala encerrada':'O adversário saiu'}</h2><p>${w?'Essa sala não existe mais.':'A partida acabou.'}</p>`,[['Voltar ao início',menu]],true)}
   R=d;if(waiting&&d.u1&&d.time[1]){startNet(0,0);return openRound()}
   if(!G||!G.net)return;const v=d.rev&&d.rev[G.net.j+1];
-  if(G.phase==='done'&&over()&&!party&&!anim&&v){
+  if(G.phase==='done'&&over()&&!party&&!anim&&!tv&&v){
     if(v[0]&&v[1]){startNet(G.net.me,G.net.j+1);return openRound()}
     if(v[1-G.net.me]&&$('rv')===null)$('card').querySelector('p,.gols').insertAdjacentHTML('afterend','<p id="rv"><b>O adversário quer revanche!</b></p>');
   }
@@ -465,8 +479,12 @@ function fit(){
   bg.width=cv.width;bg.height=cv.height;const c0=c;c=bg.getContext('2d');c.setTransform(d,0,0,d,0,0);c.lineCap=c.lineJoin='round';kitchen();c=c0;
 }
 function aimCamera(){
-  const {w,h}=box,T=Math.PI/2-.72,S=Math.sin(T),K=Math.cos(T);
-  const raw=(x,y,z)=>{const X=x-W/2,Y=y-H/2,k=CAM/(CAM-Y*K-z*S);return [X*k,(Y*S-z*K)*k,k]};
+  const {w,h,att}=box,T=att===undefined?Math.PI/2-.72:.92,S=Math.sin(T),K=Math.cos(T);
+  const cast=(X,Y,z)=>{const k=CAM/(CAM-Y*K-z*S);return [X*k,(Y*S-z*K)*k,k]},raw=(x,y,z)=>cast(x-W/2,y-H/2,z);
+  if(att!==undefined){ // replay em pé: atrás do time att, olhando para o gol que ele ataca
+    const e=att?-1:1,s=(w-26)/(2*cast(H/2+22,W/2+22,0)[0]),ox=w/2,oy=1006-s*cast(0,W/2+22,0)[1],P=(X,Y,z)=>{const q=cast(X,Y,z);return [ox+q[0]*s,oy+q[1]*s,q[2]*s]};
+    view={s,S,K,right:[0,e],pr:(x,y,z=0)=>P((y-H/2)*e,(W/2-x)*e,z),room:{s,S,K,pr:(x,y,z=0)=>P(x-W/2-40,y-H/2-(W-H)/2,z)}};return;
+  }
   let s,ox,oy;
   if(!G){ // tela inicial: perto dos bonecos, deixando lugar para o título e os botões
     const low=h<=480;const q=raw(W/2,HOME,0);s=Math.min(low?w*.52/400:Math.min(w,640)/430,h/(low?330:600))/q[2];ox=low?w*.27:w/2;oy=h*(low?.68:.56)-s*q[1];
@@ -481,7 +499,7 @@ function aimCamera(){
 }
 /* Cozinha: desenhada uma vez por tamanho de tela, com a mesma câmera da mesa */
 function kitchen(){
-  const {w,h}=box,FL=-400,CT=-34,yF=-105,yB=-560,X0=-2200,X1=W+2200,flat=(a,z)=>a.map(q=>[...q,z]);
+  const {w,h}=box,up=box.att!==undefined,tl=up?W/2-H/2:0,tr=up?W/2+H/2:W,tb=up?W/2+H/2+(W-H)/2:H,FL=-400,CT=-34,yF=-105,yB=-560,X0=-2200,X1=W+2200,flat=(a,z)=>a.map(q=>[...q,z]);
   const ball=(x,y,z,r,col,edge)=>{const [u,v,k]=view.pr(x,y,z),q=r*k;c.beginPath();c.arc(u,v,q,0,7);c.fillStyle=col;c.fill();c.lineWidth=2.5*k;c.strokeStyle=edge;c.stroke();c.beginPath();c.ellipse(u-q*.34,v-q*.4,q*.26,q*.17,-.6,0,7);c.fillStyle='#ffffff8c';c.fill()};
   c.fillStyle='#cfe5e0';c.fillRect(0,0,w,h);
   for(let z=CT;z<1100;z+=92)line([[X0,yB,z],[X1,yB,z]],'#b4d2cb',3,0,true);
@@ -491,9 +509,9 @@ function kitchen(){
   fill([[wl,yB,150],[wr,yB,150],[wr,yB,255],[W/2+90,yB,300],[W/2-60,yB,235],[wl,yB,290]],'#86bf6a');
   line([[wl,yB,150],[wr,yB,150],[wr,yB,560],[wl,yB,560]],'#ffffff',18);line([[W/2,yB,150],[W/2,yB,560]],'#ffffff',12,0,true);line([[wl,yB,355],[wr,yB,355]],'#ffffff',12,0,true);
   // chão
-  fill([[X0,yF,FL],[X1,yF,FL],[X1,1500,FL],[X0,1500,FL]],'#e7d3b1');
-  for(let i=0,x=X0;x<X1;x+=200,i++)for(let j=0,y=yF;y<1500;y+=200,j++)if((i+j)%2)fill(rect(x,y,x+200,y+200),'#d3b68a',FL);
-  fill(rect(60,150,W+240,H+330),'#5b3d1f40',FL);
+  fill([[X0,yF,FL],[X1,yF,FL],[X1,2300,FL],[X0,2300,FL]],'#e7d3b1');
+  for(let i=0,x=X0;x<X1;x+=200,i++)for(let j=0,y=yF;y<2300;y+=200,j++)if((i+j)%2)fill(rect(x,y,x+200,y+200),'#d3b68a',FL);
+  fill(rect(tl+60,150,tr+240,tb+330),'#5b3d1f40',FL);
   // bancada
   fill([[X0,yF,FL],[X1,yF,FL],[X1,yF,CT],[X0,yF,CT]],'#3f8f86');fill([[X0,yF,FL],[X1,yF,FL],[X1,yF,FL+44],[X0,yF,FL+44]],'#25564f');
   for(let x=X0;x<X1;x+=230){line([[x+16,yF,FL+66],[x+214,yF,FL+66],[x+214,yF,CT-48],[x+16,yF,CT-48]],'#2f7169',6);line([[x+88,yF+4,CT-84],[x+142,yF+4,CT-84]],'#f4e6c6',10,0,true)}
@@ -526,7 +544,7 @@ function kitchen(){
   cyl(-330,-320,74,50,CT,CT+92,'#d6452f','#f0705a','#7d170a');cyl(-330,-320,14,16,CT+92,CT+112,'#14213d','#2c3f66','#0c1630');line([[-388,-320,CT+92],[-372,-320,CT+168],[-288,-320,CT+168],[-272,-320,CT+92]],'#14213d',13,0,true);
   for(const [x,r,z,col,top] of [[W+190,52,128,'#e9c987','#f6e3b4'],[W+320,46,96,'#8b5a3a','#a87650']]){cyl(x,-330,r,r,CT,CT+z,col,top,'#7a6a4c');cyl(x,-330,r+4,r+4,CT+z,CT+z+20,'#d9e2e8','#f7fafb','#7f909b')}
   // pernas da mesa
-  for(const x of [30,W-74])prism(rect(x,H-40,x+44,H),FL,-26,'#6b3f19','#6b3f19');
+  for(const x of [tl+30,tr-74])prism(rect(x,tb-40,x+44,tb),FL,-26,'#6b3f19','#6b3f19');
   c.fillStyle='#14213d1c';c.fillRect(0,0,w,h); // um pouco mais apagada, para o campo aparecer mais
 }
 function spot(e){const [x,y]=at(e);return [x-wrap.offsetLeft,y-wrap.offsetTop]} // toque em pixels do campo
@@ -604,7 +622,8 @@ function piece(o,i,plan,ball,v=-1){ // v: segundos de comemoração
     const sq=(a,z)=>[[-a,-a],[a,-a],[a,a],[-a,a]].map(([u,v])=>[x+u*o.c-v*o.s,y+v*o.c+u*o.s,z]),flat=a=>sq(a,0).map(v=>v.slice(0,2));
     prism(flat(o.a+2),0,h,'#2d6f9e','#2d6f9e');prism(flat(o.a-1),0,h,'#a9dcf3','#e3f6ff');
     const a=o.a-1,m=o.a*.62,S0=sq(a,0),S1=sq(a,h); // núcleo colorido, visto pelas faces e por cima
-    S0.forEach((p,n)=>{const u=S0[(n+1)%4],ny=u[0]-p[0],away=ny>0;if(away)return;
+    S0.forEach((p,n)=>{const u=S0[(n+1)%4],[rx,ry]=view.right||[1,0];if((u[0]-p[0])*rx+(u[1]-p[1])*ry>0)return; // face de costas
+     
       const L=(f,z)=>[p[0]+(u[0]-p[0])*f,p[1]+(u[1]-p[1])*f,z];fill([L(.2,h*.16),L(.8,h*.16),L(.8,h*.8),L(.2,h*.8)],SIDE[t]+'b0')});
     fill(sq(m,h),COL[t],h);line(sq(m,h),EDGE[t],2,h);
     line([S1[0],S1[1]].map(([a,b])=>[a+(x-a)*.16,b+(y-b)*.16]),'#ffffff',3.5,h,true);
@@ -658,15 +677,17 @@ function drawBall(o){
 }
 function draw(now=performance.now()){
   const {w,h,d}=box,half=halfNow(),blue='#1f56b3';
-  c.setTransform(d,0,0,d,0,0);c.lineCap=c.lineJoin='round';c.drawImage(bg,0,0,w,h);
+  const [z,zx,zy]=box.zoom||[1,0,0];c.setTransform(d*z,0,0,d*z,d*zx,d*zy);c.lineCap=c.lineJoin='round';c.drawImage(bg,0,0,w,h);
   // toalha
   const M=22,D=-52; // sobra da toalha em volta do campo e quanto ela cai na frente
-  fill([[-M,H+M,0],[W+M,H+M,0],[W+M,H+M,D],[-M,H+M,D]],'#dfe7f7');
+  const att=box.att,E=att===undefined?null:att?W+M:-M; // borda da frente: de lado é a de baixo; no replay, a de trás de quem ataca
+  const drop=(a,b,col)=>fill(E===null?[[a,H+M,0],[b,H+M,0],[b,H+M,D],[a,H+M,D]]:[[E,a,0],[E,b,0],[E,b,D],[E,a,D]],col),n0=-M,n1=(E===null?W:H)+M,hem=z=>E===null?[[n0,H+M,z],[n1,H+M,z]]:[[E,n0,z],[E,n1,z]];
+  drop(n0,n1,'#dfe7f7');
   fill(rect(-M,-M,W+M,H+M),'#fbfcff');
   const x0=x=>Math.max(-M,x),x1=x=>Math.min(W+M,x),y0=y=>Math.max(-M,y),y1=y=>Math.min(H+M,y);
-  for(let x=-100;x<W+M;x+=100)if(x+50>-M){const a=x0(x),b=x1(x+50);fill(rect(a,-M,b,H+M),'#5b8fe03d');fill([[a,H+M,0],[b,H+M,0],[b,H+M,D],[a,H+M,D]],'#5b8fe04d')}
-  for(let y=-100;y<H+M;y+=100)if(y+50>-M)fill(rect(-M,y0(y),W+M,y1(y+50)),'#5b8fe03d');
-  line([[-M,H+M,0],[W+M,H+M,0]],'#9db7e4',2,0,true);line([[-M,H+M,D],[W+M,H+M,D]],blue,5,0,true);
+  for(let x=-100;x<W+M;x+=100)if(x+50>-M){const a=x0(x),b=x1(x+50);fill(rect(a,-M,b,H+M),'#5b8fe03d');if(E===null)drop(a,b,'#5b8fe04d')}
+  for(let y=-100;y<H+M;y+=100)if(y+50>-M){fill(rect(-M,y0(y),W+M,y1(y+50)),'#5b8fe03d');if(E!==null)drop(y0(y),y1(y+50),'#5b8fe04d')}
+  line(hem(0),'#9db7e4',2,0,true);line(hem(D),blue,5,0,true);
   line(rect(0,0,W,H),blue,5);
   line([[W/2,0],[W/2,H]],blue,4,0,true);line(ring(W/2,H/2,80),blue,4);
   line(rect(0,H/2-half-45,116,H/2+half+45),blue,4);line(rect(W-116,H/2-half-45,W,H/2+half+45),blue,4);
@@ -714,16 +735,16 @@ function frame(now){
     const w=anim.w;
     if(!anim.go){anim.wait-=dt;if(anim.wait<=0)anim.go=true}
     else{
-      const old=w.b.map(o=>[o.vx,o.vy]);let g=-1;anim.acc+=dt*(reel?slow(w,anim.n):PACE);
+      const old=w.b.map(o=>[o.vx,o.vy]);let g=-1;anim.acc+=dt*PACE;
       while(anim.acc>=DT&&g<0&&!ended(w)){g=step(w);anim.acc-=DT}
       noise(w.b,old,dt);
-      if(!reel)[0,1].forEach(t=>{if(w.inv[t].length>anim.had[t]){anim.had[t]=w.inv[t].length;note=`${NAME[t]} pegou ${POW[w.inv[t].at(-1)].nome}!`;hud()}});
+      [0,1].forEach(t=>{if(w.inv[t].length>anim.had[t]){anim.had[t]=w.inv[t].length;note=`${NAME[t]} pegou ${POW[w.inv[t].at(-1)].nome}!`;hud()}});
       if(g>=0||ended(w))finish(g);
     }
   }
   if(party){const b=party.w.b,old=b.map(o=>[o.vx,o.vy]);cheering(dt);if(party)noise(b,old,dt);else Som.slide(0)}
   if(!G||party)salt(dt,now);else if(parts.length)parts=[];
-  draw(now);requestAnimationFrame(frame);
+  if(!tv)draw(now);requestAnimationFrame(frame);
 }
 
 /* ---------- Controles ---------- */
@@ -772,7 +793,7 @@ function target(x,y,i){ // escolhe onde o poder age
 });
 $('ok').onclick=confirmPlan;$('quit').onclick=()=>G&&G.tut?menu():quit();$('undo').onclick=undo;
 $('clear').onclick=()=>{G.aims=G.aims.map((a,i)=>bodies[i].t===G.turn?null:a);G.use[G.turn]=null;pick=null;hud()};
-$('stop').onclick=stopReel;
+$('stop').onclick=goals;
 $('mute').onclick=()=>{S.mute=!S.mute;Som.mute(S.mute);$('mute').setAttribute('aria-pressed',S.mute);keep()};Som.mute(S.mute);$('mute').setAttribute('aria-pressed',!!S.mute);
 addEventListener('pointermove',e=>{if(G)return;const [x,y]=view.inv(...spot(e));const o=bodies.at(-1);o.x=Math.max(W/2-230,Math.min(W/2+230,x));o.y=Math.max(HOME+75,Math.min(HOME+150,y))});
 const ro=new ResizeObserver(()=>{fit();draw()});ro.observe(wrap);
