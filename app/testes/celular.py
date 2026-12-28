@@ -65,6 +65,9 @@ class Pagina:
 
 ABERTO = "!document.getElementById('over').hidden"
 CARTAO = "document.getElementById('card').innerText"
+LETRAS = "(async()=>{const a=await Promise.all(['20px \"Lilita One\"','20px Figtree','700 20px Figtree'].map(f=>document.fonts.load(f)));return a.every(x=>x.length&&x[0].status==='loaded')})()"
+# o celular virtual não tem placa de vídeo: o vídeo de teste é pequeno e curto, mas passa por todo o caminho de verdade
+VIDEO_CURTO = "(()=>{const m=Video.make;Video.make=o=>{const k=document.createElement('canvas');k.width=360;k.height=640;const x=k.getContext('2d');let t0=performance.now(),d=0;return m({...o,w:360,h:640,frames:Math.min(o.frames,30),paint:i=>{const a=performance.now();x.drawImage(o.paint(i),0,0,360,640);d+=performance.now()-a;window.TEMPO=`desenho ${Math.round(d/(i+1))} ms, total ${Math.round((performance.now()-t0)/(i+1))} ms por quadro`;return k}})}})()"
 
 
 def abre():
@@ -81,16 +84,16 @@ foto('1-inicio')
 print(p.js("navigator.userAgent"), p.js("[innerWidth,innerHeight,devicePixelRatio,screen.height].join()"))
 p.js("window.ERROS=[];addEventListener('error',e=>ERROS.push(e.message));addEventListener('unhandledrejection',e=>ERROS.push(String(e.reason)));0")
 confere('reconhece que está no app', p.js('App.on'))
-confere('letras do jogo', p.js("document.fonts.check('20px \"Lilita One\"')&&document.fonts.check('20px Figtree')"))
+confere('letras do jogo', p.js(LETRAS))
 print('video:', p.js("(async()=>{const o=[];for(const c of ['avc1.640028','avc1.4d0028','avc1.42001f'])try{o.push(c+' '+(await VideoEncoder.isConfigSupported({codec:c,width:1080,height:1920,bitrate:6e6,framerate:30})).supported)}catch(e){o.push(c+' '+e)}try{o.push('aac '+(await AudioEncoder.isConfigSupported({codec:'mp4a.40.2',sampleRate:48000,numberOfChannels:1,bitrate:96000})).supported)}catch(e){o.push('audio '+e)}return o.join(', ')})()"))
 
 # partida
 p.toca('Contra o computador'); time.sleep(1.5); foto('2-time')
 p.js("(()=>{const t=document.getElementById('timed');if(t.checked)t.click()})()")
 p.toca('Começar'); time.sleep(3); foto('3-partida')
-adb('shell', 'input', 'keyevent', '4'); time.sleep(1.5)
+adb('shell', 'input', 'keyevent', '4'); p.espera(ABERTO, 15); time.sleep(1)
 confere('voltar abre as opções na partida', p.js(ABERTO) and 'pausada' in p.js(CARTAO)); foto('4-opcoes')
-adb('shell', 'input', 'keyevent', '4'); time.sleep(1.5)
+adb('shell', 'input', 'keyevent', '4'); p.espera('!(' + ABERTO + ')', 15)
 confere('voltar fecha as opções', not p.js(ABERTO))
 
 # um toque de verdade: puxa um boneco para trás com o dedo
@@ -120,19 +123,19 @@ confere('partida até o fim', 'Placar final' in p.js(CARTAO), p.js(CARTAO).repla
 foto('6-fim')
 p.toca('Ver replays'); time.sleep(1.5); foto('7-replays')
 p.js("document.getElementById('mn').click();[...document.querySelectorAll('[data-m]')].slice(0,2).forEach(b=>b.click())")
-t = time.time(); p.toca('Baixar vídeo')
-p.espera("/Vídeo pronto|não saiu/.test(" + CARTAO + ")", 240)
-confere('montar o vídeo', 'Vídeo pronto' in p.js(CARTAO), f'{time.time() - t:.0f} s ' + p.js(CARTAO).replace('\n', ' '))
-p.toca('Baixar'); p.espera("/Salvo|Não deu/.test(document.getElementById('salvo').textContent)", 60)
-confere('salvar na galeria', 'Salvo' in p.js("document.getElementById('salvo').textContent")); foto('8-video')
+p.js(VIDEO_CURTO); t = time.time(); p.toca('Baixar vídeo')
+p.espera("/Vídeo pronto|não saiu/.test(" + CARTAO + ")", 900)
+confere('montar o vídeo', 'Vídeo pronto' in p.js(CARTAO), f'{time.time() - t:.0f} s, {p.js("window.TEMPO")} ' + p.js(CARTAO).replace('\n', ' '))
+p.toca('Baixar'); p.espera("/Salvo|Não deu/.test(document.getElementById('salvo')?.textContent||'')", 60)
+confere('salvar na galeria', 'Salvo' in p.js("document.getElementById('salvo')?.textContent||''")); foto('8-video')
 q = adb('shell', 'content', 'query', '--uri', 'content://media/external/video/media', '--projection', '_display_name:relative_path:_size:is_pending')
 confere('vídeo aparece na galeria', 'House FC' in q and 'house-fc' in q, q)
 v = adb('shell', 'ls', '/sdcard/Movies/House*FC/').split('\n')[0]
 adb('pull', f'/sdcard/Movies/House FC/{v}', 'fotos/video.mp4')
 p.toca('Compartilhar'); time.sleep(4)
 confere('janela de compartilhar', bool(re.search('Chooser|Resolver', adb('shell', 'dumpsys', 'activity', 'activities')))); foto('9-compartilhar')
-adb('shell', 'input', 'keyevent', '4'); time.sleep(1.5)
-adb('shell', 'input', 'keyevent', '4'); time.sleep(1)
+adb('shell', 'input', 'keyevent', '4'); time.sleep(4)
+adb('shell', 'input', 'keyevent', '4'); p.espera("/Replays da partida/.test(" + CARTAO + ")", 15)
 confere('voltar sai do vídeo para os replays', 'Replays da partida' in p.js(CARTAO))
 confere('sem erros no jogo', not p.js('ERROS.length'), str(p.js('ERROS.join(" | ")')))
 
@@ -144,7 +147,7 @@ p.toca('Mandar convite'); time.sleep(3); foto('11-convite'); adb('shell', 'input
 # sem internet
 adb('shell', 'cmd', 'connectivity', 'airplane-mode', 'enable'); time.sleep(3)
 p = abre(); time.sleep(3)
-confere('abre sem internet', p.js("document.fonts.check('20px \"Lilita One\"')") and p.toca('Campeonato')); time.sleep(1.5); foto('12-sem-internet')
+confere('abre sem internet', p.js(LETRAS) and p.toca('Campeonato')); time.sleep(1.5); foto('12-sem-internet')
 adb('shell', 'cmd', 'connectivity', 'airplane-mode', 'disable')
 open('fotos/registro.txt', 'w').write(adb('logcat', '-d', '-v', 'brief', '*:W')[-60000:])
 print('FALHAS:', falhas or 'nenhuma')

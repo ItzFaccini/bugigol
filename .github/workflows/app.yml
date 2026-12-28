@@ -4,7 +4,7 @@ on:
     branches: [app]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write # só para deixar o instalador no ramo apk-teste
 jobs:
   montar:
     runs-on: ubuntu-latest
@@ -43,3 +43,11 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: fotos, path: fotos }
+      - name: Deixar o instalador e as fotos no ramo apk-teste
+        if: always()
+        run: |
+          test -f app/house-fc-teste.apk || exit 0
+          mkdir saida && cp app/house-fc-teste.apk saida/ && cp -r fotos saida/ 2>/dev/null || true
+          cd saida && git init -q -b apk-teste && git add -A
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "App de teste ${{ github.run_number }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" apk-teste
