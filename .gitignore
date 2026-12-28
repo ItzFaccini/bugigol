@@ -2,3 +2,7 @@ node_modules/
 .firebase/
 *.log
 .DS_Store
+# chave da loja: nunca entra no repositório
+*.p12
+*.jks
+chave*
