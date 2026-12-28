@@ -3,7 +3,7 @@ compartilhar, sala online e jogo sem internet. Roda no GitHub (.github/workflows
 import json, os, re, subprocess, sys, time, urllib.request
 import websocket
 
-PKG = 'com.itzfaccini.housefc.teste'
+PKG = 'com.itzfaccini.bugigol.teste'
 os.makedirs('fotos', exist_ok=True)
 falhas = []
 
@@ -76,7 +76,7 @@ def abre():
     return Pagina()
 
 
-adb('install', '-r', 'app/house-fc-teste.apk')
+adb('install', '-r', 'app/bugigol-teste.apk')
 adb('logcat', '-c')
 adb('shell', 'settings', 'put', 'secure', 'immersive_mode_confirmations', 'confirmed') # sem isto, o aviso de tela cheia do Android cobre o jogo e engole os toques
 p = abre()
@@ -136,9 +136,9 @@ confere('montar o vídeo', 'Vídeo pronto' in p.js(CARTAO), f'{time.time() - t:.
 p.toca('Baixar'); p.espera("/Salvo|Não deu/.test(document.getElementById('salvo')?.textContent||'')", 60)
 confere('salvar na galeria', 'Salvo' in p.js("document.getElementById('salvo')?.textContent||''")); foto('8-video')
 q = adb('shell', 'content', 'query', '--uri', 'content://media/external/video/media', '--projection', '_display_name:relative_path:_size:is_pending')
-confere('vídeo aparece na galeria', 'House FC' in q and 'house-fc' in q, q)
-v = adb('shell', 'ls', '/sdcard/Movies/House*FC/').split('\n')[0]
-adb('pull', f'/sdcard/Movies/House FC/{v}', 'fotos/video.mp4')
+confere('vídeo aparece na galeria', 'Bugigol' in q and 'bugigol' in q, q)
+v = adb('shell', 'ls', '/sdcard/Movies/Bugigol/').split('\n')[0]
+adb('pull', f'/sdcard/Movies/Bugigol/{v}', 'fotos/video.mp4')
 p.toca('Compartilhar'); time.sleep(4)
 confere('janela de compartilhar', bool(re.search('Chooser|Resolver', adb('shell', 'dumpsys', 'activity', 'activities')))); foto('9-compartilhar')
 na_frente = lambda: PKG + '/' in (re.findall(r'mCurrentFocus=.*', adb('shell', 'dumpsys', 'window')) or [''])[-1]

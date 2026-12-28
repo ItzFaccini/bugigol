@@ -4,7 +4,7 @@ android {
     namespace = "com.itzfaccini.housefc"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "com.itzfaccini.housefc"
+        applicationId "com.itzfaccini.bugigol"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode((System.getenv("HOUSE_NUMERO") ?: "1").toInteger())

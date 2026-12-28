@@ -1,4 +1,4 @@
-/* House FC no app Android: conversa com a parte nativa (app/android/.../Casa.java). No navegador, App.on é falso e nada muda. */
+/* Bugigol no app Android: conversa com a parte nativa (app/android/.../Casa.java). No navegador, App.on é falso e nada muda. */
 const App=(()=>{
   const cap=window.Capacitor,on=!!cap?.isNativePlatform?.(),N=on?cap.Plugins:{},site='https://itzfaccini.github.io/peteleco-fc/';
   const b64=b=>new Promise((y,n)=>{const r=new FileReader();r.onload=()=>y(r.result.slice(r.result.indexOf(',')+1));r.onerror=n;r.readAsDataURL(b)});

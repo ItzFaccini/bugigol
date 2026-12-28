@@ -90,7 +90,7 @@ public class Lan extends Plugin {
 
     private void acorda(boolean sim) { // sem esta trava, muitos celulares ignoram as perguntas da rede para poupar bateria
         if (trava == null) {
-            trava = ((WifiManager) getContext().getApplicationContext().getSystemService(Context.WIFI_SERVICE)).createMulticastLock("house-fc");
+            trava = ((WifiManager) getContext().getApplicationContext().getSystemService(Context.WIFI_SERVICE)).createMulticastLock("bugigol");
             trava.setReferenceCounted(false);
         }
         if (sim) trava.acquire();

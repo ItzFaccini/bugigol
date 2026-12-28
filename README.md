@@ -1,4 +1,4 @@
-# House FC
+# Bugigol
 
 Futebol de mesa por turnos simultâneos, com objetos da cozinha. Cada time puxa seus bonecos para trás, como na sinuca, em segredo, e tudo se move junto.
 

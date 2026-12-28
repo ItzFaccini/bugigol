@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">House FC</string>
-    <string name="title_activity_main">House FC</string>
-    <string name="package_name">com.itzfaccini.housefc</string>
-    <string name="custom_url_scheme">com.itzfaccini.housefc</string>
+    <string name="app_name">Bugigol</string>
+    <string name="title_activity_main">Bugigol</string>
+    <string name="package_name">com.itzfaccini.bugigol</string>
+    <string name="custom_url_scheme">com.itzfaccini.bugigol</string>
 </resources>

@@ -1,4 +1,4 @@
-/* House FC: os cômodos da casa. Só aparência: peso, tamanho e quique são os mesmos da cozinha (regras.js).
+/* Bugigol: os cômodos da casa. Só aparência: peso, tamanho e quique são os mesmos da cozinha (regras.js).
    Cada cômodo tem nome, cores, quatro bonecos, técnico, bola, campo e cenário.
    P é o estojo de desenho que o index.html empresta: fill, line, rect, ring, prism, cyl, c e view. */
 const COMODOS=(P=>{

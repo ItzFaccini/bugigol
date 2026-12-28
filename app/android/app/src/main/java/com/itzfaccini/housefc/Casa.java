@@ -37,7 +37,7 @@ public class Casa extends Plugin {
 
     private static String limpo(String nome) { // só letras, números, ponto e traço
         String n = nome == null ? "" : nome.replaceAll("[^A-Za-z0-9.-]", "");
-        return n.endsWith(".mp4") ? n : "house-fc.mp4";
+        return n.endsWith(".mp4") ? n : "bugigol.mp4";
     }
 
     private static void copia(File de, OutputStream para) throws IOException {
@@ -84,7 +84,7 @@ public class Casa extends Plugin {
         ContentValues v = new ContentValues();
         v.put(MediaStore.Video.Media.DISPLAY_NAME, limpo(call.getString("nome")));
         v.put(MediaStore.Video.Media.MIME_TYPE, "video/mp4");
-        v.put(MediaStore.Video.Media.RELATIVE_PATH, Environment.DIRECTORY_MOVIES + "/House FC");
+        v.put(MediaStore.Video.Media.RELATIVE_PATH, Environment.DIRECTORY_MOVIES + "/Bugigol");
         v.put(MediaStore.Video.Media.IS_PENDING, 1);
         Uri u = r.insert(MediaStore.Video.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY), v);
         if (u == null) {
@@ -115,7 +115,7 @@ public class Casa extends Plugin {
             }
             Uri u = FileProvider.getUriForFile(getContext(), getContext().getPackageName() + ".fileprovider", f);
             Intent i = new Intent(Intent.ACTION_SEND).setType("video/mp4").putExtra(Intent.EXTRA_STREAM, u).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-            i.setClipData(android.content.ClipData.newRawUri("House FC", u));
+            i.setClipData(android.content.ClipData.newRawUri("Bugigol", u));
             getActivity().startActivity(Intent.createChooser(i, "Mandar o vídeo"));
             call.resolve();
         } catch (Exception e) {

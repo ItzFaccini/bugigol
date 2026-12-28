@@ -1,4 +1,4 @@
-/* House FC pela mesma rede Wi-Fi, sem internet: as mesmas funções de online.js, para o jogo usar um ou outro.
+/* Bugigol pela mesma rede Wi-Fi, sem internet: as mesmas funções de online.js, para o jogo usar um ou outro.
    Só existe no app: quem cria a sala guarda tudo no próprio celular e o outro se liga nele (Lan.java e Fio.java).
    sala é o que os dois veem; jog guarda as miras, e quem criou só entrega a dele depois que os dois confirmam. */
 const Lan=(()=>{

@@ -1,8 +1,8 @@
 {
-  "name": "house-fc-app",
+  "name": "bugigol-app",
   "private": true,
   "version": "0.1.0",
-  "description": "House FC para Android: empacota a pasta docs/ num app",
+  "description": "Bugigol para Android: empacota a pasta docs/ num app",
   "scripts": {
     "sync": "cap sync android"
   },

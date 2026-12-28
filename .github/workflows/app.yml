@@ -22,9 +22,9 @@ jobs:
         run: npm ci && npx cap sync android
       - name: Montar o APK de teste
         working-directory: app/android
-        run: ./gradlew assembleDebug --no-daemon && cp app/build/outputs/apk/debug/app-debug.apk ../house-fc-teste.apk
+        run: ./gradlew assembleDebug --no-daemon && cp app/build/outputs/apk/debug/app-debug.apk ../bugigol-teste.apk
       - uses: actions/upload-artifact@v4
-        with: { name: apk, path: app/house-fc-teste.apk }
+        with: { name: apk, path: app/bugigol-teste.apk }
       - name: Ligar a aceleração do celular virtual
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -46,8 +46,8 @@ jobs:
       - name: Deixar o instalador e as fotos no ramo apk-teste
         if: always()
         run: |
-          test -f app/house-fc-teste.apk || exit 0
-          mkdir saida && cp app/house-fc-teste.apk saida/ && cp -r fotos saida/ 2>/dev/null || true
+          test -f app/bugigol-teste.apk || exit 0
+          mkdir saida && cp app/bugigol-teste.apk saida/ && cp -r fotos saida/ 2>/dev/null || true
           cd saida && git init -q -b apk-teste && git add -A
           git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "App de teste ${{ github.run_number }}"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" apk-teste

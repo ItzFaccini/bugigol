@@ -1,4 +1,4 @@
-/* House FC: monta um vídeo MP4 no próprio aparelho, sem mandar nada para a internet.
+/* Bugigol: monta um vídeo MP4 no próprio aparelho, sem mandar nada para a internet.
    make({w,h,fps,frames,paint,sound,tick,stop}): paint(i) desenha o quadro i e devolve o canvas;
    sound(segundos) devolve o áudio pronto; tick(0 a 1) avisa o andamento; stop() diz se é para desistir. */
 const Video=(()=>{

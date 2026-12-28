@@ -1,4 +1,4 @@
-/* House FC: física e regras, sem nada de tela.
+/* Bugigol: física e regras, sem nada de tela.
    Só usa + - * / e raiz quadrada na simulação, para dar o mesmo resultado em qualquer aparelho. */
 const W=1200,H=720,DT=1/120,MAXV=1350,MAXT=6,BR=17,CR=46,AIM=240;
 const CORNERS=[[0,0],[W,0],[0,H],[W,H]];
