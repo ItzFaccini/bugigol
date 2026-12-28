@@ -32,7 +32,7 @@ body.low header{padding:3px 16px}.low .pts{font-size:26px;min-width:38px;padding
 body.rot{position:fixed;left:0;top:0;transform-origin:0 0}
 .t,#info{background:#0f2c61cc;border-radius:14px;padding:4px 12px 4px 4px;justify-self:start}.t:last-child{padding:4px 4px 4px 12px;justify-self:end}#info{padding:5px 14px}
 #gol,#tip{position:absolute;z-index:2;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;border-radius:16px;padding:8px 18px;text-align:center}
-#gol{top:23%;color:#fff;font:400 clamp(26px,5vw,44px)/1.05 "Lilita One",Figtree,sans-serif;white-space:nowrap;box-shadow:0 6px 0 #0003;animation:pop .35s cubic-bezier(.2,1.6,.4,1)}#gol.g1{color:#14213d}#gol button{min-height:44px;font-size:15px;padding:0 14px}
+#gol{top:23%;color:#fff;font:400 clamp(26px,5vw,44px)/1.05 "Lilita One",Figtree,sans-serif;white-space:nowrap;box-shadow:0 6px 0 #0003;animation:pop .35s cubic-bezier(.2,1.6,.4,1)}#gol.g1{color:#14213d}#stop{position:absolute;z-index:3;left:50%;bottom:12px;transform:translateX(-50%);background:#0f2c61e0;color:#fff;padding:0 22px}
 #tip{top:62px;background:#fff;color:#14213d;font-weight:600;width:max-content;max-width:min(560px,92%);line-height:1.3}.low #tip{top:46px;padding:6px 14px}
 @keyframes pop{from{transform:translateX(-50%) scale(.4)}}
 #mute{position:absolute;z-index:4;right:10px;bottom:10px;width:46px;padding:0;background:#0f2c61cc;color:#fff;display:grid;place-items:center}.casa #mute{bottom:auto;top:10px}#mute svg{width:24px}.two{display:grid;gap:14px}.low .two{grid-template-columns:1fr 1fr;gap:16px}#mute .x{display:none}#mute[aria-pressed=true] .x{display:block}#mute[aria-pressed=true] .w{display:none}
@@ -59,7 +59,10 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:6px}legend{font-weight:600
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}#card .seg button{padding:0 4px;font-size:15px}#card .seg button[aria-pressed=true]{background:#1f56b3;color:#fff}
 .team{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#card .team button{padding:6px 2px 8px;font-size:14px;line-height:1.25;display:grid;gap:2px;justify-items:center}
 .team canvas,.pw canvas{width:64px;height:64px}.team small{font-weight:400;font-size:13px}
-.low #gol{top:4px;padding:3px 12px;font-size:24px;border-radius:12px;box-shadow:none}.low #gol button{min-height:38px}
+.low #gol{top:4px;padding:3px 12px;font-size:24px;border-radius:12px;box-shadow:none}
+#card .gols{list-style:none;margin:0;padding:0;display:grid;gap:8px}.gols li{display:grid;grid-template-columns:1fr auto auto auto;gap:8px;align-items:center}.gols span{font-weight:700;margin-right:6px}#card .gols button{padding:0 14px}
+main:has(#over:is(.solid,.dim):not([hidden])) #mute{display:none}
+#card video{display:block;width:100%;aspect-ratio:16/9;border-radius:12px;background:#0f2c61}.low #card video{width:min(100%,330px);margin:auto}
 #cod{width:100%;height:60px;font:400 34px/1 "Lilita One",Figtree,sans-serif;text-align:center;text-transform:uppercase;letter-spacing:.2em;border:2px solid #1f56b3;border-radius:12px;background:var(--panel);color:var(--ink)}.code{font:400 64px/1 "Lilita One",Figtree,sans-serif;letter-spacing:.12em;text-align:center;margin:0}.low .code{font-size:44px}
 .pw{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center}.pw canvas{width:46px;height:46px}#dica{min-height:3em}
 .low #card{width:min(720px,100%);padding:16px 20px;gap:10px}.low #card h1,.low #card h2{font-size:30px}.low #card .b{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.low #card .b button{padding:4px 8px}.low #dica{min-height:1.5em}.low #over{padding:8px 16px}.low #card{gap:8px;font-size:15px;line-height:1.35;padding:12px 18px}.low #card .seg button{min-height:40px;font-size:14px}.low label{min-height:36px}.low .team canvas{width:44px;height:44px}.low #card h2{font-size:26px!important}.low #card{gap:6px!important}.low legend{padding:0 0 2px}.low #over:not(.home){padding:4px 12px}.low #over:not(.home) #card{gap:4px!important;padding:8px 18px}.low #card .team button{padding:3px 2px 5px}
@@ -70,14 +73,15 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:6px}legend{font-weight:600
 .low .home#over{padding:10px 16px}.low .home #card{width:min(340px,46%);margin:0 0 0 auto;gap:8px;min-height:0;align-self:center;grid-template-rows:auto auto}.low .home #card h1{font-size:46px;-webkit-text-stroke-width:8px}.low .home #card .b{grid-template-columns:1fr 1fr;gap:8px}.low .home #card .b .main{min-height:48px;font-size:18px}
 </style>
 <main id="wrap"><canvas id="cv" aria-label="Campo de jogo: puxe uma peça para trás para mirar"></canvas>
-<div id="gol" hidden><span></span><button id="ver">Rever</button></div><div id="tip" hidden></div>
+<div id="gol" hidden><span></span></div><button id="stop" hidden>Voltar</button><div id="tip" hidden></div>
 <button id="mute" aria-label="Silenciar o som" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button>
 <div id="over" class="solid"><div id="card" role="dialog" aria-live="polite">
 </div></div></main>
 <footer><span id="msg"></span><div id="chips"><button id="p0"></button><button id="p1"></button></div><div><button id="quit">Sair</button><button id="undo">Voltar atrás</button><button id="clear">Limpar</button><button class="main" id="ok">Confirmar</button></div></footer>
 
 <script src="regras.js?v=5"></script>
-<script src="som.js?v=1"></script>
+<script src="som.js?v=2"></script>
+<script src="video.js?v=1"></script>
 <script src="online.js?v=5"></script>
 <script>
 {
@@ -135,9 +139,10 @@ function setup(t,solo,go,back){ // go: o que fazer com o time pronto, no online
   onSeg('fm',v=>{S.form[t]=v;paint()});paint();pics();tip(T[0]);
   if(solo)onSeg('lv',v=>S.level=+v);if(!t)$('timed').onchange=e=>{S.timed=e.target.checked;keep()};
 }
+const tally=v=>v.forEach((n,t)=>$('s'+t).textContent=n);
 function hud(){
   layout();
-  document.querySelector('footer').hidden=document.querySelector('header').hidden=!G;$('quit').textContent=G&&G.tut?'Sair do treino':'Sair';$('s0').textContent=G?G.score[0]:0;$('s1').textContent=G?G.score[1]:0;
+  document.querySelector('footer').hidden=document.querySelector('header').hidden=!G;$('quit').textContent=G&&G.tut?'Sair do treino':'Sair';tally(G?G.score:[0,0]);
   $('round').textContent=!G?'':G.tut?`Treino: jogada ${G.tut} de 3`:G.round>20?`Gol de ouro ${G.round-20} de 5`:`Rodada ${G.round} de 20`;if(!G)$('clock').textContent='';
   share();const back=canUndo();$('undo').hidden=!back;$('quit').hidden=!(G&&G.tut&&G.phase==='plan')&&(!(G&&G.net&&G.phase==='wait')||back&&!away());const foe=G&&(G.phase==='plan'||G.phase==='wait')&&G.use[1-G.turn],hint=foe?`${NAME[1-G.turn]} vai usar ${POW[foe.k].nome}! `:'';const p=!!G&&G.phase==='plan',u=p&&G.use[G.turn];$('ok').disabled=false;$('ok').hidden=$('clear').hidden=$('chips').hidden=!p;
   if(p)[0,1].forEach(j=>{const k=G.inv[G.turn][j],b=$('p'+j);b.className=k?(pick===j||u&&u.slot===j?'has on':'has'):'';b.disabled=!k;
@@ -175,26 +180,26 @@ function confirmPlan(){
   G.phase='think';$('clock').textContent='';hud();const g=G;
   setTimeout(()=>{if(G!==g)return;const m=G.bot?.n===G.round?G.bot.m:botPlan(G,1,G.level);for(let i=4;i<8;i++)G.aims[i]=m.a[i];G.use[1]=m.use;play()},40);
 }
-function play(){G.phase='play';$('over').hidden=true;$('clock').textContent='';note='';hud();run(false)}
-const halfNow=()=>G?.tut?150:goalHalf(G?G.round:1);
-function run(replay){const w=newWorld(G,G.aims,G.use);w.half=halfNow();bodies=w.b;anim={w,wait:.8,acc:0,go:false,replay,had:w.inv.map(v=>v.length)}}
+function play(){G.phase='play';$('over').hidden=true;$('clock').textContent='';note='';hud();run()}
+const halfNow=()=>anim?anim.w.half:party?party.w.half:G?.tut?150:goalHalf(G?G.round:1);
+function run(){const h=halfNow(),w=newWorld(G,G.aims,G.use);w.half=h;bodies=w.b;anim={w,wait:.8,acc:0,go:false,had:w.inv.map(v=>v.length)}}
 function finish(g){
-  const {replay,w}=anim;anim=null;Som.slide(0);if(replay)return after(G.last);
-  G.last=g;G.end={b:rest(w.b),items:w.items.map(o=>({...o})),inv:w.inv.map(v=>[...v])};if(g>=0)G.score[g]++;
+  const {w}=anim;anim=null;Som.slide(0);if(reel){G.end.items=w.items.map(o=>({...o}));tally(reel[0].score);return cheer(reel[0].t,w,reel[0].score)}
+  G.last=g;G.end={b:rest(w.b),items:w.items.map(o=>({...o})),inv:w.inv.map(v=>[...v])};if(g>=0){G.score[g]++;keepGoal(g)}
   G.phase='done';hud();if(g>=0)cheer(g,w);else after(g);
 }
 /* Gol: o jogo não para. As peças terminam de correr e o time que marcou comemora por 3 segundos. */
-const CHEER=3.2;let party=null,parts=[];
-function cheer(t,w){
-  w.items=[];party={t,at:0,w,acc:0};parts=[];Som.toast();const [a,b]=G.score;
-  $('gol').className='g'+t;$('gol').style.background=COL[t];$('gol').querySelector('span').textContent=G.tut?'Gol!':`Gol do ${NAME[t]}! ${a} a ${b}`;$('ver').hidden=!!G.tut;$('gol').hidden=false;
+const CHEER=3.2;let snd=Som,party=null,parts=[];
+function cheer(t,w,sc=G.score){
+  w.items=[];party={t,at:0,w,acc:0};parts=[];Som.toast();const [a,b]=sc;
+  $('gol').className='g'+t;$('gol').style.background=COL[t];$('gol').querySelector('span').textContent=G.tut?'Gol!':`Gol do ${NAME[t]}! ${a} a ${b}`;$('gol').hidden=false;
 }
 function endCheer(){party=null;parts=[];$('gol').hidden=true}
 function cheering(dt){
   const p=party,w=p.w,g0=H/2-w.half+BR,g1=H/2+w.half-BR,o=w.b[8];p.at+=dt;p.acc+=dt*PACE;
   while(p.acc>=DT){p.acc-=DT;step(w); // a bola fica presa na rede
     if(o.x<-BR||o.x>W+BR){const m=o.x<0?-30:W+30;if((o.x-m)*(o.x<0?-1:1)>0){o.x=m;o.vx*=-.25}o.vx*=.985;o.vy*=.985;o.y=Math.max(g0,Math.min(g1,o.y))}}
-  if(p.at>=CHEER){const g=G.last;endCheer();after(g)}
+  if(p.at>=CHEER){endCheer();if(reel){reel.shift();return nextGoal()}after(G.last)}
 }
 // quanto tempo o boneco está comemorando, ou -1
 const joy=(o,i,now)=>o.t<0?-1:!G?(v=>v<CHEER?v:-1)((now/1000+[0,2.6,1.3,3.9][i])%5.2):party&&party.t===o.t?party.at:-1;
@@ -211,15 +216,78 @@ let auto=0,tipT=0,inGame=null;
 function after(g){
   clearTimeout(auto);if(G.tut)return lesson.after(g);const [a,b]=G.score,lead=a===b?-1:a>b?0:1,N=G.net;
   if(over()){
-    const bt=[['Revanche',()=>N?askRematch():begin(G.solo)]];if(g>=0)bt.push(['Rever o gol',again]);bt.push([N?'Sair da sala':'Voltar ao início',N?quit:menu]);
+    const bt=[['Revanche',()=>N?askRematch():begin(G.solo)]];if(G.goals?.length)bt.push([G.goals.length>1?'Ver os gols':'Ver o gol',goals]);bt.push([N?'Sair da sala':'Voltar ao início',N?quit:menu]);
     show(`<h2>${lead<0?'Empate!':N?lead===N.me?'Você venceu!':'Você perdeu':`${NAME[lead]} venceu!`}</h2><p>Placar final: ${a} a ${b}, em ${G.round} rodadas.</p>`,bt);
-    return N&&onRoom(R);
+    if(N&&R?.rev?.[N.j+1]?.[N.me])waitRematch();return N&&onRoom(R);
   }
   forward(g);openRound();
   if(g<0&&G.round===21)flash('Gol de ouro! Quem marcar primeiro ganha, e os gols ficam mais largos a cada rodada.');
 }
 function flash(t){$('tip').textContent=t;$('tip').hidden=false;clearTimeout(tipT);tipT=setTimeout(()=>$('tip').hidden=true,5000)}
-function again(){clearTimeout(auto);endCheer();$('over').hidden=true;run(true)}
+/* Replay: só no fim da partida, sem pressa. reel é a fila de gols para assistir. */
+let reel=null;
+function watch(L){job++;reel=[...L];$('over').hidden=true;$('stop').hidden=false;$('stop').focus({preventScroll:true});nextGoal()}
+function nextGoal(){
+  const q=reel[0];if(!q)return stopReel();tally(q.score.map((v,t)=>v-(t===q.t)));$('round').textContent='Replay';
+  const w=newWorld(q,q.aims,q.use);w.half=goalHalf(q.round);G.aims=q.aims;bodies=w.b;anim={w,wait:1.2,acc:0,go:false,n:goalStep(q),had:[9,9]};
+}
+function stopReel(){reel=null;anim=null;endCheer();Som.slide(0);$('stop').hidden=true;bodies=copy(G.end.b);hud();goals()}
+function goalStep(q){const w=newWorld(q,q.aims,q.use);w.half=goalHalf(q.round);while(step(w)<0&&!ended(w));return w.n}
+const slow=(w,n)=>(n-w.n)*DT<.3?.3:PACE; // câmera lenta na hora do gol
+function goals(){
+  job++;const L=G.goals,many=L.length>1;
+  show(`<h2>${many?'Gols da partida':'Gol da partida'}</h2><ul class="gols">${L.map((q,i)=>`<li><b>${NAME[q.t]}</b><span>${q.score[0]} a ${q.score[1]}</span><button data-v="${i}">Ver</button><button data-d="${i}">Baixar</button></li>`).join('')}</ul>`,
+    [...(many?[['Ver todos',()=>watch(L)],['Baixar todos',()=>shoot(L,'gols')]]:[]),['Voltar',()=>after(G.last)]],true);
+  $('card').querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>watch([L[b.dataset.v]]));
+  $('card').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>shoot([L[b.dataset.d]],'gol-'+(+b.dataset.d+1)));
+  if(G.net)onRoom(R);
+}
+
+/* ---------- Vídeo dos gols ----------
+   Cada gol guarda como a rodada começou e as jogadas; o vídeo refaz tudo num campo escondido. */
+const FPS=30,FW=1280,FH=720;let job=0,film='';
+function keepGoal(g){if(!G.tut)(G.goals=G.goals||[]).push(JSON.parse(JSON.stringify({t:g,team:G.team,form:G.form,round:G.round,score:G.score,b:G.b,items:G.items,inv:G.inv,aims:G.aims,use:G.use})))}
+async function shoot(L,name){
+  if(!Video.ok())return show('<h2>Vídeo não disponível</h2><p>Este navegador não consegue montar vídeos. Abra o jogo no Chrome atualizado.</p>',[['Voltar',goals]],true);
+  const me=++job,g=G,quitted=()=>me!==job||G!==g;
+  show('<h2>Montando o vídeo</h2><p>Fica pronto em instantes: <b id="pct">0%</b></p>',[['Cancelar',goals]],true);
+  try{
+    const s=scene(L),blob=await Video.make({w:FW,h:FH,fps:FPS,frames:s.frames,paint:s.paint,sound:n=>Som.track(s.ev,n),stop:quitted,tick:v=>{const e=$('pct');if(e&&!quitted())e.textContent=Math.floor(v*100)+'%'}});
+    if(!blob||quitted())return;
+    if(film)URL.revokeObjectURL(film);film=URL.createObjectURL(blob);const file=new File([blob],`peteleco-fc-${name}.mp4`,{type:'video/mp4'});
+    const save=()=>{const a=document.createElement('a');a.href=film;a.download=file.name;document.body.append(a);a.click();a.remove()};
+    const bt=[['Baixar',save]];if(navigator.canShare?.({files:[file]}))bt.push(['Compartilhar',()=>navigator.share({files:[file]}).catch(()=>{})]);bt.push(['Voltar',goals]);
+    show(`<h2>Vídeo pronto</h2><video src="${film}" controls playsinline loop></video><p>${(blob.size/1048576).toFixed(1).replace('.',',')} MB</p>`,bt,true);if(G.net)onRoom(R);
+  }catch(e){console.warn(e);if(!quitted())show('<h2>O vídeo não saiu</h2><p>Não deu para montar o vídeo neste aparelho. Tente de novo ou abra o jogo no Chrome atualizado.</p>',[['Tentar de novo',()=>shoot(L,name)],['Voltar',goals]],true)}
+}
+function scene(L){
+  const mk=()=>{const q=document.createElement('canvas');q.width=FW;q.height=FH;return q},can=mk(),back=mk(),ev=[],sec=1/FPS,AIM_T=.9,FEST=2.8;
+  const log={slide:v=>ev.push([T,'slide',v]),knock:v=>ev.push([T,'knock',v])};let T=0,F=null;
+  // troca a mesa do jogo pela do filme, faz fn e devolve tudo ao lugar
+  const on=fn=>{const o=[c,box,view,bg,bodies,anim,party,parts,G,drag,pick,snd];[c,box,view,bg,bodies,anim,party,parts,G,drag,pick,snd]=F;try{return fn()}finally{F=[c,box,view,bg,bodies,anim,party,parts,G,drag,pick,snd];[c,box,view,bg,bodies,anim,party,parts,G,drag,pick,snd]=o}};
+  function* play(q){
+    G={...JSON.parse(JSON.stringify(q)),phase:'play'};parts=[];party=null;const n=goalStep(q),w=newWorld(q,q.aims,q.use);w.half=goalHalf(q.round);bodies=w.b;anim={w,wait:0,go:false};let goal=false;const before=q.score.map((v,t)=>v-(t===q.t));
+    for(let t=0;t<AIM_T;t+=sec)yield before;
+    anim.go=true;let acc=0;
+    while(!goal){const old=w.b.map(o=>[o.vx,o.vy]);acc+=sec*slow(w,n);while(acc>=DT&&!goal){acc-=DT;goal=step(w)>=0||ended(w)}noise(w.b,old,sec);if(!goal)yield before}
+    G.phase='done';G.end={items:w.items.map(o=>({...o}))};w.items=[];anim=null;party={t:q.t,at:0,w,acc:0};ev.push([T,'toast']);
+    while(party.at<FEST){const old=w.b.map(o=>[o.vx,o.vy]);cheering(sec);noise(w.b,old,sec);salt(sec,T*1000);yield q.score}
+    snd.slide(0);
+  }
+  function* all(){for(const q of L)yield* play(q)}
+  const init=()=>{F=[can.getContext('2d'),{w:FW,h:FH,d:1,pad:70},view,back,[],null,null,[],{round:1},null,null,log];on(()=>{aimCamera();const f=c;c=back.getContext('2d');c.lineCap=c.lineJoin='round';kitchen();c=f})};
+  const pill=(x,y,w,h,col)=>{c.beginPath();c.roundRect(x,y,w,h,16);c.fillStyle=col;c.fill()},LF='"Lilita One",Figtree,sans-serif';
+  function board(sc,q){
+    c.setTransform(1,0,0,1,0,0);c.textBaseline='middle';
+    [0,1].forEach(t=>{const w=230,x=t?FW-w-20:20;pill(x,14,w,60,'#0f2c61e0');pill(t?x+w-54:x+6,20,48,48,COL[t]);c.font='400 34px '+LF;c.textAlign='center';c.fillStyle=t?'#14213d':'#fff';c.fillText(sc[t],t?x+w-30:x+30,46);c.font='700 25px Figtree,sans-serif';c.fillStyle='#fff';c.fillText(NAME[t],t?x+w/2-27:x+w/2+27,45)});
+    if(party){const k=Math.min(1,party.at/.18),s=.7+.3*k*(2-k);c.save();c.translate(FW/2,140);c.scale(s,s);c.font='400 48px '+LF;c.textAlign='center';const m=`Gol do ${NAME[party.t]}! ${sc[0]} a ${sc[1]}`,w=c.measureText(m).width+56;pill(-w/2,-34,w,74,'#0003');pill(-w/2,-40,w,74,COL[party.t]);c.fillStyle=party.t?'#14213d':'#fff';c.fillText(m,0,-1);c.restore()}
+    c.font='400 30px '+LF;c.textAlign='right';c.lineWidth=7;c.strokeStyle='#17438f';c.strokeText('Peteleco FC',FW-24,FH-28);c.fillStyle='#fff';c.fillText('Peteleco FC',FW-24,FH-28);c.textAlign='left';c.textBaseline='alphabetic';
+  }
+  // primeiro só conta os quadros, para saber o tamanho; depois desenha de verdade
+  init();let frames=0;{const it=all();while(!on(()=>it.next().done))frames++}
+  ev.length=0;T=0;init();const it=all();
+  return {frames,ev,paint:i=>{T=i/FPS;on(()=>{const v=it.next();draw(T*1000);board(v.value,0)});return can}};
+}
 
 /* ---------- Treino: três jogadas em que sempre dá para marcar ---------- */
 const LESSON=[null,
@@ -317,17 +385,18 @@ function startNet(me,j){
   G={v:5,net:{me,j},seed:R.semente+j*977,solo:false,timed:!!R.tempo,team,form,score:[0,0],round:1,turn:me,phase:'',b:kickoff(team,form),items:[],inv:[[],[]],aims:blank(),use:[null,null]};
 }
 function onRoom(d){
-  if(!d){if(!G&&!waiting)return;const w=waiting;Online.unwatch();saveRoom('');clearTimeout(auto);anim=null;endCheer();Som.slide(0);G=null;waiting=false;bodies=homeTeam();hud();fit();
+  if(!d){if(!G&&!waiting)return;const w=waiting;Online.unwatch();saveRoom('');clearTimeout(auto);anim=reel=null;job++;$('stop').hidden=true;endCheer();Som.slide(0);G=null;waiting=false;bodies=homeTeam();hud();fit();
     return show(`<h2>${w?'Sala encerrada':'O adversário saiu'}</h2><p>${w?'Essa sala não existe mais.':'A partida acabou.'}</p>`,[['Voltar ao início',menu]],true)}
   R=d;if(waiting&&d.u1&&d.time[1]){startNet(0,0);return openRound()}
   if(!G||!G.net)return;const v=d.rev&&d.rev[G.net.j+1];
   if(G.phase==='done'&&over()&&!party&&!anim&&v){
     if(v[0]&&v[1]){startNet(G.net.me,G.net.j+1);return openRound()}
-    if(v[1-G.net.me]&&$('rv')===null)$('card').querySelector('p').insertAdjacentHTML('afterend','<p id="rv"><b>O adversário quer revanche!</b></p>');
+    if(v[1-G.net.me]&&$('rv')===null)$('card').querySelector('p,.gols').insertAdjacentHTML('afterend','<p id="rv"><b>O adversário quer revanche!</b></p>');
   }
   if(G.phase==='plan'||G.phase==='wait')readFoe();if(G.phase==='plan'&&!drag)hud();if(G.phase==='wait'){hud();meet()}
 }
-function askRematch(){Online.rematch(G.net.j+1,G.net.me).catch(()=>{});$('c0').textContent='Esperando o adversário...';$('c0').disabled=true}
+function askRematch(){Online.rematch(G.net.j+1,G.net.me).catch(()=>{});waitRematch()}
+function waitRematch(){if(!$('c0').textContent.startsWith('Revanche'))return;$('c0').textContent='Esperando o adversário...';$('c0').disabled=true}
 function quit(){Online.leave();saveRoom('');menu()}
 let shown='',shownAt=0,holding=0; // poder que o adversário já está vendo e desde quando
 function share(){
@@ -375,7 +444,7 @@ async function resume(c){ // volta para a sala refazendo todas as rodadas já jo
     startNet(me,j);deal();
     for(let q;(q=R.pronto?.[turnKey()])&&q[0]&&q[1];){
       for(const t of [0,1])fillPlan(await Online.plan(turnKey(),t),t);
-      const s=simulate(G,G.aims,G.use);G.last=s.g;G.end={b:rest(s.w.b),items:s.w.items,inv:s.w.inv};if(s.g>=0)G.score[s.g]++;
+      const s=simulate(G,G.aims,G.use);G.last=s.g;G.end={b:rest(s.w.b),items:s.w.items,inv:s.w.inv};if(s.g>=0){G.score[s.g]++;keepGoal(s.g)}
       if(over()){G.phase='done';bodies=copy(G.end.b);hud();Online.watch(me,onRoom);return after(s.g)}
       forward(s.g);deal();
     }
@@ -402,7 +471,7 @@ function aimCamera(){
   if(!G){ // tela inicial: perto dos bonecos, deixando lugar para o título e os botões
     const low=h<=480;const q=raw(W/2,HOME,0);s=Math.min(low?w*.52/400:Math.min(w,640)/430,h/(low?330:600))/q[2];ox=low?w*.27:w/2;oy=h*(low?.68:.56)-s*q[1];
   }else{
-    const pad=document.querySelector('header').offsetHeight,H0=h-pad; // o placar fica por cima da cozinha
+    const pad=box.pad??document.querySelector('header').offsetHeight,H0=h-pad; // o placar fica por cima da cozinha
     let a=1e9,b=-1e9,c0=1e9,d0=-1e9;
     for(const x of [-58,W+58])for(const y of [-22,H+22])for(const z of [0,50]){const q=raw(x,y,z);a=Math.min(a,q[0]);b=Math.max(b,q[0]);c0=Math.min(c0,q[1]);d0=Math.max(d0,q[1])}
     s=Math.min((w-8)/(b-a),(H0-8)/(d0-c0));ox=w/2-s*(a+b)/2;const room=H0-s*(d0-c0);oy=pad+room*.62-s*c0; // sobra mais espaço em cima, onde está a bancada
@@ -629,7 +698,7 @@ function arrow(o,[ax,ay]){
 }
 function noise(b,old,dt){ // arrasto conforme a velocidade de todos; batida quando alguém muda de rumo de repente
   let sum=0,hit=0;b.forEach((o,i)=>{const s=Math.hypot(o.vx,o.vy),d=Math.hypot(o.vx-old[i][0],o.vy-old[i][1])-s*2.5*dt-90;sum+=o.t<0?s*.25:s;hit=Math.max(hit,d)});
-  Som.slide(sum/3200);if(hit>40)Som.knock(hit/800);
+  snd.slide(sum/3200);if(hit>40)snd.knock(hit/800);
 }
 let prev=0;
 function frame(now){
@@ -645,10 +714,10 @@ function frame(now){
     const w=anim.w;
     if(!anim.go){anim.wait-=dt;if(anim.wait<=0)anim.go=true}
     else{
-      const old=w.b.map(o=>[o.vx,o.vy]);let g=-1;anim.acc+=dt*(anim.replay?.45:PACE);
+      const old=w.b.map(o=>[o.vx,o.vy]);let g=-1;anim.acc+=dt*(reel?slow(w,anim.n):PACE);
       while(anim.acc>=DT&&g<0&&!ended(w)){g=step(w);anim.acc-=DT}
       noise(w.b,old,dt);
-      if(!anim.replay)[0,1].forEach(t=>{if(w.inv[t].length>anim.had[t]){anim.had[t]=w.inv[t].length;note=`${NAME[t]} pegou ${POW[w.inv[t].at(-1)].nome}!`;hud()}});
+      if(!reel)[0,1].forEach(t=>{if(w.inv[t].length>anim.had[t]){anim.had[t]=w.inv[t].length;note=`${NAME[t]} pegou ${POW[w.inv[t].at(-1)].nome}!`;hud()}});
       if(g>=0||ended(w))finish(g);
     }
   }
@@ -703,7 +772,7 @@ function target(x,y,i){ // escolhe onde o poder age
 });
 $('ok').onclick=confirmPlan;$('quit').onclick=()=>G&&G.tut?menu():quit();$('undo').onclick=undo;
 $('clear').onclick=()=>{G.aims=G.aims.map((a,i)=>bodies[i].t===G.turn?null:a);G.use[G.turn]=null;pick=null;hud()};
-$('ver').onclick=again;
+$('stop').onclick=stopReel;
 $('mute').onclick=()=>{S.mute=!S.mute;Som.mute(S.mute);$('mute').setAttribute('aria-pressed',S.mute);keep()};Som.mute(S.mute);$('mute').setAttribute('aria-pressed',!!S.mute);
 addEventListener('pointermove',e=>{if(G)return;const [x,y]=view.inv(...spot(e));const o=bodies.at(-1);o.x=Math.max(W/2-230,Math.min(W/2+230,x));o.y=Math.max(HOME+75,Math.min(HOME+150,y))});
 const ro=new ResizeObserver(()=>{fit();draw()});ro.observe(wrap);

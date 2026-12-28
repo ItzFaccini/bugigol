@@ -27,11 +27,15 @@ async def main():
                     elif await pg.is_visible('#over') and await pg.locator('#card h2').count():
                         x=await pg.inner_text('#card h2')
                         if i==0 and (not tit or tit[-1]!=x+await pg.inner_text('#card p')):tit.append(x+await pg.inner_text('#card p'))
-                        if 'Gol' in x and i==0:await pg.click('#c0') # Beto espera o avanço sozinho
                 fa,fb=[(await pg.inner_text('#card h2')) if await pg.is_visible('#over') and await pg.locator('#card h2').count() else '' for pg in(A,B)]
                 if 'desenc' in fa+fb:print(n,'DESENCONTRO');break
                 if any(k in fa for k in('Você','Empate')) and any(k in fb for k in('Você','Empate')):
-                    pa,pb=[await pg.inner_text('#card p') for pg in(A,B)];print(n,fa,'|',fb,'|',pa,pa==pb,'| gols:',len(tit)-1,'poderes',pod,'recargas',recarga,'voltas',voltas);break
+                    pa,pb=[await pg.inner_text('#card p') for pg in(A,B)];print(n,fa,'|',fb,'|',pa,pa==pb,'| gols:',len(tit)-1,'poderes',pod,'recargas',recarga,'voltas',voltas)
+                    # um assiste aos gols enquanto o outro pede revanche; depois os dois voltam para o jogo
+                    if await A.locator('text=/^Ver os? go/').count():
+                        await A.click('text=/^Ver os? go/');k=[await pg.evaluate("GG.goals.length") for pg in(A,B)];await A.click('[data-v="0"]');await B.click('text=Revanche');await A.wait_for_timeout(1500);await A.click('#stop')
+                        await A.wait_for_selector('#rv');await A.click('#card >> text=Voltar');await A.click('#c0');await A.wait_for_timeout(1500);print(n,'gols guardados',k,'revanche:',[await pg.inner_text('#round')+' '+await pg.inner_text('#s0')+'x'+await pg.inner_text('#s1') for pg in(A,B)])
+                    break
                 await A.wait_for_timeout(120)
             else:print(n,'nao acabou',await A.inner_text('#msg'),await B.inner_text('#msg'))
         await asyncio.gather(*[jogo(i) for i in range(4)]);await b.close()

@@ -16,3 +16,5 @@
 - Treino (`LESSON`, `lesson`): sempre dá para fazer gol. A mira do jogador é corrigida de leve e, depois de dois erros, a correção fica bem mais forte. Mexeu na física ou no campo? Teste as três jogadas com miras boas e ruins.
 - A mesa não tem borda de madeira, a pedido do dono: a bola quica na linha azul.
 - A cozinha é desenhada uma vez só, em `kitchen()`, e reaproveitada. Não desenhe nada pesado dela a cada quadro.
+- Replay só no fim da partida (`goals`), a pedido do dono: durante o jogo não dava tempo. Cada gol é guardado por `keepGoal`, inclusive ao voltar para uma sala.
+- Vídeo (`docs/video.js`, `scene`): refaz o gol num campo escondido trocando as variáveis de desenho por um instante (`on`). Criou variável nova que `draw`, `cheering` ou `salt` usam? Inclua na lista de `on`. O MP4 é montado no aparelho, sem servidor.

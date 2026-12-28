@@ -9,6 +9,7 @@ O nome é provisório.
 - `docs/index.html`: telas, desenho em 3D e controles.
 - `docs/regras.js`: física, bonecos, poderes e computador, sem nada de tela.
 - `docs/som.js`: sons feitos na hora, sem arquivos de áudio.
+- `docs/video.js`: monta o vídeo dos gols para baixar (usa `docs/vendor/mp4-muxer.js`).
 - `docs/online.js`: salas por código e troca de jogadas pelo Firebase.
 - `database.rules.json`: regras de segurança do banco. Mudou aqui, publique também no console do Firebase.
 - `testes/equilibrio.js`: simula partidas para conferir se nada está forte demais.
