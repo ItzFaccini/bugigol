@@ -3,7 +3,7 @@ compartilhar, sala online e jogo sem internet. Roda no GitHub (.github/workflows
 import json, os, re, subprocess, sys, time, urllib.request
 import websocket
 
-PKG = 'com.itzfaccini.bugigol.teste'
+PKG = 'com.bugigol.jogo.teste'
 os.makedirs('fotos', exist_ok=True)
 falhas = []
 
