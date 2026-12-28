@@ -32,19 +32,19 @@ body.low header{padding:3px 16px}.low .pts{font-size:26px;min-width:38px;padding
 body.rot{position:fixed;left:0;top:0;transform-origin:0 0}
 .t,#info{background:#0f2c61cc;border-radius:14px;padding:4px 12px 4px 4px;justify-self:start}.t:last-child{padding:4px 4px 4px 12px;justify-self:end}#info{padding:5px 14px}
 #gol,#tip{position:absolute;z-index:2;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;border-radius:16px;padding:8px 18px;text-align:center}
-#gol{top:23%;color:#fff;font:400 clamp(26px,5vw,44px)/1.05 "Lilita One",Figtree,sans-serif;white-space:nowrap;box-shadow:0 6px 0 #0003;animation:pop .35s cubic-bezier(.2,1.6,.4,1)}#gol.g1{color:#14213d}#stop{position:absolute;z-index:3;left:50%;bottom:16px;transform:translateX(-50%);background:#0f2c61e0;color:#fff;padding:0 22px}
+#gol{bottom:9%;color:#fff;font:400 clamp(26px,5vw,44px)/1.05 "Lilita One",Figtree,sans-serif;white-space:nowrap;box-shadow:0 6px 0 #0003;animation:pop .35s cubic-bezier(.2,1.6,.4,1)}#gol.g1{color:#14213d}#stop{position:absolute;z-index:3;left:50%;bottom:16px;transform:translateX(-50%);background:#0f2c61e0;color:#fff;padding:0 22px}
 #tip{top:62px;background:#fff;color:#14213d;font-weight:600;width:max-content;max-width:min(560px,92%);line-height:1.3}.low #tip{top:46px;padding:6px 14px}
 @keyframes pop{from{transform:translateX(-50%) scale(.4)}}
 #mute{position:absolute;z-index:4;right:10px;bottom:10px;width:46px;padding:0;background:#0f2c61cc;color:#fff;display:grid;place-items:center}.casa #mute{bottom:auto;top:10px}#mute svg{width:24px}.two{display:grid;gap:14px}.low .two{grid-template-columns:1fr 1fr;gap:16px}#mute .x{display:none}#mute[aria-pressed=true] .x{display:block}#mute[aria-pressed=true] .w{display:none}
 </style>
-<header><div class="t"><span class="pts" id="s0">0</span><span>Tomate</span></div>
+<header><div class="t"><span class="pts" id="s0">0</span><span>Ketchup</span></div>
 <div id="info"><span id="round">Rodada 1 de 20</span><span id="clock"></span></div>
 <div class="t"><span class="pts" id="s1">0</span><span>Mostarda</span></div></header>
 <style>
 main{flex:1;position:relative;min-height:0}
 canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
 footer{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:0 16px;background:var(--bar);height:72px;flex:none}
-#chips button{padding:0;width:48px;height:48px;background:#ffffff1f;border:2px dashed #ffffff66}#chips button.has{background:#fff;border:2px solid #fff}#chips button.on{border-color:#7fe08a;background:#d9f7d2;box-shadow:0 0 0 3px #7fe08a}#chips canvas,.team canvas,.pw canvas{position:static;display:block;margin:auto;pointer-events:none}
+#chips button{padding:0;width:48px;height:48px;background:#ffffff1f;border:2px dashed #ffffff66}#chips button.has{background:#fff;border:2px solid #fff}#chips button.on{border-color:#7fe08a;background:#d9f7d2;box-shadow:0 0 0 3px #7fe08a}#chips canvas,.pw canvas{position:static;display:block;margin:auto;pointer-events:none}
 #chips canvas{width:40px;height:40px}
 .slim footer{grid-template-columns:1fr auto;height:122px;align-content:center;padding:0 12px}.slim #msg{grid-column:1/-1;height:2.5em;display:flex;align-items:center}
 .low footer{height:56px}
@@ -57,9 +57,11 @@ footer{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:cen
 label{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:600}input{width:22px;height:22px;accent-color:#3b7f1f}
 fieldset{border:0;padding:0;margin:0;display:grid;gap:6px}legend{font-weight:600;padding:0 0 6px}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}#card .seg button{padding:0 4px;font-size:15px}#card .seg button[aria-pressed=true]{background:#1f56b3;color:#fff}
-.team{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#card .team button{padding:6px 2px 8px;font-size:14px;line-height:1.25;display:grid;gap:2px;justify-items:center}
-.team canvas,.pw canvas{width:64px;height:64px}.team small{font-weight:400;font-size:13px}
-.low #gol{top:4px;padding:3px 12px;font-size:24px;border-radius:12px;box-shadow:none}
+.campo{position:relative;border-radius:14px;overflow:hidden;line-height:0}.campo canvas{position:static;display:block;width:100%;height:auto;aspect-ratio:850/534.4;pointer-events:none}.tut{display:flex;align-items:center;justify-content:center;gap:10px;text-align:left}.tut>span{display:grid;line-height:1.15}.tut small{font-size:13px;font-weight:600}.tut svg{width:30px;flex:none}.home #card .b .btut{background:#ffc21a;color:#14213d}.home #card .b .btut.main{min-height:72px;box-shadow:0 5px 0 #b57c00;animation:chama 1.6s ease-in-out infinite}.btut.main b{font:400 28px/1 "Lilita One",Figtree,sans-serif}.btut.main small{font-size:15px}.btut.main svg{width:44px}.low .home #card .b .btut.main{min-height:58px}@keyframes chama{50%{transform:scale(1.03)}}@media(prefers-reduced-motion:reduce){.home #card .b .btut.main{animation:none}}
+#card .campo button{position:absolute;transform:translate(-50%,calc(-100% + 35px));width:22%;min-height:0;height:74px;padding:0;background:none;border-radius:12px;display:grid;align-items:end;justify-items:center;font-size:13px;line-height:1.5;color:#14213d;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 5px #fff;transition:left .28s,top .28s}
+#card .tec{display:flex;align-items:center;gap:6px;font-size:32px}.slim #card .tec{font-size:28px}.tec canvas{position:static;width:58px;height:58px;margin:-6px 0;flex:none}body:not(.slim) #card:has(.campo){width:min(860px,100%);grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:20px;align-content:center}body:not(.slim) .campo{grid-column:1;grid-row:1/9;align-self:center}body:not(.slim) #card:has(.campo)>:not(.campo){grid-column:2}body:not(.slim) #card:has(.campo) .b{grid-template-columns:1fr 1fr}.low .tec canvas{width:44px;height:44px}.low #card:has(.campo){column-gap:16px!important}.low #card .tec{font-size:26px}
+.pw canvas{width:64px;height:64px}.team small{font-weight:400;font-size:13px}
+.low #gol{top:4px;bottom:auto;padding:3px 12px;font-size:24px;border-radius:12px;box-shadow:none}
 #card .gols{list-style:none;margin:0;padding:0;display:grid;gap:8px}.gols li{display:grid;grid-template-columns:1fr auto auto auto;gap:8px;align-items:center}.gols span{font-weight:700;margin-right:6px}#card .gols button{padding:0 14px}
 main:has(#over:is(.solid,.dim):not([hidden])) #mute{display:none}
 #tv{position:fixed;inset:0;z-index:20;background:#0b2350;display:grid;place-items:center}#tv[hidden]{display:none}#tv canvas{position:absolute;inset:0;margin:auto;height:min(100%,calc(100vw*16/9));width:auto;aspect-ratio:9/16}
@@ -87,7 +89,7 @@ main:has(#over:is(.solid,.dim):not([hidden])) #mute{display:none}
 <script>
 {
 const $=i=>document.getElementById(i),cv=$('cv'),wrap=$('wrap');
-const NAME=['Tomate','Mostarda'],COL=['#e23d28','#ffc21a'],SIDE=['#b32a17','#d49200'],EDGE=['#7d170a','#8f6200'];
+const NAME=['Ketchup','Mostarda'],COL=['#e23d28','#ffc21a'],SIDE=['#b32a17','#d49200'],EDGE=['#7d170a','#8f6200'];
 let c=cv.getContext('2d');
 const SAVE='peteleco-times',S={team:[['sal','tpa','gel','man'],['sal','tpa','gel','man']],form:['equ','equ'],level:1,timed:true,mute:false,tut:false};
 try{const o=JSON.parse(localStorage.getItem(SAVE));if(o&&o.team.every(t=>t.length===4&&t.every(k=>TYPES[k])&&okTeam(t))&&o.form.every(f=>FORMS[f])&&LEVEL[o.level])Object.assign(S,o)}catch{}
@@ -114,9 +116,9 @@ const seg=(id,opts,cur)=>`<div class="seg" id="${id}">${opts.map(([v,n])=>`<butt
 const onSeg=(id,f)=>{$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;for(const x of $(id).children)x.setAttribute('aria-pressed',x===b);f(b.dataset.v);keep()}};
 function menu(){
   Online.unwatch();R=null;waiting=false;const old=lastRoom();G=null;anim=null;party=null;parts=[];clearTimeout(auto);bodies=homeTeam();hud();
-  const tut=['Aprender a jogar',tutorial];
+  const tut=[`<span class="tut"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 1 8.5 12 14l8-4v6h2V9z"/><path d="M5 12.6V16c0 1.7 3.1 3.2 7 3.2s7-1.5 7-3.2v-3.4L12 16z"/></svg><span><b>Tutorial</b><small>${S.tut?'Rever as 3 jogadas':'Aprenda a jogar em 3 jogadas'}</small></span></span>`,tutorial];
   show('<h1>Peteleco FC</h1><span></span>',[...(old?[[`Voltar à sala ${old}`,()=>resume(old)]]:[]),...(S.tut?[]:[tut]),['Jogar online',lobby],['Contra o computador',()=>setup(0,true)],['Dois neste aparelho',()=>setup(0,false)],...(S.tut?[tut]:[]),['Bonecos e poderes',help]],true);
-  $('over').className='home';fit();
+  $('over').className='home';$('card').querySelector('.tut').closest('button').classList.add('btut');fit();
 }
 // tela inicial: os quatro bonecos juntos, com os olhos seguindo o dedo ou o mouse
 const HOME=165; // bonecos perto da borda do fundo, para a cozinha aparecer atrás
@@ -128,17 +130,36 @@ function help(){
 <h2>Mira</h2><p>Quanto mais puxar, mais forte. Se faltar espaço, toque no boneco e puxe em qualquer lugar vazio do campo.</p>`,[['Voltar',menu]],true);
   pics();
 }
+const PLANO={equ:'Dois no meio e um na frente. Serve para tudo.',ret:'Dois logo na frente do gol, para fechar a defesa.',ata:'Dois atacantes abertos, e só um boneco entre eles e o gol.'};
 function setup(t,solo,go,back){ // go: o que fazer com o time pronto, no online
   const T=S.team[t],F=()=>FORMS[S.form[t]],opts=(solo?`<fieldset><legend>Nível do computador</legend>${seg('lv',[[0,'Fácil'],[1,'Médio'],[2,'Difícil']],S.level)}</fieldset>`:'')+(t?'':`<label><input type="checkbox" id="timed" ${S.timed?'checked':''}>Limite de tempo para mirar</label>`)+(phone()?'<p>A partida aparece deitada: vire o celular.</p>':'');
-  show(`<h2>Time ${NAME[t]}</h2><p>Toque num boneco para trocar. No máximo 2 iguais.</p>
-<div class="team">${T.map((k,i)=>`<button id="m${i}"><small></small><canvas></canvas><span></span></button>`).join('')}</div><p id="dica"></p>
-<div class="two"><fieldset><legend>Formação</legend>${seg('fm',Object.entries(FORMS).map(([k,f])=>[k,f.nome]),S.form[t])}</fieldset>${opts}</div>`,
+  show(`<h2 class="tec"><canvas data-c="${t}"></canvas>Plano do ${NAME[t]}</h2>
+<div class="campo"><canvas></canvas>${T.map((k,i)=>`<button id="m${i}"></button>`).join('')}</div>
+<fieldset><legend>Formação</legend>${seg('fm',Object.entries(FORMS).map(([k,f])=>[k,f.nome]),S.form[t])}</fieldset>
+<p id="dica" aria-live="polite"></p>${opts}`,
   [[go?'Pronto':solo||t?'Começar':'Escolher o outro time',()=>{keep();go?go():solo?begin(true):t?begin(false):setup(1,false)}],['Voltar',()=>back?back():t?setup(0,solo):menu()]],true);
-  const paint=()=>T.forEach((k,i)=>{const b=$('m'+i);b.children[0].textContent=F().l[i];b.children[1].dataset.k=k;b.children[1].dataset.t=t;b.children[2].textContent=TYPES[k].nome});
-  const tip=k=>$('dica').textContent=`${TYPES[k].nome}: ${TYPES[k].dica}`;
-  T.forEach((_,i)=>$('m'+i).onclick=()=>{let n=KINDS.indexOf(T[i]);do{n=(n+1)%4;T[i]=KINDS[n]}while(!okTeam(T));paint();pics();tip(T[i]);keep()});
-  onSeg('fm',v=>{S.form[t]=v;paint()});paint();pics();tip(T[0]);
+  const cvs=document.querySelector('.campo canvas'),goal2=()=>kickoff([T,T],[S.form[t],S.form[t]]).slice(t*4,t*4+4);let now=goal2(),from=now,t0=-1e9;
+  const paint=()=>T.forEach((k,i)=>{const b=$('m'+i),o=goal2()[i],[x,y]=MINI.pr(t,o.x,o.y);b.textContent=TYPES[k].nome;b.setAttribute('aria-label',`${F().l[i]}: ${TYPES[k].nome}. Trocar`);b.style.left=x*100+'%';b.style.top=y*100+'%'});
+  const move=ms=>{if(!cvs.isConnected)return;const f=Math.min(1,(ms-t0)/280),e=f*f*(3-2*f);now=goal2().map((o,i)=>({...o,x:from[i].x+(o.x-from[i].x)*e,y:from[i].y+(o.y-from[i].y)*e}));mini(cvs,t,now);if(f<1)requestAnimationFrame(move)};
+  const tip=i=>$('dica').innerHTML=`<b>${F().l[i]}: ${TYPES[T[i]].nome}.</b> ${TYPES[T[i]].dica}`,plano=()=>$('dica').innerHTML=`<b>${F().nome}.</b> ${PLANO[S.form[t]]} Toque num boneco para trocar (até 2 iguais).`;
+  T.forEach((_,i)=>$('m'+i).onclick=()=>{let n=KINDS.indexOf(T[i]);do{n=(n+1)%4;T[i]=KINDS[n]}while(!okTeam(T));paint();move(performance.now());tip(i);keep()});
+  onSeg('fm',v=>{from=now;S.form[t]=v;t0=performance.now();paint();plano();requestAnimationFrame(move)});paint();pics();plano();move(performance.now());
   if(solo)onSeg('lv',v=>S.level=+v);if(!t)$('timed').onchange=e=>{S.timed=e.target.checked;keep()};
+}
+/* Campinho da tela de time: a metade do time, com os bonecos onde vão começar */
+const MINI=(()=>{const w=850,S=.62,K=.78,top=62,h=(H*S+top+26),x0=t=>t?W-w+62:-62;return {w,h,S,K,x0,top,pr:(t,x,y)=>[(x-x0(t))/w,(y*S+top)/h]}})();
+function mini(cvs,t,B){
+  const old=[c,view,box,bodies,party],d=Math.min(devicePixelRatio||1,3),cw=cvs.clientWidth;if(!cw)return;cvs.width=cw*d;cvs.height=cw*d*MINI.h/MINI.w;const s=cw/MINI.w,X=MINI.x0(t),half=goalHalf(1),blue='#1f56b3';
+  c=cvs.getContext('2d');c.scale(d,d);c.lineCap=c.lineJoin='round';view={s,S:MINI.S,K:MINI.K,pr:(x,y,z=0)=>[(x-X)*s,(y*MINI.S-z*MINI.K+MINI.top)*s,s]};party=null;
+  const ball={k:'',t:-1,x:W/2,y:H/2,r:BR};
+  c.fillStyle='#fbfcff';c.fillRect(0,0,cw,cvs.height);
+  for(let x=-100;x<W+100;x+=100)fill(rect(x,-90,x+50,H+90),'#5b8fe03d');for(let y=-100;y<H+100;y+=100)fill(rect(-100,y,W+100,y+50),'#5b8fe03d');
+  line(rect(0,0,W,H),blue,5);line([[W/2,0],[W/2,H]],blue,4,0,true);line(ring(W/2,H/2,80),blue,4);line(t?rect(W-116,H/2-half-45,W,H/2+half+45):rect(0,H/2-half-45,116,H/2+half+45),blue,4);
+  goal(t,half);goal(t,half,true);
+  const e=t?-1:1;for(const k of [0,1,2])line([[W/2+e*(104+k*24),H/2-26],[W/2+e*(122+k*24),H/2],[W/2+e*(104+k*24),H/2+26]],COL[t],9,0,true); // para onde o time ataca
+  for(const o of B)fill(ring(o.x+6,o.y+6,o.r+2,24),'#14213d33');drawBall(ball);
+  [...B].map((o,i)=>[o,i]).sort((a,b)=>a[0].y-b[0].y).forEach(([o,i])=>{const q=1.35;piece({...o,r:o.r*q,a:o.a*q},i,false,ball)});
+  [c,view,box,bodies,party]=old;
 }
 const tally=v=>v.forEach((n,t)=>$('s'+t).textContent=n);
 function hud(){
@@ -198,8 +219,11 @@ function cheer(t,w){
 function endCheer(){party=null;parts=[];$('gol').hidden=true}
 function cheering(dt){
   const p=party,w=p.w,g0=H/2-w.half+BR,g1=H/2+w.half-BR,o=w.b[8];p.at+=dt;p.acc+=dt*PACE;
-  while(p.acc>=DT){p.acc-=DT;step(w); // a bola fica presa na rede
-    if(o.x<-BR||o.x>W+BR){const m=o.x<0?-30:W+30;if((o.x-m)*(o.x<0?-1:1)>0){o.x=m;o.vx*=-.25}o.vx*=.985;o.vy*=.985;o.y=Math.max(g0,Math.min(g1,o.y))}}
+  const right=p.t===0,m=right?W+30:-30,e=right?1:-1;
+  while(p.acc>=DT){ // a bola fica presa na rede: sai da física das peças e corre só ali dentro
+    p.acc-=DT;const b={x:o.x,y:o.y,vx:o.vx,vy:o.vy};o.x=right?W+900:-900;o.y=H/2;o.vx=o.vy=0;step(w);
+    b.x+=b.vx*DT;b.y+=b.vy*DT;b.vx*=.985;b.vy*=.985;if((b.x-m)*e>0){b.x=m;b.vx*=-.25}if((b.x-(right?W+BR:-BR))*e<0){b.x=right?W+BR:-BR;b.vx=Math.abs(b.vx)*e*.3}
+    if(b.y<g0||b.y>g1){b.y=Math.max(g0,Math.min(g1,b.y));b.vy*=-.4}Object.assign(o,b)}
   if(p.at>=CHEER){endCheer();after(G.last)}
 }
 // quanto tempo o boneco está comemorando, ou -1
@@ -353,7 +377,7 @@ function coach(){ // balão com a instrução do momento
 }
 function ghost(now){ // mostra o gesto: um dedo puxando o boneco para trás
   if(!G?.tut||G.phase!=='plan'||drag||lesson.ready())return;const L=LESSON[G.tut];if(L.from===undefined&&pick===null)return;
-  const o=L.from!==undefined?bodies[L.from]:{x:bodies[8].x-150,y:bodies[8].y,t:0,r:30},t=(now/1900)%1,e=Math.min(1,Math.max(0,(t-.15)/.5)),k=e*e*(3-2*e),x=o.x-k*130;
+  const o=L.from!==undefined?bodies[L.from]:{x:bodies[8].x-150,y:bodies[8].y,t:0,r:30},t=(now/1650)%1,e=Math.min(1,Math.max(0,(t-.15)/.5)),k=e*e*(3-2*e),x=o.x-k*130;
   c.globalAlpha=t>.85?(1-t)/.15:Math.min(1,t/.1);if(k>.1)arrow(o,[k*170,0]);
   const [u,v,q]=view.pr(x,o.y,10);c.beginPath();c.arc(u,v,Math.max(13,22*q),0,7);c.fillStyle='#fffffff0';c.fill();c.lineWidth=3;c.strokeStyle='#14213d';c.stroke();c.globalAlpha=1;
 }
@@ -642,9 +666,10 @@ function icon(k,x,y,s){ // poderes: círculo com desenho, sempre de frente para 
 }
 function pics(){ // retratos dos bonecos e ícones nos botões e na ajuda
   const c0=c,v0=view,g0=G,d=Math.min(devicePixelRatio||1,3);
-  for(const n of document.querySelectorAll('canvas[data-k],canvas[data-p]')){
+  for(const n of document.querySelectorAll('canvas[data-k],canvas[data-p],canvas[data-c]')){
     const w=n.clientWidth||46;n.width=n.height=w*d;c=n.getContext('2d');c.scale(d,d);c.lineCap=c.lineJoin='round';
-    if(n.dataset.p)icon(n.dataset.p,w/2,w/2,w*.44);
+    if(n.dataset.c){view={s:w/165,S:.35,K:.94,pr:(x,y,z=0)=>[w/2+x*w/165,w*.93+(y*.35-z*.94)*w/165,w/165]};bottle(+n.dataset.c,0,0,0,{x:n.dataset.c==='1'?-400:400,y:300},0,0)}
+    else if(n.dataset.p)icon(n.dataset.p,w/2,w/2,w*.44);
     else{const s=w/92,T=.8;view={s,S:Math.sin(T),K:Math.cos(T),pr:(x,y,z=0)=>[w/2+x*s,w*.64+(y*Math.sin(T)-z*Math.cos(T))*s,s]};
       const o=mk(n.dataset.k,+(n.dataset.t||0),0,0);if(o.a){o.c=.88;o.s=.475}fill(ring(5,5,o.r+2),'#14213d33');piece(o,0,false,{x:10,y:60})}
   }
@@ -670,6 +695,26 @@ function effects(list,now){ // no chão, antes dos bonecos
     }
   }
 }
+/* Técnicos: um vidro de ketchup e um de mostarda na bancada, do outro lado da mesa */
+function bottle(t,x,y,z,ball,mood,at){ // mood: 1 fez gol, -1 levou, 0 jogo correndo
+  const v0=view,u=mood>0?hop(at):0,q=mood<0?1-.12*Math.min(1,at*2):1,lean=mood<0?0:Math.max(-13,Math.min(13,(ball.x-x)/45));
+  view={...v0,pr:(a,b,h=0)=>v0.pr(a+(h-z)/150*lean,b,z+(h-z)*q+u)};const P=h=>z+h,[side,col,edge]=[SIDE[t],COL[t],EDGE[t]];
+  cyl(x,y,37,41,P(0),P(90),side,side,edge);cyl(x,y,41,19,P(90),P(114),col,col,edge);cyl(x,y,41,41,P(4),P(88),col,col,col);
+  cyl(x,y,23,23,P(112),P(124),'#dfe5ee','#fff','#5b6678');cyl(x,y,12,4,P(124),P(156),'#dfe5ee','#fff','#5b6678');
+  const f=y+41,oval=(a,b,h)=>Array.from({length:28},(_,i)=>[x+a*Math.cos(i/14*Math.PI),f,P(h+b*Math.sin(i/14*Math.PI))]); // rótulo
+  fill(oval(27,17,21),'#fffdf5');line(oval(27,17,21),edge,2);
+  if(t)for(const [a,h] of [[-7,21],[7,21],[0,28],[0,14]])fill(oval(5.5,5.5,h).map(([X,Y,Z])=>[X+a,Y,Z]),'#d49200');else{fill(oval(11,9.5,20),'#e23d28');line([[x-6,f,P(30)],[x,f,P(28)],[x+6,f,P(30)]],'#3b7f1f',4,0,true)}
+  const m=mood>0?-9:mood<0?6:-3;line([-1,-.5,0,.5,1].map(k=>[x+k*13,f,P(50+m*(1-k*k)-(mood<0?3:0))]),'#14213d',4,0,true);
+  eyes([-14,14].map(k=>[x+k,f,P(74)]),mood<0?{x,y:y+900}:ball,1.35);
+  if(mood>0)for(let i=0;i<26;i++){const g=at-.12-i*.07;if(g<0||g>1)continue;const a=((i*.618)%1-.5)*230,[X,Y,k]=v0.pr(x+a*g,y,P(160)+300*g-470*g*g);c.beginPath();c.arc(X,Y,(5+i%3)*k,0,7);c.fillStyle=col;c.fill();c.lineWidth=1.5*k;c.strokeStyle=edge;c.stroke()}
+  view=v0;
+}
+function coaches(){
+  const o=bodies.at(-1),a=box.att,up=a!==undefined,e=a?-1:1,v0=view;let ball=o;
+  if(up){view={...view.room};ball={x:(o.y-H/2)*e+W/2+40,y:(W/2-o.x)*e+W/2}}
+  for(const t of [0,1])bottle(t,up?W/2+40+(t?485:-485):t?W*.82:W*.18,-145,-34,ball,party?party.t===t?1:-1:0,party?party.at:0);
+  view=v0;
+}
 function drawBall(o){
   const [x,y,k]=view.pr(o.x,o.y,o.r),r=o.r*k;
   c.beginPath();c.arc(x,y,r,0,7);c.fillStyle='#6fb52c';c.fill();c.lineWidth=3*k;c.strokeStyle='#2f5d10';c.stroke();
@@ -677,7 +722,7 @@ function drawBall(o){
 }
 function draw(now=performance.now()){
   const {w,h,d}=box,half=halfNow(),blue='#1f56b3';
-  const [z,zx,zy]=box.zoom||[1,0,0];c.setTransform(d*z,0,0,d*z,d*zx,d*zy);c.lineCap=c.lineJoin='round';c.drawImage(bg,0,0,w,h);
+  const [z,zx,zy]=box.zoom||[1,0,0];c.setTransform(d*z,0,0,d*z,d*zx,d*zy);c.lineCap=c.lineJoin='round';c.drawImage(bg,0,0,w,h);if(G)coaches();
   // toalha
   const M=22,D=-52; // sobra da toalha em volta do campo e quanto ela cai na frente
   const att=box.att,E=att===undefined?null:att?W+M:-M; // borda da frente: de lado é a de baixo; no replay, a de trás de quem ataca

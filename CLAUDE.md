@@ -20,3 +20,5 @@
 - Vídeo (`docs/video.js`, `scene`): refaz o gol num campo escondido trocando as variáveis de desenho por um instante (`on`). Criou variável nova que `draw`, `cheering` ou `salt` usam? Inclua na lista de `on`. O MP4 é montado no aparelho, sem servidor.
 - Replay e vídeo usam a mesma cena (`scene`), em pé (720 por 1280 unidades), com a câmera atrás de quem marcou (`box.att`), a pedido do dono, para postar em stories. Só ali a câmera muda; a partida continua de lado. Mantenha livres os 160 de cima e os 160 de baixo.
 - Desenho novo na mesa precisa funcionar nas duas câmeras: não suponha que "perto de quem vê" é `y` maior; use `view.pr` e `view.right`.
+- Times: Ketchup e Mostarda. Os técnicos (`coaches`, `bottle`) ficam na bancada, do outro lado da mesa, e reagem aos gols. São só desenho: não entram na física.
+- Tela de time: o campinho (`mini`) lê as posições de `kickoff`. Mudou formação em `regras.js`, ele acompanha sozinho; só o texto em `PLANO` é à mão.
