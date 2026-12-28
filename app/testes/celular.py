@@ -158,14 +158,14 @@ p.toca('Mandar convite'); time.sleep(3); foto('11-convite'); adb('shell', 'input
 
 # mesma rede Wi-Fi, com sockets de verdade: o computador faz o papel do outro celular
 import socket
-LETRAS = 'ABCDEFGHJKLMNPQRSTUVWXYZ'
+ALFABETO = 'ABCDEFGHJKLMNPQRSTUVWXYZ'
 
 
 def codigo(ip):
     c, d = [int(x) for x in ip.split('.')[2:]]
     x, t = ((c * 256 + d) * 77711 + 90001) % 24 ** 4, ''
     for _ in range(4):
-        t, x = LETRAS[x % 24] + t, x // 24
+        t, x = ALFABETO[x % 24] + t, x // 24
     return t
 
 
