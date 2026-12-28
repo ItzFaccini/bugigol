@@ -8,6 +8,7 @@ O nome é provisório.
 
 - `docs/index.html`: telas, desenho em 3D e controles.
 - `docs/regras.js`: física, bonecos, poderes e computador, sem nada de tela.
+- `docs/comodos.js`: aparência dos oito cômodos da casa (bonecos, técnicos, bolas, campos e cenários).
 - `docs/som.js`: sons feitos na hora, sem arquivos de áudio.
 - `docs/video.js`: monta o vídeo dos gols para baixar (usa `docs/vendor/mp4-muxer.js`).
 - `docs/online.js`: salas por código e troca de jogadas pelo Firebase.
@@ -28,5 +29,6 @@ Sem internet, abra `docs/index.html` no navegador (só o online não funciona as
 - [x] 2. Bonecos, poderes, formações e computador em três níveis
 - [x] 3. Online por código, com Firebase
 - [x] 4. Visual, sons e tutorial
+- [x] Extra: campeonato da casa, com 8 cômodos
 - [ ] 5. App Android e partida LAN
 - [ ] 6. Lançamento

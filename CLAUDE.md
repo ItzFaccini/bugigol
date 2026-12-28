@@ -22,3 +22,6 @@
 - Desenho novo na mesa precisa funcionar nas duas câmeras: não suponha que "perto de quem vê" é `y` maior; use `view.pr` e `view.right`.
 - Times: Ketchup e Mostarda. Os técnicos (`coaches`, `bottle`) ficam na bancada, do outro lado da mesa, e reagem aos gols. São só desenho: não entram na física.
 - Tela de time: o campinho (`mini`) lê as posições de `kickoff`. Mudou formação em `regras.js`, ele acompanha sozinho; só o texto em `PLANO` é à mão.
+- Cômodos (`docs/comodos.js`): só aparência. A física vem do tipo (`sal`, `man`, `tpa`, `gel`), igual para todos, para o equilíbrio testado continuar valendo e nenhuma pele comprada no futuro dar vantagem. Cada um tem cores, bonecos, técnico, bola, campo e cenário; partida usa `G.skin` (os dois times) e `G.room` (o campo). Sem isso, é Ketchup x Mostarda na cozinha.
+- Nome, artigo e cores do time da vez ficam em `NAME`, `DE`, `COL`, `SIDE`, `EDGE` e `INK`, trocados por `dress`. Escreva "Gol da Sala" com `DE[t]`, nunca "do" fixo.
+- Campeonato: mata-mata de 8, salvo no aparelho (`peteleco-copa`). Fácil, médio e difícil por fase; campo sorteado entre a Cozinha e o adversário. Não há empate: o gol de ouro segue até alguém marcar.
