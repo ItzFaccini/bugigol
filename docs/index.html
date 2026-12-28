@@ -22,7 +22,7 @@ button.main{background:#3b7f1f;color:#fff}button:disabled{opacity:.55}
 </style></head><body>
 <style>
 header{position:absolute;inset:0 0 auto;z-index:2;pointer-events:none;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:8px 16px}
-.t{display:flex;align-items:center;gap:10px;font-weight:700}.t:last-child{flex-direction:row-reverse}
+.t{display:flex;align-items:center;gap:10px;font-weight:700}.t.b{flex-direction:row-reverse}
 .pts{font-size:34px;min-width:44px;text-align:center;border-radius:10px;padding:4px 8px}
 #s0{background:var(--tom);color:#fff}#s1{background:var(--mos);color:#14213d}
 #info{text-align:center;font-weight:600;font-size:15px}#clock{display:block;font:400 24px/1 "Lilita One",sans-serif;min-height:24px}
@@ -30,7 +30,7 @@ header{position:absolute;inset:0 0 auto;z-index:2;pointer-events:none;display:gr
 body.slim header{gap:6px;padding:8px 10px}.slim .t{gap:6px;font-size:14px}.slim .pts{font-size:28px;min-width:38px}.slim #info{font-size:13px}
 body.low header{padding:3px 16px}.low .pts{font-size:26px;min-width:38px;padding:3px 8px}.low #info{display:flex;gap:12px;align-items:center}
 body.rot{position:fixed;left:0;top:0;transform-origin:0 0}
-.t,#info{background:#0f2c61cc;border-radius:14px;padding:4px 12px 4px 4px;justify-self:start}.t:last-child{padding:4px 4px 4px 12px;justify-self:end}#info{padding:5px 14px}
+.t,#info{background:#0f2c61cc;border-radius:14px;padding:4px 12px 4px 4px;justify-self:start}.t.b{padding:4px 4px 4px 12px;justify-self:end}#info{padding:5px 14px}
 #gol,#tip{position:absolute;z-index:2;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;border-radius:16px;padding:8px 18px;text-align:center}
 #gol{bottom:9%;color:#fff;font:400 clamp(26px,5vw,44px)/1.05 "Lilita One",Figtree,sans-serif;white-space:nowrap;box-shadow:0 6px 0 #0003;animation:pop .35s cubic-bezier(.2,1.6,.4,1)}#gol.g1{color:#14213d}#stop{position:absolute;z-index:3;left:50%;bottom:16px;transform:translateX(-50%);background:#0f2c61e0;color:#fff;padding:0 22px}
 #tip{top:62px;background:#fff;color:#14213d;font-weight:600;width:max-content;max-width:min(560px,92%);line-height:1.3}.low #tip{top:46px;padding:6px 14px}
@@ -39,7 +39,7 @@ body.rot{position:fixed;left:0;top:0;transform-origin:0 0}
 </style>
 <header><div class="t"><span class="pts" id="s0">0</span><span>Ketchup</span></div>
 <div id="info"><span id="round">Rodada 1 de 20</span><span id="clock"></span></div>
-<div class="t"><span class="pts" id="s1">0</span><span>Mostarda</span></div></header>
+<div class="dir"><div class="t b"><span class="pts" id="s1">0</span><span>Mostarda</span></div><button id="gear" aria-label="Opções da partida"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.8 1.17V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-2.9-1.08l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.2 14.2H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.08-2.9l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 2.8-1.17V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.8 1.17l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0 1.17 2.8H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1.1z"/><circle cx="12" cy="12" r="3"/></svg></button></div></header>
 <style>
 main{flex:1;position:relative;min-height:0}
 canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
@@ -77,7 +77,8 @@ body:not(.slim) #card:has(.foto){grid-template-columns:1.15fr 1fr;column-gap:18p
 .pw canvas{width:64px;height:64px}.team small{font-weight:400;font-size:13px}
 .low #gol{top:4px;bottom:auto;padding:3px 12px;font-size:24px;border-radius:12px;box-shadow:none}
 .marcar{display:flex;gap:8px}#card .marcar button{min-height:38px;padding:0 14px;font-size:14px}.rodadas{list-style:none;margin:0;padding:0 4px 0 0;display:grid;gap:5px;max-height:max(150px,calc(100vh - 440px));overflow-y:auto}#card:has(.rodadas){width:min(560px,100%);gap:10px}#card:has(.rodadas) .b{grid-template-columns:repeat(3,1fr)}.slim #card:has(.rodadas) .b{grid-template-columns:1fr 1fr}.slim #card:has(.rodadas) .b .main{grid-column:1/-1}#card:has(.rodadas) h2{font-size:32px}.low #card:has(.rodadas){width:min(720px,100%);gap:5px!important}.low #card:has(.rodadas) h2{font-size:24px!important}.low #card:has(.rodadas) h2+p{display:none}.rodadas li{display:flex;align-items:center;gap:8px;background:light-dark(#eef3fc,#22407a);border-radius:10px;padding:4px 6px 4px 10px}.rodadas li.gol{background:light-dark(#d9f7d2,#1f5a2a)}.rodadas label{flex:1;min-height:44px;font-weight:400;font-size:15px;line-height:1.25}.rodadas small{display:block;font-size:12.5px;font-weight:600}#card .rodadas button{padding:0 14px;min-height:40px}.slim .rodadas{max-height:max(150px,calc(100vh - 505px))}.low .rodadas{max-height:calc(100vh - 226px)}.low .rodadas label{min-height:36px}.low #card .marcar button{min-height:34px}
-main:has(#over:is(.solid,.dim):not([hidden])) #mute{display:none}
+body:not(.casa) #mute{display:none}main:has(#over:is(.solid,.dim):not([hidden])) #mute{display:none}
+.dir{justify-self:end;display:flex;align-items:center;gap:8px}#gear{pointer-events:auto;flex:none;width:46px;height:46px;min-height:0;padding:0;display:grid;place-items:center;background:#0f2c61cc;color:#fff;border-radius:14px}#gear svg{width:26px;height:26px}.low #gear{width:44px;height:38px}.slim #gear{width:42px;height:42px}.slim .dir{gap:5px}.slim header{grid-template-columns:1fr 1fr}.slim #info{grid-row:2;grid-column:1/-1;justify-self:center}
 #tv{position:fixed;inset:0;z-index:20;background:#0b2350;display:grid;place-items:center}#tv[hidden]{display:none}#tv canvas{position:absolute;inset:0;margin:auto;height:min(100%,calc(100vw*16/9));width:auto;aspect-ratio:9/16}
 #card video{display:block;margin:auto;height:min(400px,46vh);width:auto;aspect-ratio:9/16;border-radius:12px;background:#0f2c61}.low #card video{height:150px}
 #cod{width:100%;height:60px;font:400 34px/1 "Lilita One",Figtree,sans-serif;text-align:center;text-transform:uppercase;letter-spacing:.2em;border:2px solid #1f56b3;border-radius:12px;background:var(--panel);color:var(--ink)}.code{font:400 64px/1 "Lilita One",Figtree,sans-serif;letter-spacing:.12em;text-align:center;margin:0}.low .code{font-size:44px}
@@ -94,7 +95,7 @@ main:has(#over:is(.solid,.dim):not([hidden])) #mute{display:none}
 <button id="mute" aria-label="Silenciar o som" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button>
 <div id="over" class="solid"><div id="card" role="dialog" aria-live="polite">
 </div></div></main>
-<footer><span id="msg"></span><div id="chips"><button id="p0"></button><button id="p1"></button></div><div><button id="quit">Sair</button><button id="undo">Voltar atrás</button><button id="clear">Limpar</button><button class="main" id="ok">Confirmar</button></div></footer>
+<footer><span id="msg"></span><div id="chips"><button id="p0"></button><button id="p1"></button></div><div><button id="undo">Voltar atrás</button><button id="clear">Limpar</button><button class="main" id="ok">Confirmar</button></div></footer>
 <div id="tv" hidden><canvas aria-label="Replay do gol"></canvas><button id="stop">Voltar</button></div>
 <script src="regras.js?v=6"></script>
 <script src="som.js?v=2"></script>
@@ -192,9 +193,9 @@ function mini(cvs,t,B,id){
 const tally=v=>v.forEach((n,t)=>$('s'+t).textContent=n);
 function hud(){
   dress();layout();
-  document.querySelector('footer').hidden=document.querySelector('header').hidden=!G;$('quit').textContent=G&&G.tut?'Sair do treino':'Sair';tally(G?G.score:[0,0]);
+  document.querySelector('footer').hidden=document.querySelector('header').hidden=!G;tally(G?G.score:[0,0]);
   $('round').textContent=!G?'':G.tut?`Treino: jogada ${G.tut} de 3`:G.round>20?`Gol de ouro${G.cup?'':` ${G.round-20} de 5`}`:`Rodada ${G.round} de 20`;if(!G)$('clock').textContent='';
-  share();const back=canUndo();$('undo').hidden=!back;$('quit').hidden=!(G&&(G.tut||G.cup)&&G.phase==='plan')&&(!(G&&G.net&&G.phase==='wait')||back&&!away());const foe=G&&(G.phase==='plan'||G.phase==='wait')&&G.use[1-G.turn],hint=foe?`${NAME[1-G.turn]} vai usar ${POW[foe.k].nome}! `:'';const p=!!G&&G.phase==='plan',u=p&&G.use[G.turn];$('ok').disabled=false;$('ok').hidden=$('clear').hidden=$('chips').hidden=!p;
+  share();const back=canUndo();$('undo').hidden=!back;const foe=G&&(G.phase==='plan'||G.phase==='wait')&&G.use[1-G.turn],hint=foe?`${NAME[1-G.turn]} vai usar ${POW[foe.k].nome}! `:'';const p=!!G&&G.phase==='plan',u=p&&G.use[G.turn];$('ok').disabled=false;$('ok').hidden=$('clear').hidden=$('chips').hidden=!p;
   if(p)[0,1].forEach(j=>{const k=G.inv[G.turn][j],b=$('p'+j);b.className=k?(pick===j||u&&u.slot===j?'has on':'has'):'';b.disabled=!k;
     b.setAttribute('aria-label',k?POW[k].nome:'Espaço para poder');b.title=k?`${POW[k].nome}: ${objeto(k)}`:'';b.innerHTML=k?`<canvas data-p="${k}"></canvas>`:''});
   if(p)pics();
@@ -444,7 +445,14 @@ function cupEnd(){
   const txt=f===0?`${won?'Mais 3 pontos':a===b?'Mais 1 ponto':'Nenhum ponto'}. ${art} ${eu.nome} ${K.liga.length<7?'está':'terminou'} em ${pos}º${K.liga.length<7?'':pos<5?' e vai à semifinal!':' e ficou fora da semifinal'}`:camp?`${art} ${eu.nome} é o time campeão da casa`:won?`${art} ${eu.nome} está na final!`:`${DE[1]==='da'?'A':'O'} ${NAME[1]} ${f===2?'levou a taça':'vai à final'}`;
   show(`<h2 class="copa">${camp?TACA:''}${camp?'Campeão!':won?'Você venceu!':a===b?'Empate!':f?'Fim da linha':'Você perdeu'}</h2><p>Placar final: ${a} a ${b}. ${txt}${/!$/.test(txt)?'':'.'}</p>`,bt);
 }
-function leaveCup(){const t=G,left=deadline-performance.now();show('<h2>Sair da partida?</h2><p>O campeonato fica guardado, mas esta partida recomeça do zero.</p>',[['Continuar jogando',()=>{$('over').hidden=true;if(deadline)deadline=performance.now()+Math.max(3000,left)}],['Sair',()=>cup()]])}
+/* Engrenagem: continuar, som e sair. Fora do online, a partida e o relógio param enquanto ela está aberta */
+let pausa=false;
+function options(){
+  if(!G||!$('over').hidden)return;const N=G.net,T=G.tut;drag=null;pausa=!N;if(pausa)Som.slide(0);
+  const volta=()=>{pausa=false;$('over').hidden=true;hud()},sai=()=>{pausa=false;T?menu():G.cup?cup():N?quit():menu()};
+  show(`<h2>${T?'Treino':pausa?'Partida pausada':'Opções'}</h2><p>${T?'Você pode voltar ao tutorial quando quiser.':G.cup?'Se sair, o campeonato fica guardado, mas esta partida recomeça do zero.':N?'No online o tempo continua correndo. Se você sair, a partida acaba para os dois.':'Se sair, esta partida se perde.'}</p>`,
+    [['Continuar',volta],[S.mute?'Ligar o som':'Desligar o som',()=>{$('mute').click();$('c1').textContent=S.mute?'Ligar o som':'Desligar o som'}],[T?'Sair do treino':N?'Sair da sala':'Sair da partida',sai]]);
+}
 
 /* ---------- Treino: três jogadas em que sempre dá para marcar ---------- */
 const LESSON=[null,
@@ -910,7 +918,8 @@ function noise(b,old,dt){ // arrasto conforme a velocidade de todos; batida quan
 }
 let prev=0;
 function frame(now){
-  const dt=Math.min(.05,(now-prev)/1000);prev=now;
+  if(pausa&&G&&!$('over').hidden){if(deadline)deadline+=now-prev;prev=now;draw(now);return requestAnimationFrame(frame)}
+  pausa=false;const dt=Math.min(.05,(now-prev)/1000);prev=now;
   if(G&&G.net&&G.phase==='wait'&&deadline){
     const left=Math.ceil((deadline-now)/1000);$('clock').textContent=left>0?left:'';if(left<=0&&!$('undo').hidden)hud();
   }
@@ -978,7 +987,7 @@ function target(x,y,i){ // escolhe onde o poder age
 [0,1].forEach(j=>$('p'+j).onclick=()=>{ // toca para usar, toca de novo para desistir
   const u=G.use[G.turn],on=pick===j||u&&u.slot===j;G.use[G.turn]=null;pick=on?null:j;hud();
 });
-$('ok').onclick=confirmPlan;$('quit').onclick=()=>G&&G.tut?menu():G&&G.cup?leaveCup():quit();$('undo').onclick=undo;
+$('ok').onclick=confirmPlan;$('gear').onclick=options;$('undo').onclick=undo;
 $('clear').onclick=()=>{G.aims=G.aims.map((a,i)=>bodies[i].t===G.turn?null:a);G.use[G.turn]=null;pick=null;hud()};
 $('stop').onclick=replays;
 $('mute').onclick=()=>{S.mute=!S.mute;Som.mute(S.mute);$('mute').setAttribute('aria-pressed',S.mute);keep()};Som.mute(S.mute);$('mute').setAttribute('aria-pressed',!!S.mute);

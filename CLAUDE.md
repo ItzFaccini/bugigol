@@ -29,3 +29,4 @@
 - Online: por enquanto todos os times e campos estão liberados para escolher ou sortear, a pedido do dono. Quando houver loja no app, limitar ao que a pessoa tem. O sorteio sai da semente da sala (`startNet`), igual nos dois aparelhos.
 - O jogo se chama House FC (antes, Peteleco FC). O repositório, o endereço do site, o projeto do Firebase e as chaves salvas no aparelho (`peteleco-...`) continuam com o nome antigo de propósito: trocar quebraria links e progresso.
 - Poderes: Grude (`mel`), Vento (`ven`), Crescer (`fer`) e Magnético (`ima`). O objeto desenhado depende do cômodo do campo (`pw` em `comodos.js`); a cozinha usa os desenhos originais em `icon`. Efeito igual em todos.
+- Engrenagem no canto de cima (`options`): único lugar para sair e mexer no som durante a partida, a pedido do dono. Pausa tudo fora do online (`pausa`). Na tela inicial, o som continua com botão próprio.
