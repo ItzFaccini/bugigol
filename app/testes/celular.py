@@ -157,7 +157,7 @@ confere('criar sala online', p.espera("!!document.querySelector('#card .code')",
 p.toca('Mandar convite'); time.sleep(3); foto('11-convite'); adb('shell', 'input', 'keyevent', '4'); time.sleep(1); p.toca('Cancelar'); time.sleep(2)
 
 # teclado aberto: o campo do código e o botão continuam à vista
-p.toca('Entrar com código'); time.sleep(1); adb('shell', 'input', 'tap', str(tela[1] // 2), str(tela[0] // 2)); time.sleep(4)
+p = abre(); p.toca('Jogar online'); time.sleep(1); p.toca('Entrar com código'); time.sleep(1); adb('shell', 'input', 'tap', str(tela[1] // 2), str(tela[0] // 2)); time.sleep(4)
 print('altura com teclado:', p.js('innerHeight'), p.js("(()=>{const a=document.getElementById('cod').getBoundingClientRect(),b=document.getElementById('c0').getBoundingClientRect();return [a.top,a.bottom,b.top,b.bottom].map(Math.round).join()})()")); foto('11b-teclado')
 
 # campeonato: fechar o app no meio da partida não apaga o placar
