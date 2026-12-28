@@ -21,7 +21,7 @@ Futebol de mesa por turnos simultâneos, com objetos da cozinha. Cada time puxa 
 
 ## Como jogar no computador
 
-No site: https://itzfaccini.github.io/bugigol/
+No site: https://jogabugigol.github.io/
 
 Sem internet, abra `docs/index.html` no navegador (só o online não funciona assim).
 

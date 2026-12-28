@@ -1,6 +1,6 @@
 /* Bugigol no app Android: conversa com a parte nativa (app/android/.../Casa.java). No navegador, App.on é falso e nada muda. */
 const App=(()=>{
-  const cap=window.Capacitor,on=!!cap?.isNativePlatform?.(),N=on?cap.Plugins:{},site='https://itzfaccini.github.io/bugigol/';
+  const cap=window.Capacitor,on=!!cap?.isNativePlatform?.(),N=on?cap.Plugins:{},site='https://jogabugigol.github.io/';
   const b64=b=>new Promise((y,n)=>{const r=new FileReader();r.onload=()=>y(r.result.slice(r.result.indexOf(',')+1));r.onerror=n;r.readAsDataURL(b)});
   async function envia(blob){ // o vídeo passa em pedaços, para não pesar na memória
     const T=3*256*1024;for(let i=0;i<blob.size;i+=T)await N.Casa.parte({dados:await b64(blob.slice(i,i+T)),novo:i===0});
