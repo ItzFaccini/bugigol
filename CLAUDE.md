@@ -12,3 +12,7 @@
 - `PACE` muda só o ritmo da animação. Mudou `regras.js` ou `online.js`? Aumente o `?v=` no `index.html`, para ninguém jogar com versão velha.
 - Mudou `database.rules.json`? Rode `testes/seguranca.js`. Mudou o fluxo online? Rode os bots com pelo menos quatro partidas.
 - `banco_simulado.js` precisa de `firebase-server` com `firebase@7`, instalados fora do projeto.
+- Gol não abre painel: `cheer` roda a comemoração por `CHEER` segundos e o jogo segue sozinho. Painel só no fim da partida.
+- Treino (`LESSON`, `lesson`): sempre dá para fazer gol. A mira do jogador é corrigida de leve e, depois de dois erros, a correção fica bem mais forte. Mexeu na física ou no campo? Teste as três jogadas com miras boas e ruins.
+- A mesa não tem borda de madeira, a pedido do dono: a bola quica na linha azul.
+- A cozinha é desenhada uma vez só, em `kitchen()`, e reaproveitada. Não desenhe nada pesado dela a cada quadro.

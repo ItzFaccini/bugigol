@@ -8,6 +8,7 @@ O nome é provisório.
 
 - `docs/index.html`: telas, desenho em 3D e controles.
 - `docs/regras.js`: física, bonecos, poderes e computador, sem nada de tela.
+- `docs/som.js`: sons feitos na hora, sem arquivos de áudio.
 - `docs/online.js`: salas por código e troca de jogadas pelo Firebase.
 - `database.rules.json`: regras de segurança do banco. Mudou aqui, publique também no console do Firebase.
 - `testes/equilibrio.js`: simula partidas para conferir se nada está forte demais.
@@ -16,13 +17,15 @@ O nome é provisório.
 
 ## Como jogar no computador
 
-Abra `docs/index.html` no navegador.
+No site: https://itzfaccini.github.io/peteleco-fc/
+
+Sem internet, abra `docs/index.html` no navegador (só o online não funciona assim).
 
 ## Etapas
 
 - [x] 1. Protótipo
 - [x] 2. Bonecos, poderes, formações e computador em três níveis
-- [ ] 3. Online por código, com Firebase
-- [ ] 4. Visual, sons e tutorial
+- [x] 3. Online por código, com Firebase
+- [x] 4. Visual, sons e tutorial
 - [ ] 5. App Android e partida LAN
 - [ ] 6. Lançamento
