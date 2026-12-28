@@ -16,7 +16,7 @@
 - Treino (`LESSON`, `lesson`): sempre dá para fazer gol. A mira do jogador é corrigida de leve e, depois de dois erros, a correção fica bem mais forte. Mexeu na física ou no campo? Teste as três jogadas com miras boas e ruins.
 - A mesa não tem borda de madeira, a pedido do dono: a bola quica na linha azul.
 - A cozinha é desenhada uma vez só, em `kitchen()`, e reaproveitada. Não desenhe nada pesado dela a cada quadro.
-- Replay só no fim da partida (`goals`), a pedido do dono: durante o jogo não dava tempo. Cada gol é guardado por `keepGoal`, inclusive ao voltar para uma sala.
+- Replay só no fim da partida (`replays`), a pedido do dono: durante o jogo não dava tempo. Todas as rodadas ficam guardadas em `G.plays` por `keepRound`, inclusive ao voltar para uma sala. A pessoa marca as que quer e baixa um vídeo só; os gols já vêm marcados. Rodada sem gol não tem câmera lenta nem comemoração.
 - Vídeo (`docs/video.js`, `scene`): refaz o gol num campo escondido trocando as variáveis de desenho por um instante (`on`). Criou variável nova que `draw`, `cheering` ou `salt` usam? Inclua na lista de `on`. O MP4 é montado no aparelho, sem servidor.
 - Replay e vídeo usam a mesma cena (`scene`), em pé (720 por 1280 unidades), com a câmera atrás de quem marcou (`box.att`), a pedido do dono, para postar em stories. Só ali a câmera muda; a partida continua de lado. Mantenha livres os 160 de cima e os 160 de baixo.
 - Desenho novo na mesa precisa funcionar nas duas câmeras: não suponha que "perto de quem vê" é `y` maior; use `view.pr` e `view.right`.
