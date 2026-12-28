@@ -99,20 +99,19 @@ main:has(#over:is(.solid,.dim):not([hidden])) #mute{display:none}
 <script src="regras.js?v=6"></script>
 <script src="som.js?v=2"></script>
 <script src="video.js?v=2"></script>
-<script src="comodos.js?v=3"></script>
+<script src="comodos.js?v=4"></script>
 <script src="online.js?v=5"></script>
 <script>
 {
 const $=i=>document.getElementById(i),cv=$('cv'),wrap=$('wrap');
 const NAME=['Ketchup','Mostarda'],COL=['#e23d28','#ffc21a'],SIDE=['#b32a17','#d49200'],EDGE=['#7d170a','#8f6200'],DE=['do','do'],INK=['#fff','#14213d'];
 /* Aparência: G.skin diz o time de cada lado e G.room, o cômodo onde está a mesa. Sem isso, é Ketchup x Mostarda na cozinha.
-   Código do time: cômodo + 0 ou 1 (qua1 é o Travesseiro). Um "r" no fim é o uniforme reserva: a cor do outro time do cômodo. */
-const LITE=['#f2604c','#ffd75e'],eqDe=id=>LAR[id.slice(0,3)].eq[+id[3]],corDe=id=>LAR[id.slice(0,3)].eq[id[4]?1-id[3]:+id[3]],casaDe=id=>id?LAR[id.slice(0,3)]:undefined;
+   Código do time: cômodo + 0 ou 1 (qua1 é o Travesseiro). Cada time tem uma cor só dele, em qualquer partida. */
+const LITE=['#f2604c','#ffd75e'],eqDe=id=>LAR[id.slice(0,3)].eq[+id[3]],casaDe=id=>id?LAR[id.slice(0,3)]:undefined;
 const TIMES=()=>Object.keys(LAR).flatMap(k=>[k+0,k+1]);
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
-function wear(t,id=''){id=id||'coz'+t;const q=eqDe(id),k=corDe(id);[NAME[t],DE[t],COL[t],SIDE[t],EDGE[t],INK[t]]=[q.nome,q.de,...k.cor,k.ink];LITE[t]='#'+rgb(k.cor[0]).map(v=>Math.round(v+(255-v)*.22).toString(16).padStart(2,'0')).join('')}
-const perto=(a,b)=>{const [x,y]=[a,b].map(i=>rgb(corDe(i).cor[0])),m=(x[0]+y[0])/2,d=x.map((v,i)=>v-y[i]);return Math.sqrt((2+m/256)*d[0]*d[0]+4*d[1]*d[1]+(2+(255-m)/256)*d[2]*d[2])<200};
-function duelo(a,b){if(a===b)b=b.slice(0,3)+(1-b[3]);return !perto(a,b)?[a,b]:!perto(a,b+'r')?[a,b+'r']:!perto(a+'r',b)?[a+'r',b]:[a,b]} // time repetido vira o irmão; cor parecida veste a reserva
+function wear(t,id=''){id=id||'coz'+t;const q=eqDe(id),k=q;[NAME[t],DE[t],COL[t],SIDE[t],EDGE[t],INK[t]]=[q.nome,q.de,...k.cor,k.ink];LITE[t]='#'+rgb(k.cor[0]).map(v=>Math.round(v+(255-v)*.22).toString(16).padStart(2,'0')).join('')}
+const duelo=(a,b)=>[a,a===b?b.slice(0,3)+(1-b[3]):b]; // time repetido vira o irmão do mesmo cômodo
 const roomId=()=>G?.room||'coz';
 let worn='';function dress(g=G){const k=g?.skin?g.skin.join():'';if(k===worn)return;worn=k;for(const t of [0,1]){wear(t,g?.skin?.[t]);const b=$('s'+t);b.style.background=COL[t];b.style.color=INK[t];b.nextElementSibling.textContent=NAME[t]}}
 let c=cv.getContext('2d');
@@ -639,7 +638,8 @@ function aimCamera(){
     const pad=box.pad??document.querySelector('header').offsetHeight,H0=h-pad; // o placar fica por cima da cozinha
     let a=1e9,b=-1e9,c0=1e9,d0=-1e9;
     for(const x of [-58,W+58])for(const y of [-22,H+22])for(const z of [0,50]){const q=raw(x,y,z);a=Math.min(a,q[0]);b=Math.max(b,q[0]);c0=Math.min(c0,q[1]);d0=Math.max(d0,q[1])}
-    s=Math.min((w-8)/(b-a),(H0-8)/(d0-c0));ox=w/2-s*(a+b)/2;const room=H0-s*(d0-c0);oy=pad+room*.62-s*c0; // sobra mais espaço em cima, onde está a bancada
+    s=Math.min((w-8)/(b-a),(H0-8)/(d0-c0));const topo=raw(W*.18,-145,h<=480?96:128)[1];s=Math.min(s,(h-8)/(d0-topo)); // os técnicos cabem inteiros, entre os placares
+    ox=w/2-s*(a+b)/2;const room=H0-s*(d0-c0);oy=Math.min(h-4-s*d0,Math.max(pad+room*.62-s*c0,4-s*topo)); // sobra mais espaço em cima, onde está a bancada
   }
   view={s,S,K,pr:(x,y,z=0)=>{const q=raw(x,y,z);return [ox+q[0]*s,oy+q[1]*s,q[2]*s]},
     inv:(u,v)=>{u=(u-ox)/s;v=(v-oy)/s;const Y=v*CAM/(S*CAM+v*K),X=u*(CAM-Y*K)/CAM;return [W/2+X,H/2+Y]}};
@@ -836,7 +836,7 @@ function effects(list,now){ // no chão, antes dos bonecos
 function bottle(t,x,y,z,ball,mood,at,skin=G?.skin?.[t]){ // mood: 1 fez gol, -1 levou, 0 jogo correndo
   const v0=view,u=mood>0?hop(at):0,q=mood<0?1-.12*Math.min(1,at*2):1,lean=mood<0?0:Math.max(-13,Math.min(13,(ball.x-x)/45));
   view={...v0,pr:(a,b,h=0)=>v0.pr(a+(h-z)/150*lean,b,z+(h-z)*q+u)};const P=h=>z+h,[side,col,edge]=[SIDE[t],COL[t],EDGE[t]];
-  skin=skin||'coz'+t;const casa=casaDe(skin),eq=eqDe(skin),mos=skin==='coz1'||skin==='coz1r';let f=y+41,olho=74,boca=50,ink='#14213d',lado=14;
+  skin=skin||'coz'+t;const casa=casaDe(skin),eq=eqDe(skin),mos=skin==='coz1';let f=y+41,olho=74,boca=50,ink='#14213d',lado=14;
   if(eq.tecnico){const a=eq.tecnico(x,y,P,col,side,edge);f=y+a.f;olho=a.olho;boca=a.boca;ink=a.ink;lado=a.lado||14}else{
   cyl(x,y,37,41,P(0),P(90),side,side,edge);cyl(x,y,41,19,P(90),P(114),col,col,edge);cyl(x,y,41,41,P(4),P(88),col,col,col);
   cyl(x,y,23,23,P(112),P(124),'#dfe5ee','#fff','#5b6678');cyl(x,y,12,4,P(124),P(156),'#dfe5ee','#fff','#5b6678');
