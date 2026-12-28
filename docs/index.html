@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#17438f"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-192.png"><link rel="manifest" href="app.webmanifest">
 <meta name="claude:search" content="Jogo de futebol de mesa por turnos simultâneos. Cada time tem quatro bonecos à escolha (Saleiro, Manteiga, Tampa e Gelo), três formações e poderes que aparecem no campo (Grude, Vento, Crescer e Magnético), com visual de cada cômodo da casa. A pessoa puxa o boneco para trás para mirar, como na sinuca, confirma, e as jogadas dos dois times acontecem juntas. Dá para jogar em dois no mesmo aparelho, online por código ou contra o computador, em três níveis. O campo é visto de lado, em 3D. Futebol de botão, peteleco.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Lilita+One&display=swap">
+<link rel="stylesheet" href="vendor/fontes.css">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#1f56b3,#0f2c61);--bar:light-dark(#17438f,#0a2049);--panel:light-dark(#ffffff,#16305f);--ink:light-dark(#14213d,#f3f6ff);--tom:#e23d28;--mos:#ffc21a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -102,6 +102,7 @@ body:not(.casa) #mute{display:none}main:has(#over:is(.solid,.dim):not([hidden]))
 </div></div></main>
 <footer><span id="msg"></span><div id="chips"><button id="p0"></button><button id="p1"></button></div><div><button id="undo">Voltar atrás</button><button id="clear">Limpar</button><button class="main" id="ok">Confirmar</button></div></footer>
 <div id="tv" hidden><canvas aria-label="Replay do gol"></canvas><button id="stop">Voltar</button></div>
+<script src="app.js?v=1"></script>
 <script src="regras.js?v=6"></script>
 <script src="som.js?v=2"></script>
 <script src="video.js?v=2"></script>
@@ -330,9 +331,10 @@ async function shoot(L){
     try{blob=await film1(longo?1:1.5)}catch(e){console.warn(e);if(quitted())return;blob=await film1(1)} // 1080 por 1920; se o aparelho não der conta, 720 por 1280
     if(!blob||quitted())return;
     if(film)URL.revokeObjectURL(film);film=URL.createObjectURL(blob);const file=new File([blob],`house-fc-${name}.mp4`,{type:'video/mp4'});
-    const save=()=>{const a=document.createElement('a');a.href=film;a.download=file.name;document.body.append(a);a.click();a.remove()};
-    const bt=[['Baixar',save]];if(navigator.canShare?.({files:[file]}))bt.push(['Compartilhar',()=>navigator.share({files:[file]}).catch(()=>{})]);bt.push(['Voltar',replays]);
-    show(`<h2>Vídeo pronto</h2><video src="${film}" controls playsinline loop></video><p>${L.length>1?L.length+' rodadas, ':''}${(blob.size/1048576).toFixed(1).replace('.',',')} MB</p>`,bt,true);if(G.net)onRoom(R);
+    const aviso=t=>{const e=$('salvo');if(e)e.textContent=t},feito=async(f,t)=>{aviso('Só um instante...');try{await f(blob,file.name);aviso(t)}catch(e){console.warn(e);aviso('Não deu certo. Tente de novo ou use Compartilhar.')}};
+    const save=()=>{if(App.on)return feito(App.salvar,'Salvo na galeria, no álbum House FC.');const a=document.createElement('a');a.href=film;a.download=file.name;document.body.append(a);a.click();a.remove()};
+    const bt=[['Baixar',save]];if(App.on)bt.push(['Compartilhar',()=>feito(App.mandar,'')]);else if(navigator.canShare?.({files:[file]}))bt.push(['Compartilhar',()=>navigator.share({files:[file]}).catch(()=>{})]);bt.push(['Voltar',replays]);
+    show(`<h2>Vídeo pronto</h2><video src="${film}" controls playsinline loop></video><p>${L.length>1?L.length+' rodadas, ':''}${(blob.size/1048576).toFixed(1).replace('.',',')} MB</p><p id="salvo" aria-live="polite"></p>`,bt,true);if(G.net)onRoom(R);
   }catch(e){console.warn(e);if(!quitted())show('<h2>O vídeo não saiu</h2><p>Não deu para montar o vídeo neste aparelho. Tente de novo ou abra o jogo no Chrome atualizado.</p>',[['Tentar de novo',()=>shoot(L)],['Voltar',replays]],true)}
 }
 function scene(L,fps,d,can,live){ // step(i) anda um quadro, render() desenha; com live, o som sai na hora
@@ -541,9 +543,9 @@ async function host(){
   try{const c=await Online.create(myTeam(0),S.timed);saveRoom(c);wait(c)}catch(e){trouble(e)}
 }
 function wait(c){
-  waiting=true;Online.watch(0,onRoom);const link=`${location.origin}${location.pathname}?sala=${c}`;
+  waiting=true;Online.watch(0,onRoom);const link=`${App.on?App.site:location.origin+location.pathname}?sala=${c}`;
   show(`<h2>Sala criada</h2><p>Mande este código para o seu amigo. A partida começa quando ele entrar.</p><p class="code">${c}</p><p id="ok2"></p>`,
-    [['Mandar convite',async()=>{try{if(navigator.share)await navigator.share({title:'House FC',text:`Bora jogar House FC? Código: ${c}`,url:link});else{await navigator.clipboard.writeText(link);$('ok2').textContent='Link copiado. É só colar na conversa.'}}catch{}}],
+    [['Mandar convite',async()=>{try{if(App.on)await App.texto(`Bora jogar House FC? Código: ${c}\n${link}`);else if(navigator.share)await navigator.share({title:'House FC',text:`Bora jogar House FC? Código: ${c}`,url:link});else{await navigator.clipboard.writeText(link);$('ok2').textContent='Link copiado. É só colar na conversa.'}}catch{}}],
      ['Cancelar',quit]],true);
 }
 async function guest(c){
@@ -1014,6 +1016,14 @@ function start(d){
   else{menu();const c=new URLSearchParams(location.search).get('sala');if(c&&/^[A-Za-z]{4}$/.test(c)){history.replaceState(null,'',location.pathname);c.toUpperCase()===lastRoom()?resume(c.toUpperCase()):askCode(c.toUpperCase())}}
   requestAnimationFrame(frame);
 }
+/* Botão voltar do Android: fecha a tela de cima; na partida, abre as opções; na tela inicial, sai do app */
+App.voltar(()=>{
+  if(tv){replays();return true}
+  if($('over').hidden){options();return true}
+  if($('over').className==='home')return false;
+  const b=[...$('card').querySelectorAll('.b button')],q=b.find(x=>/^(Continuar|Voltar|Cancelar)/.test(x.textContent)&&!x.disabled);
+  if(q&&G?.phase!=='pass')q.click();return true;
+});
 hot?.ready?hot.ready(start):start(hot?.data);
 }
 </script></body></html>

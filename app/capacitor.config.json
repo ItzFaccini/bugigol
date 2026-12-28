@@ -1,0 +1,8 @@
+{
+  "appId": "com.itzfaccini.housefc",
+  "appName": "House FC",
+  "webDir": "../docs",
+  "backgroundColor": "#0b2350",
+  "android": { "allowMixedContent": false },
+  "plugins": { "SystemBars": { "insetsHandling": "native", "hidden": true, "style": "DARK" } }
+}
