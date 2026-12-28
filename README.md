@@ -29,6 +29,6 @@ Sem internet, abra `docs/index.html` no navegador (só o online não funciona as
 - [x] 2. Bonecos, poderes, formações e computador em três níveis
 - [x] 3. Online por código, com Firebase
 - [x] 4. Visual, sons e tutorial
-- [x] Extra: campeonato da casa, com 8 cômodos
+- [x] Extra: campeonato da casa, em pontos corridos e mata-mata, com 8 cômodos
 - [ ] 5. App Android e partida LAN
 - [ ] 6. Lançamento

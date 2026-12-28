@@ -33,8 +33,8 @@ async def main():
                     pa,pb=[await pg.inner_text('#card p') for pg in(A,B)];print(n,fa,'|',fb,'|',pa,pa==pb,'| gols:',len(tit)-1,'poderes',pod,'recargas',recarga,'voltas',voltas)
                     # um assiste aos gols enquanto o outro pede revanche; depois os dois voltam para o jogo
                     if await A.locator('text=/^Ver os? go/').count():
-                        await A.click('text=/^Ver os? go/');k=[await pg.evaluate("GG.goals.length") for pg in(A,B)];await A.click('[data-v="0"]');await B.click('text=Revanche');await A.wait_for_timeout(1500);await A.click('#stop')
-                        await A.wait_for_selector('#rv');await A.click('#card >> text=Voltar');await A.click('#c0');await A.wait_for_timeout(1500);print(n,'gols guardados',k,'revanche:',[await pg.inner_text('#round')+' '+await pg.inner_text('#s0')+'x'+await pg.inner_text('#s1') for pg in(A,B)])
+                        await A.click('text=/^Ver os? go/');k=[await pg.evaluate("GG.goals.length+' '+GG.skin+' '+GG.room") for pg in(A,B)];await A.click('[data-v="0"]');await B.click('text=Revanche');await A.wait_for_timeout(1500);await A.click('#stop')
+                        await A.wait_for_selector('#rv');await A.click('#card >> text=Voltar');await A.click('#c0');await A.wait_for_timeout(1500);print(n,'iguais' if k[0]==k[1] else 'DIFERENTES',k[0],'revanche:',await A.evaluate("GG.skin+' '+GG.room")==await B.evaluate("GG.skin+' '+GG.room"),await A.evaluate("GG.skin+' '+GG.room"),[await pg.inner_text('#round')+' '+await pg.inner_text('#s0')+'x'+await pg.inner_text('#s1') for pg in(A,B)])
                     break
                 await A.wait_for_timeout(120)
             else:print(n,'nao acabou',await A.inner_text('#msg'),await B.inner_text('#msg'))

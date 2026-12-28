@@ -24,4 +24,6 @@
 - Tela de time: o campinho (`mini`) lê as posições de `kickoff`. Mudou formação em `regras.js`, ele acompanha sozinho; só o texto em `PLANO` é à mão.
 - Cômodos (`docs/comodos.js`): só aparência. A física vem do tipo (`sal`, `man`, `tpa`, `gel`), igual para todos, para o equilíbrio testado continuar valendo e nenhuma pele comprada no futuro dar vantagem. Cada um tem cores, bonecos, técnico, bola, campo e cenário; partida usa `G.skin` (os dois times) e `G.room` (o campo). Sem isso, é Ketchup x Mostarda na cozinha.
 - Nome, artigo e cores do time da vez ficam em `NAME`, `DE`, `COL`, `SIDE`, `EDGE` e `INK`, trocados por `dress`. Escreva "Gol da Sala" com `DE[t]`, nunca "do" fixo.
-- Campeonato: mata-mata de 8, salvo no aparelho (`peteleco-copa`). Fácil, médio e difícil por fase; campo sorteado entre a Cozinha e o adversário. Não há empate: o gol de ouro segue até alguém marcar.
+- Cada cômodo tem dois times (`eq`), com nome, cor e técnico próprios. Código do time: `qua1` é o Travesseiro; `qua1r` é ele com o uniforme reserva. `duelo` resolve time repetido e cor parecida.
+- Campeonato (`peteleco-copa`, versão 2): 7 rodadas de pontos corridos, com empate; os 4 primeiros vão à semifinal (1º x 4º, 2º x 3º) e à final, onde o gol de ouro segue até alguém marcar. Só Ketchup ou Mostarda representam a Cozinha.
+- Online: por enquanto todos os times e campos estão liberados para escolher ou sortear, a pedido do dono. Quando houver loja no app, limitar ao que a pessoa tem. O sorteio sai da semente da sala (`startNet`), igual nos dois aparelhos.
