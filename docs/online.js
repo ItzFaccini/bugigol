@@ -1,4 +1,4 @@
-/* Peteleco FC online: salas e troca de jogadas pelo Firebase. Não sabe nada de tela nem de física.
+/* House FC online: salas e troca de jogadas pelo Firebase. Não sabe nada de tela nem de física.
    salas/CÓDIGO    quem está na sala, times, semente do sorteio e quem já confirmou cada rodada
    jogadas/CÓDIGO  as miras; o banco só mostra a do adversário depois que os dois confirmam */
 const Online=(()=>{

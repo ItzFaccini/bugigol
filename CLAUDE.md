@@ -27,3 +27,5 @@
 - Cada cômodo tem dois times (`eq`), com nome, cor e técnico próprios. Código do time: `qua1` é o Travesseiro; `qua1r` é ele com o uniforme reserva. `duelo` resolve time repetido e cor parecida.
 - Campeonato (`peteleco-copa`, versão 2): 7 rodadas de pontos corridos, com empate; os 4 primeiros vão à semifinal (1º x 4º, 2º x 3º) e à final, onde o gol de ouro segue até alguém marcar. Só Ketchup ou Mostarda representam a Cozinha.
 - Online: por enquanto todos os times e campos estão liberados para escolher ou sortear, a pedido do dono. Quando houver loja no app, limitar ao que a pessoa tem. O sorteio sai da semente da sala (`startNet`), igual nos dois aparelhos.
+- O jogo se chama House FC (antes, Peteleco FC). O repositório, o endereço do site, o projeto do Firebase e as chaves salvas no aparelho (`peteleco-...`) continuam com o nome antigo de propósito: trocar quebraria links e progresso.
+- Poderes: Grude (`mel`), Vento (`ven`), Crescer (`fer`) e Magnético (`ima`). O objeto desenhado depende do cômodo do campo (`pw` em `comodos.js`); a cozinha usa os desenhos originais em `icon`. Efeito igual em todos.

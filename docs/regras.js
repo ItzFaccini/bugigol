@@ -1,4 +1,4 @@
-/* Peteleco FC: física e regras, sem nada de tela.
+/* House FC: física e regras, sem nada de tela.
    Só usa + - * / e raiz quadrada na simulação, para dar o mesmo resultado em qualquer aparelho. */
 const W=1200,H=720,DT=1/120,MAXV=1350,MAXT=6,BR=17,CR=46,AIM=240;
 const CORNERS=[[0,0],[W,0],[0,H],[W,H]];
@@ -15,10 +15,10 @@ const FORMS={
   ret:{nome:'Retranca',p:[[75,300],[200,185],[200,415],[395,300]],l:['Gol','Zaga','Zaga','Ataque']},
   ata:{nome:'Ofensiva',p:[[75,300],[230,300],[365,165],[365,435]],l:['Gol','Meio','Ataque','Ataque']}};
 const POW={
-  mel:{nome:'Mel',faz:'Mancha que gruda quem passar, até a bola.',como:'toque no campo para derramar'},
-  ven:{nome:'Ventilador',faz:'Sopra um corredor de vento que empurra quem estiver na frente. A bola voa mais.',como:'ponha no campo e puxe para trás'},
-  fer:{nome:'Fermento',faz:'Um boneco seu cresce e fica mais pesado.',como:'toque num boneco seu'},
-  ima:{nome:'Ímã',faz:'Um boneco seu puxa a bola que estiver por perto.',como:'toque num boneco seu'}};
+  mel:{nome:'Grude',faz:'Mancha que gruda quem passar, até a bola.',como:'toque no campo para derramar'},
+  ven:{nome:'Vento',faz:'Sopra um corredor de vento que empurra quem estiver na frente. A bola voa mais.',como:'ponha no campo e puxe para trás'},
+  fer:{nome:'Crescer',faz:'Um boneco seu cresce e fica mais pesado.',como:'toque num boneco seu'},
+  ima:{nome:'Magnético',faz:'Um boneco seu puxa a bola que estiver por perto.',como:'toque num boneco seu'}};
 for(const f of Object.values(FORMS))f.p=f.p.map(([x,y])=>[x*W/1000,y*H/600]);
 const PK=Object.keys(POW),MEL=74,IMA=300,VEN=75,TV=1.6,TI=2.5;
 

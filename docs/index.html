@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
-<title>Peteleco FC</title>
+<title>House FC</title>
 <meta name="description" content="Futebol na mesa da cozinha: puxe, solte e veja tudo se mexer junto. Jogue com um amigo, cada um no seu celular.">
-<meta property="og:title" content="Peteleco FC"><meta property="og:description" content="Futebol na mesa da cozinha. Bora uma partida?"><meta property="og:image" content="https://itzfaccini.github.io/peteleco-fc/capa.jpg">
+<meta property="og:title" content="House FC"><meta property="og:description" content="Futebol de mesa com os objetos da casa. Bora uma partida?"><meta property="og:image" content="https://itzfaccini.github.io/peteleco-fc/capa.jpg">
 <meta name="theme-color" content="#17438f"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-192.png"><link rel="manifest" href="app.webmanifest">
-<meta name="claude:search" content="Jogo de futebol de mesa por turnos simultâneos. Cada time tem quatro bonecos à escolha (Saleiro, Manteiga, Tampa e Gelo), três formações e poderes que aparecem no campo (Mel, Ventilador, Fermento e Ímã). A pessoa puxa o boneco para trás para mirar, como na sinuca, confirma, e as jogadas dos dois times acontecem juntas. Dá para jogar em dois no mesmo aparelho, online por código ou contra o computador, em três níveis. O campo é visto de lado, em 3D. Futebol de botão, peteleco.">
+<meta name="claude:search" content="Jogo de futebol de mesa por turnos simultâneos. Cada time tem quatro bonecos à escolha (Saleiro, Manteiga, Tampa e Gelo), três formações e poderes que aparecem no campo (Grude, Vento, Crescer e Magnético), com visual de cada cômodo da casa. A pessoa puxa o boneco para trás para mirar, como na sinuca, confirma, e as jogadas dos dois times acontecem juntas. Dá para jogar em dois no mesmo aparelho, online por código ou contra o computador, em três níveis. O campo é visto de lado, em 3D. Futebol de botão, peteleco.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Lilita+One&display=swap">
 <style>
@@ -96,10 +96,10 @@ main:has(#over:is(.solid,.dim):not([hidden])) #mute{display:none}
 </div></div></main>
 <footer><span id="msg"></span><div id="chips"><button id="p0"></button><button id="p1"></button></div><div><button id="quit">Sair</button><button id="undo">Voltar atrás</button><button id="clear">Limpar</button><button class="main" id="ok">Confirmar</button></div></footer>
 <div id="tv" hidden><canvas aria-label="Replay do gol"></canvas><button id="stop">Voltar</button></div>
-<script src="regras.js?v=5"></script>
+<script src="regras.js?v=6"></script>
 <script src="som.js?v=2"></script>
 <script src="video.js?v=2"></script>
-<script src="comodos.js?v=2"></script>
+<script src="comodos.js?v=3"></script>
 <script src="online.js?v=5"></script>
 <script>
 {
@@ -143,7 +143,7 @@ const onSeg=(id,f)=>{$(id).onclick=e=>{const b=e.target.closest('button');if(!b)
 function menu(){
   Online.unwatch();R=null;waiting=false;const old=lastRoom();G=null;anim=null;party=null;parts=[];clearTimeout(auto);bodies=homeTeam();hud();
   const tut=[`<span class="tut"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 1 8.5 12 14l8-4v6h2V9z"/><path d="M5 12.6V16c0 1.7 3.1 3.2 7 3.2s7-1.5 7-3.2v-3.4L12 16z"/></svg><span><b>Tutorial</b><small>${S.tut?'Rever as 3 jogadas':'Aprenda a jogar em 3 jogadas'}</small></span></span>`,tutorial];
-  show('<h1>Peteleco FC</h1><span></span>',[...(old?[[`Voltar à sala ${old}`,()=>resume(old)]]:[]),...(S.tut?[]:[tut]),['Jogar online',lobby],['Campeonato',()=>cup()],['Contra o computador',()=>setup(0,true)],['Dois neste aparelho',()=>setup(0,false)],...(S.tut?[tut]:[]),['Bonecos e poderes',help]],true);
+  show('<h1>House FC</h1><span></span>',[...(old?[[`Voltar à sala ${old}`,()=>resume(old)]]:[]),...(S.tut?[]:[tut]),['Jogar online',lobby],['Campeonato',()=>cup()],['Contra o computador',()=>setup(0,true)],['Dois neste aparelho',()=>setup(0,false)],...(S.tut?[tut]:[]),['Bonecos e poderes',help]],true);
   $('over').className='home';$('card').querySelector('.tut').closest('button').classList.add('btut');fit();
 }
 // tela inicial: os quatro bonecos juntos, com os olhos seguindo o dedo ou o mouse
@@ -151,7 +151,7 @@ const HOME=165; // bonecos perto da borda do fundo, para a cozinha aparecer atr�
 function homeTeam(){const b=[['sal',0,-140,-14],['gel',1,-48,22],['tpa',0,48,-12],['man',1,138,20]].map(([k,t,x,y])=>{const o=mk(k,t,W/2+x,HOME+y);if(o.a){o.c=.94;o.s=.342}return o});return [...b,{...kickoff(S.team,S.form)[8],x:W/2+10,y:HOME+95}]}
 function help(){
   show(`<h2>Bonecos</h2><div class="pw">${KINDS.map(k=>`<canvas data-k="${k}"></canvas><p><b>${TYPES[k].nome}.</b> ${TYPES[k].dica}</p>`).join('')}</div>
-<h2>Poderes</h2><p>Um poder aparece na linha do meio a cada 3 rodadas. Encoste um boneco nele para pegar. Cada time guarda até 2 e usa 1 por rodada. O poder escolhido fica à mostra, então o adversário pode mudar a jogada.</p>
+<h2>Poderes</h2><p>Um poder aparece na linha do meio a cada 3 rodadas. Encoste um boneco nele para pegar. Cada time guarda até 2 e usa 1 por rodada. O poder escolhido fica à mostra, então o adversário pode mudar a jogada. O desenho muda com o cômodo do campo, mas o efeito é o mesmo.</p>
 <div class="pw">${PK.map(k=>`<canvas data-p="${k}"></canvas><p><b>${POW[k].nome}.</b> ${POW[k].faz}</p>`).join('')}</div>
 <h2>Mira</h2><p>Quanto mais puxar, mais forte. Se faltar espaço, toque no boneco e puxe em qualquer lugar vazio do campo.</p>`,[['Voltar',menu]],true);
   pics();
@@ -197,11 +197,11 @@ function hud(){
   $('round').textContent=!G?'':G.tut?`Treino: jogada ${G.tut} de 3`:G.round>20?`Gol de ouro${G.cup?'':` ${G.round-20} de 5`}`:`Rodada ${G.round} de 20`;if(!G)$('clock').textContent='';
   share();const back=canUndo();$('undo').hidden=!back;$('quit').hidden=!(G&&(G.tut||G.cup)&&G.phase==='plan')&&(!(G&&G.net&&G.phase==='wait')||back&&!away());const foe=G&&(G.phase==='plan'||G.phase==='wait')&&G.use[1-G.turn],hint=foe?`${NAME[1-G.turn]} vai usar ${POW[foe.k].nome}! `:'';const p=!!G&&G.phase==='plan',u=p&&G.use[G.turn];$('ok').disabled=false;$('ok').hidden=$('clear').hidden=$('chips').hidden=!p;
   if(p)[0,1].forEach(j=>{const k=G.inv[G.turn][j],b=$('p'+j);b.className=k?(pick===j||u&&u.slot===j?'has on':'has'):'';b.disabled=!k;
-    b.setAttribute('aria-label',k?POW[k].nome:'Espaço para poder');b.title=k?POW[k].nome:'';b.innerHTML=k?`<canvas data-p="${k}"></canvas>`:''});
+    b.setAttribute('aria-label',k?POW[k].nome:'Espaço para poder');b.title=k?`${POW[k].nome}: ${objeto(k)}`:'';b.innerHTML=k?`<canvas data-p="${k}"></canvas>`:''});
   if(p)pics();
   const place=G?roomId():'';if(place!==inGame){inGame=place;fit()} // a câmera da tela inicial é outra
   if(G&&G.tut)coach();
-  $('msg').textContent=G&&G.tut?'':p?pick!==null?`${POW[G.inv[G.turn][pick]].nome}: ${POW[G.inv[G.turn][pick]].como}`:u?`${hint}${POW[u.k].nome} pronto. Mire os bonecos`:hint?`${hint}Puxe para trás`:G.net?`Você é o ${NAME[G.turn]}: puxe para trás`:`${NAME[G.turn]}: puxe para trás`:!G?'':G.phase==='wait'?away()?'Adversário sem conexão. Esperando ele voltar...':hint?`${hint}${back?'Quer mudar a jogada?':'Esperando...'}`:holding?'Mostrando seu poder ao adversário...':'Esperando o adversário...':G.phase==='think'?'Computador pensando...':G.phase==='play'?note||'Valendo!':'';
+  $('msg').textContent=G&&G.tut?'':p?pick!==null?`${POW[G.inv[G.turn][pick]].nome} (${objeto(G.inv[G.turn][pick])}): ${POW[G.inv[G.turn][pick]].como}`:u?`${hint}${POW[u.k].nome} pronto. Mire os bonecos`:hint?`${hint}Puxe para trás`:G.net?`Você é o ${NAME[G.turn]}: puxe para trás`:`${NAME[G.turn]}: puxe para trás`:!G?'':G.phase==='wait'?away()?'Adversário sem conexão. Esperando ele voltar...':hint?`${hint}${back?'Quer mudar a jogada?':'Esperando...'}`:holding?'Mostrando seu poder ao adversário...':'Esperando o adversário...':G.phase==='think'?'Computador pensando...':G.phase==='play'?note||'Valendo!':'';
 }
 function begin(solo){
   const team=S.team.map(t=>[...t]),form=[...S.form];if(solo){team[1]=randomTeam();form[1]=Object.keys(FORMS)[Math.floor(Math.random()*3)]}
@@ -315,7 +315,7 @@ async function shoot(L,name){
     let s,blob;const film1=d=>{const q=document.createElement('canvas');s=scene(L,FPS,d,q);return Video.make({w:FW*d,h:FH*d,fps:FPS,frames:s.frames,paint:i=>{s.step(i);s.render();return q},sound:n=>Som.track(s.ev,n),stop:quitted,tick:v=>{const e=$('pct');if(e&&!quitted())e.textContent=Math.floor(v*100)+'%'}})};
     try{blob=await film1(1.5)}catch(e){console.warn(e);if(quitted())return;blob=await film1(1)} // 1080 por 1920; se o aparelho não der conta, 720 por 1280
     if(!blob||quitted())return;
-    if(film)URL.revokeObjectURL(film);film=URL.createObjectURL(blob);const file=new File([blob],`peteleco-fc-${name}.mp4`,{type:'video/mp4'});
+    if(film)URL.revokeObjectURL(film);film=URL.createObjectURL(blob);const file=new File([blob],`house-fc-${name}.mp4`,{type:'video/mp4'});
     const save=()=>{const a=document.createElement('a');a.href=film;a.download=file.name;document.body.append(a);a.click();a.remove()};
     const bt=[['Baixar',save]];if(navigator.canShare?.({files:[file]}))bt.push(['Compartilhar',()=>navigator.share({files:[file]}).catch(()=>{})]);bt.push(['Voltar',goals]);
     show(`<h2>Vídeo pronto</h2><video src="${film}" controls playsinline loop></video><p>${(blob.size/1048576).toFixed(1).replace('.',',')} MB</p>`,bt,true);if(G.net)onRoom(R);
@@ -344,7 +344,7 @@ function scene(L,fps,d,can,live){ // step(i) anda um quadro, render() desenha; c
     c.setTransform(d,0,0,d,0,0);c.textBaseline='middle';const y=168;
     [0,1].forEach(t=>{const w=232,x=t?FW/2+8:FW/2-w-8;pill(x,y,w,62,'#0f2c61e6');pill(t?x+6:x+w-56,y+6,50,50,COL[t],12);c.font='400 36px '+LF;c.textAlign='center';c.fillStyle=INK[t];c.fillText(sc[t],t?x+31:x+w-31,y+33);c.font='700 26px Figtree,sans-serif';c.fillStyle='#fff';c.fillText(NAME[t],t?x+w/2+27:x+w/2-27,y+32)});
     if(party){const k=Math.min(1,party.at/.18),s=.7+.3*k*(2-k);c.save();c.translate(FW/2,930);c.scale(s,s);c.font='400 56px '+LF;const m=`Gol ${DE[party.t]} ${NAME[party.t]}!`,w=c.measureText(m).width+60;pill(-w/2,-36,w,84,'#0003');pill(-w/2,-42,w,84,COL[party.t]);c.fillStyle=INK[party.t];c.fillText(m,0,0);c.restore()}
-    c.font='400 44px '+LF;c.textAlign='center';c.lineWidth=10;c.strokeStyle='#17438f';c.strokeText('Peteleco FC',FW/2,1092);c.fillStyle='#fff';c.fillText('Peteleco FC',FW/2,1092);c.textAlign='left';c.textBaseline='alphabetic';
+    c.font='400 44px '+LF;c.textAlign='center';c.lineWidth=10;c.strokeStyle='#17438f';c.strokeText('House FC',FW/2,1092);c.fillStyle='#fff';c.fillText('House FC',FW/2,1092);c.textAlign='left';c.textBaseline='alphabetic';
   }
   // primeiro só conta os quadros, para saber o tamanho; depois desenha de verdade
   init();let frames=0;{const it=all();while(!on(()=>it.next().done))frames++}
@@ -439,7 +439,7 @@ function leaveCup(){const t=G,left=deadline-performance.now();show('<h2>Sair da 
 /* ---------- Treino: três jogadas em que sempre dá para marcar ---------- */
 const LESSON=[null,
   {put:{3:[W-430,H/2+30],8:[W-250,H/2+30]},only:[3],say:'Toque na Manteiga, puxe para trás e solte. Ela vai para o lado contrário, como na sinuca.',then:'Isso! Agora toque em Confirmar.',from:3},
-  {put:{0:[150,H/2],2:[W-560,H/2+140],8:[W-430,H/2-20]},only:[],inv:['ven'],say:'Agora um poder. Toque no ventilador, aqui embaixo.',then:'Ventilador apontado. Toque em Confirmar e veja a bola voar.'},
+  {put:{0:[150,H/2],2:[W-560,H/2+140],8:[W-430,H/2-20]},only:[],inv:['ven'],say:'Agora um poder: o Vento. Toque no ventilador, aqui embaixo.',then:'Ventilador apontado. Toque em Confirmar e veja a bola voar.'},
   {put:{0:[110,H/2],1:[W-520,H/2-150],2:[W-540,H/2+150],3:[W-400,H/2+10],8:[W-290,H/2],4:[W-90,H/2-130],7:[W-480,H/2+250]},only:[0,1,2,3],inv:['fer'],say:'Jogo de verdade: mire quantos bonecos quiser. Tudo se mexe junto, até o adversário.',then:'Quando estiver bom, toque em Confirmar.',from:3}];
 function tutorial(){
   const team=[['sal','tpa','gel','man'],['gel','tpa','sal','man']];
@@ -518,7 +518,7 @@ async function host(){
 function wait(c){
   waiting=true;Online.watch(0,onRoom);const link=`${location.origin}${location.pathname}?sala=${c}`;
   show(`<h2>Sala criada</h2><p>Mande este código para o seu amigo. A partida começa quando ele entrar.</p><p class="code">${c}</p><p id="ok2"></p>`,
-    [['Mandar convite',async()=>{try{if(navigator.share)await navigator.share({title:'Peteleco FC',text:`Bora jogar Peteleco FC? Código: ${c}`,url:link});else{await navigator.clipboard.writeText(link);$('ok2').textContent='Link copiado. É só colar na conversa.'}}catch{}}],
+    [['Mandar convite',async()=>{try{if(navigator.share)await navigator.share({title:'House FC',text:`Bora jogar House FC? Código: ${c}`,url:link});else{await navigator.clipboard.writeText(link);$('ok2').textContent='Link copiado. É só colar na conversa.'}}catch{}}],
      ['Cancelar',quit]],true);
 }
 async function guest(c){
@@ -623,7 +623,7 @@ function aimCamera(){
   }
   let s,ox,oy;
   if(!G){ // tela inicial: perto dos bonecos, deixando lugar para o título e os botões
-    const low=h<=480;const q=raw(W/2,HOME,0);s=Math.min(low?w*.52/400:Math.min(w,640)/430,h/(low?330:600))/q[2];ox=low?w*.27:w/2;oy=h*(low?.68:.56)-s*q[1];
+    const low=h<=480;const q=raw(W/2,HOME,0);s=Math.min(low?w*.52/400:Math.min(w,640)/430,h/(low?330:600))/q[2];ox=low?w*.27:w/2;oy=(low?h*.68:Math.min(h*.56,h-350))-s*q[1];
   }else{
     const pad=box.pad??document.querySelector('header').offsetHeight,H0=h-pad; // o placar fica por cima da cozinha
     let a=1e9,b=-1e9,c0=1e9,d0=-1e9;
@@ -777,7 +777,8 @@ function piece(o,i,plan,ball,v=-1){ // v: segundos de comemoração
   const dx=ball.x-x,dy=ball.y-y,n=Math.hypot(dx,dy)||1,ux=dx/n,uy=dy/n,e=Math.min(1.15,R/31),z=(outra&&pele.h[o.k]?pele.h[o.k]*q:h)+5*e;
   eyes([-10,10].map(k=>[x+(ux*7-uy*k)*e,y+(uy*7+ux*k)*e,z]),ball,e);
 }
-function icon(k,x,y,s){ // poderes: círculo com desenho, sempre de frente para a tela
+function icon(k,x,y,s){ // poderes: círculo com desenho, sempre de frente para a tela; o objeto muda com o cômodo
+  const pw=LAR[roomId()].pw?.[k];if(pw){c.save();c.translate(x,y);c.scale(s,s);c.lineCap=c.lineJoin='round';for(const [m,q] of [[1.08,'#14213d'],[.94,pw[1]]]){c.beginPath();c.arc(0,0,m,0,7);c.fillStyle=q;c.fill()}pw[2](c);c.restore();return}
   const dot=(a,b,r,f)=>{c.beginPath();c.arc(x+a*s,y+b*s,r*s,0,7);c.fillStyle=f;c.fill()};
   dot(0,0,1.08,'#14213d');dot(0,0,.94,{mel:'#ffe2a0',ven:'#2f86c9',fer:'#f7c7d6',ima:'#dfe6f2'}[k]);c.lineCap=c.lineJoin='round';
   if(k==='mel'){c.beginPath();c.moveTo(x,y-.68*s);c.bezierCurveTo(x+.2*s,y-.3*s,x+.5*s,y,x+.5*s,y+.22*s);c.arc(x,y+.22*s,.5*s,0,Math.PI);c.bezierCurveTo(x-.5*s,y,x-.2*s,y-.3*s,x,y-.68*s);c.fillStyle='#d97f00';c.fill();dot(-.18,.24,.12,'#ffe9b8')}
@@ -785,6 +786,7 @@ function icon(k,x,y,s){ // poderes: círculo com desenho, sempre de frente para 
   if(k==='fer'){c.strokeStyle='#b3204f';c.lineWidth=.2*s;for(const d of [-.36,.14]){c.beginPath();c.moveTo(x-.4*s,y+(d+.36)*s);c.lineTo(x,y+d*s);c.lineTo(x+.4*s,y+(d+.36)*s);c.stroke()}}
   if(k==='ima'){c.lineCap='butt';c.lineWidth=.3*s;c.strokeStyle='#d62f1c';c.beginPath();c.moveTo(x-.38*s,y-.2*s);c.lineTo(x-.38*s,y+.1*s);c.arc(x,y+.1*s,.38*s,Math.PI,0,true);c.lineTo(x+.38*s,y-.2*s);c.stroke();c.strokeStyle='#14213d';for(const d of [-.38,.38]){c.beginPath();c.moveTo(x+d*s,y-.5*s);c.lineTo(x+d*s,y-.2*s);c.stroke()}}
 }
+const objeto=k=>LAR[roomId()].pw?.[k][0]||{mel:'Mel',ven:'Ventilador',fer:'Fermento',ima:'Ímã'}[k]; // o que o poder é neste cômodo
 function pics(){ // retratos dos bonecos e ícones nos botões e na ajuda
   const c0=c,v0=view,g0=G,d=Math.min(devicePixelRatio||1,3);
   for(const n of document.querySelectorAll('canvas[data-k],canvas[data-p],canvas[data-c]')){
@@ -799,17 +801,18 @@ function pics(){ // retratos dos bonecos e ícones nos botões e na ajuda
   c=c0;view=v0;
 }
 function effects(list,now){ // no chão, antes dos bonecos
+  const pw=LAR[roomId()].pw,[mancha,luz]=pw?.mancha||['#e59a12d9','#ffe9b8'],sopro=pw?.sopro||'#2f86c9',onda=pw?.onda||'214,47,28';
   for(const f of list){
     const own=COL[Math.max(0,G.use.indexOf(f))];
-    if(f.k==='mel'){fill(ring(f.x,f.y,MEL).map(([a,b],i)=>{const m=1+.07*Math.sin(i*Math.PI*.3);return [f.x+(a-f.x)*m,f.y+(b-f.y)*m]}),'#e59a12d9');line(ring(f.x,f.y,MEL-3),own,6);fill(ring(f.x-26,f.y-24,11,14),'#ffe9b8')}
-    if(f.k==='ima'){const o=bodies[f.i];for(const u of [0,.33,.66]){const m=1-((now/1400+u)%1);line(ring(o.x,o.y,o.r+10+m*150),`rgba(214,47,28,${.55*(1-m)+.1})`,4)}}
+    if(f.k==='mel'){fill(ring(f.x,f.y,MEL).map(([a,b],i)=>{const m=1+.07*Math.sin(i*Math.PI*.3);return [f.x+(a-f.x)*m,f.y+(b-f.y)*m]}),mancha);line(ring(f.x,f.y,MEL-3),own,6);fill(ring(f.x-26,f.y-24,11,14),luz);fill(ring(f.x+30,f.y+18,7,12),luz)}
+    if(f.k==='ima'){const o=bodies[f.i];for(const u of [0,.33,.66]){const m=1-((now/1400+u)%1);line(ring(o.x,o.y,o.r+10+m*150),`rgba(${onda},${.6*(1-m)+.15})`,4)}}
     if(f.k==='fer'&&!anim)line(ring(bodies[f.i].x,bodies[f.i].y,bodies[f.i].r*1.4+6),'#b3204f',5);
     if(f.k==='ven'){
       const L=1500,at=(a,v)=>[f.x+f.dx*a-f.dy*v,f.y+f.dy*a+f.dx*v];
       if(!anim||anim.w.t<TV){
         c.save();path(rect(0,0,W,H));c.clip(); // o vento não passa da borda da mesa
-        fill([at(0,-VEN),at(L,-VEN),at(L,VEN),at(0,VEN)],'#2f86c93d');
-        for(let i=0;i<14;i++){const a=((i*.618+now/900*(anim&&anim.go?1.8:.6))%1)*L,v=((i+.5)/14*2-1)*VEN*.92;line([at(Math.max(0,a-80),v),at(a,v)],'#2f86c9',6,0,true)}
+        fill([at(0,-VEN),at(L,-VEN),at(L,VEN),at(0,VEN)],sopro+'3d');
+        for(let i=0;i<14;i++){const a=((i*.618+now/900*(anim&&anim.go?1.8:.6))%1)*L,v=((i+.5)/14*2-1)*VEN*.92;line([at(Math.max(0,a-80),v),at(a,v)],sopro,6,0,true)}
         for(let a=110;a<L;a+=190)line([at(a-26,-34),at(a,0),at(a-26,34)],'#ffffffd9',12,0,true);
         c.restore();
       }

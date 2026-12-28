@@ -1,4 +1,4 @@
-/* Peteleco FC: som. Tudo é gerado na hora, sem arquivos.
+/* House FC: som. Tudo é gerado na hora, sem arquivos.
    Um material só para todos: copo de vidro numa mesa de madeira.
    slide(v) arrasta, knock(f) bate, toast() brinda no gol. */
 const Som=(()=>{
