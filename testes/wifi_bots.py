@@ -1,7 +1,8 @@
 """Partidas pela mesma rede Wi-Fi entre dois celulares de mentira. A parte nativa (Lan.java) é trocada por uma rede simulada aqui."""
 import asyncio, json, itertools
 from playwright.async_api import async_playwright
-U='file:///home/claude/peteleco-fc/docs/index.html'
+from pathlib import Path
+U=(Path(__file__).resolve().parent.parent/'docs/index.html').as_uri()
 H="{const d=dropItem;window.dropItem=(g,r)=>{window.GG=g;return d(g,r)}};0"
 NATIVO = """const E={};window.CHEGA=(t,q)=>E[t]?.(q);const N=(f,q)=>window.NATIVO(JSON.stringify([f,q||{}])).then(r=>{r=JSON.parse(r);if(r.erro)throw Error(r.erro);return r});
 window.Capacitor={isNativePlatform:()=>true,Plugins:{App:{addListener(){},minimizeApp(){}},Casa:{corte:async()=>({l:0,r:0}),addListener(){},compartilharTexto:async()=>{}},Lan:{addListener:(t,f)=>{E[t]=f},...Object.fromEntries('enderecos abrir procurar chamar mandar desligar fechar'.split(' ').map(f=>[f,q=>N(f,q)]))}}};"""
