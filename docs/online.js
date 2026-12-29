@@ -10,7 +10,7 @@ const Online=(()=>{
   let db=null,uid='',code='',lado=0,stop=[],vez=0,vivo=false,atraso=0,vendo=false;
   const load=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(Error('rede'));document.head.append(s)});
   /* Chave do salão: false esconde as 40 mesas. Só ligue com o database.rules.json atual publicado no Firebase */
-  const ABERTO=false;
+  const ABERTO=true;
   const limit=(p,ms=12000)=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(Error('rede')),ms))]);
   async function connect(){
     vez++;if(db)return db.goOnline();
