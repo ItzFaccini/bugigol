@@ -1,14 +1,16 @@
 /* Bugigol online: salas e troca de jogadas pelo Firebase. Não sabe nada de tela nem de física.
    salas/CÓDIGO    quem está na sala, times, semente do sorteio e quem já confirmou cada rodada
    jogadas/CÓDIGO  as miras; o banco só mostra a do adversário depois que os dois confirmam
-   mesas/CÓDIGO    a fila das mesas abertas: quem espera (u), desde quando (em) e se já sentou alguém (cheia) */
+   mesas/NÚMERO    o salão, de 1 a 40: quem abriu (u), a sala da partida (c), desde quando (em), sinal de vida (b), time (s),
+                   vitórias seguidas (v), reservada para amigo (res), já tem dois (cheia) e o placar (j)
+   espera/PESSOA   a sala de espera, até 20: desde quando (em), sinal de vida (b), time (s) e se acabou de perder (p) */
 const Online=(()=>{
   const CFG={apiKey:'AIzaSyARob3xHE_TFcfqd-GMsLsV_lquNfOwYF4',authDomain:'peteleco-fc-d6dce.firebaseapp.com',databaseURL:'https://peteleco-fc-d6dce-default-rtdb.europe-west1.firebasedatabase.app',projectId:'peteleco-fc-d6dce',appId:'1:42145417422:web:d51fa7b63efa4d3f1aa89f'};
   const LETRAS='ABCDEFGHJKLMNPQRSTUVWXYZ'; // sem I e O, que confundem com 1 e 0
-  let db=null,uid='',code='',stop=[],vez=0,vivo=false,atraso=0;
+  let db=null,uid='',code='',lado=0,stop=[],vez=0,vivo=false,atraso=0,vendo=false;
   const load=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(Error('rede'));document.head.append(s)});
-  /* Chave das mesas abertas: false esconde a fila. As regras do banco foram publicadas em 29 de dezembro de 2026 */
-  const ABERTO=true;
+  /* Chave do salão: false esconde as 40 mesas. Só ligue com o database.rules.json atual publicado no Firebase */
+  const ABERTO=false;
   const limit=(p,ms=12000)=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(Error('rede')),ms))]);
   async function connect(){
     vez++;if(db)return db.goOnline();
@@ -22,16 +24,15 @@ const Online=(()=>{
   const read=async p=>(await limit(db.ref(p).once('value'))).val();
   const denied=e=>/permission/i.test(e.code+' '+e.message);
   // sem sala, solta a conexão: no plano grátis cabem 100 ao mesmo tempo
-  const solta=()=>{const n=vez;setTimeout(()=>{if(n===vez&&!code&&db)db.goOffline()},1500)};
+  const solta=()=>{const n=vez;setTimeout(()=>{if(n===vez&&!code&&!vendo&&!esperando&&db)db.goOffline()},1500)};
   const novo=(c,time,tempo,mais)=>({[`salas/${c}`]:{v:1,u0:uid,criada:firebase.database.ServerValue.TIMESTAMP,semente:Math.floor(Math.random()*1e9),tempo,time:{0:JSON.stringify(time)},...mais},[`jogadas/${c}`]:null});
-  async function create(time,tempo,mesa){
+  const sorteia=()=>Array.from({length:4},()=>LETRAS[Math.floor(Math.random()*LETRAS.length)]).join('');
+  async function create(time,tempo){
     await connect();
     for(let n=0;n<8;n++){
-      const c=Array.from({length:4},()=>LETRAS[Math.floor(Math.random()*LETRAS.length)]).join('');
-      try{
-        await limit(db.ref().update({...novo(c,time,tempo,mesa&&{mesa:true}),...(mesa?{[`mesas/${c}`]:{u:uid,em:firebase.database.ServerValue.TIMESTAMP}}:{})}));
-        code=c;return c;
-      }catch(e){if(!denied(e))throw e} // código em uso: sorteia outro
+      const c=sorteia();
+      try{await limit(db.ref().update(novo(c,time,tempo)));code=c;return c}
+      catch(e){if(!denied(e))throw e} // código em uso: sorteia outro
     }
     throw Error('rede');
   }
@@ -44,7 +45,7 @@ const Online=(()=>{
     code=c;return 1;
   }
   function watch(me,f){ // avisa a cada mudança na sala e marca presença
-    unwatch();const r=db.ref(`salas/${code}`),on=r.child(`on/${me}`),net=db.ref('.info/connected');
+    unwatch();lado=me;const r=db.ref(`salas/${code}`),on=r.child(`on/${me}`),net=db.ref('.info/connected');
     const a=r.on('value',s=>f(s.val()),()=>{}),b=net.on('value',s=>{if(s.val()){on.onDisconnect().remove();on.set(true).catch(()=>{})}});
     stop=[()=>r.off('value',a),()=>net.off('value',b)];
   }
@@ -54,28 +55,51 @@ const Online=(()=>{
   const showPower=(t,txt)=>db.ref(`salas/${code}/poder/${t}`).set(txt);
   const plan=async(key,t)=>JSON.parse(await read(`jogadas/${code}/${key}/${t}`));
   const rematch=(j,t)=>db.ref(`salas/${code}/rev/${j}/${t}`).set(true);
-  function leave(){const c=code,m=mesa;unwatch();code='';mesa=false;if(!db)return;solta();if(c)return db.ref().update({[`salas/${c}`]:null,[`jogadas/${c}`]:null,...(m?{[`mesas/${c}`]:null}:{})}).catch(()=>{})}
-  /* Mesas abertas: quem espera abre uma mesa e entra na lista; quem chega senta na mais antiga. Sentar é atômico: o banco só aceita um */
-  let mesa=false;
-  async function fila(){ // {livres: esperando, da mais antiga para a mais nova, sem a minha; cheias: quantas partidas agora; minha: desde quando espero}
-    await connect();return conta(await read('mesas'));
+  function leave(so){ // sai da sala; no salão, so diz que o adversário já foi embora e a mesa acaba comigo
+    const c=code,n=mesa,fim=so||!cheia,up={};unwatch();code='';mesa=0;cheia=false;if(!db)return;solta();
+    if(esperando){esperando=false;up[`espera/${uid}`]=null}
+    if(c&&n&&!fim){up[`salas/${c}/saiu/${lado}`]=true;up[`salas/${c}/on/${lado}`]=null}
+    else if(c){up[`salas/${c}`]=up[`jogadas/${c}`]=null;if(n)up[`mesas/${n}`]=null}
+    if(Object.keys(up).length)return db.ref().update(up).catch(()=>{});
   }
-  function conta(v){
-    const agora=Date.now()+atraso,l=Object.entries(v||{}).map(([c,q])=>({c,...q}));
-    return {livres:l.filter(q=>!q.cheia&&q.u!==uid&&agora-q.em<72e5).sort((a,b)=>a.em-b.em||(a.c<b.c?-1:1)),cheias:l.filter(q=>q.cheia&&agora-q.em<36e5).length,minha:l.find(q=>q.c===code)};
+  /* Salão: 40 mesas numeradas e uma sala de espera. A mesa guarda o código da sala da partida; quem ganha abre uma sala nova na mesma mesa.
+     Sentar é atômico: se dois tentarem, o banco só aceita um. Mesa ou pessoa sem sinal de vida há 3 minutos deixa de contar */
+  let mesa=0,cheia=false,esperando=false,cru=[null,null];const VIVA=180000,CALMA=15000,TS=()=>firebase.database.ServerValue.TIMESTAMP;
+  function lista(){
+    const agora=Date.now()+atraso,ok=q=>q&&agora-q.b<VIVA,mesas={};
+    for(const [n,q] of Object.entries(cru[0]||{}))if(ok(q))mesas[n]={...q,n:+n,minha:!!code&&q.c===code};
+    const espera=Object.entries(cru[1]||{}).filter(([,q])=>ok(q)).map(([u,q])=>({...q,eu:u===uid,u,calma:!!q.p&&agora-q.em<CALMA})).sort((a,b)=>a.em-b.em||(a.u<b.u?-1:1));
+    return {mesas,espera,outros:espera.filter(q=>!q.eu).length,
+      sozinhas:Object.values(mesas).filter(q=>!q.cheia&&!q.res&&q.u!==uid).sort((a,b)=>a.em-b.em||a.n-b.n)};
   }
-  async function espera(time){ // abre a própria mesa; se a conexão cair antes de alguém chegar, ela some sozinha
-    const c=await create(time,true,true);mesa=true;for(const p of ['salas/','mesas/'])db.ref(p+c).onDisconnect().remove();return c;
+  async function olhaSalao(f){
+    await connect();vendo=true;cru=await Promise.all([read('mesas'),read('espera')]);
+    const l=['mesas','espera'].map((p,i)=>{const r=db.ref(p),a=r.on('value',s=>{cru[i]=s.val();f()},()=>{});return ()=>r.off('value',a)});return ()=>{l.forEach(f=>f());vendo=false;solta()};
   }
-  async function senta(c,time){ // devolve false se outra pessoa chegou antes
-    const m=code;try{await limit(db.ref().update({[`salas/${c}/u1`]:uid,[`salas/${c}/time/1`]:JSON.stringify(time),[`mesas/${c}/cheia`]:true,...(m?{[`salas/${m}`]:null,[`jogadas/${m}`]:null,[`mesas/${m}`]:null}:{})}))}
+  const larguei=()=>({[`espera/${uid}`]:null,...(code?{[`salas/${code}`]:null,[`jogadas/${code}`]:null}:{}),...(mesa?{[`mesas/${mesa}`]:null}:{})}); // o que eu ocupava
+  const semQueda=()=>{db.ref(`espera/${uid}`).onDisconnect().cancel();if(code)db.ref(`salas/${code}`).onDisconnect().cancel();if(mesa)db.ref(`mesas/${mesa}`).onDisconnect().cancel()};
+  async function abre(n,time,o){ // senta sozinho na mesa n; se a conexão cair antes de alguém chegar, ela fica livre
+    await connect();const c=sorteia();
+    try{await limit(db.ref().update({...larguei(),...novo(c,time,true,{mesa:true}),[`mesas/${n}`]:{u:uid,c,em:TS(),b:TS(),s:time.skin||'',v:time.v||0,...(o?.res?{res:true}:{})}}))}
     catch(e){if(denied(e))return false;throw e}
-    unwatch();if(m)for(const p of ['salas/','mesas/'])db.ref(p+m).onDisconnect().cancel();code=c;mesa=true;return true;
+    semQueda();esperando=cheia=false;code=c;mesa=n;db.ref(`salas/${c}`).onDisconnect().remove();db.ref(`mesas/${n}`).onDisconnect().remove();return true;
   }
-  const comeca=me=>{ // chegou alguém: cair agora não apaga mais a sala
-    const s=db.ref(`salas/${code}`);s.onDisconnect().cancel();db.ref(`mesas/${code}`).onDisconnect().cancel();s.child(`on/${me}`).onDisconnect().remove();s.child(`on/${me}`).set(true).catch(()=>{})};
-  function olhaFila(f){const r=db.ref('mesas'),a=r.on('value',s=>f(conta(s.val())),()=>{});return ()=>r.off('value',a)}
-  function larga(me){ // o outro sumiu: deixa o aviso na sala e segue
-    const c=code;unwatch();code='';mesa=false;solta();return db.ref().update({[`salas/${c}/wo/${me}`]:true,[`mesas/${c}`]:null}).catch(()=>{})}
-  return {get aberto(){return ABERTO||!!window.TESTE_ONLINE},MESAS:40,fila,espera,senta,comeca,olhaFila,larga,get vivo(){return vivo},get code(){return code},voltaMesa:()=>mesa=true,create:(a,b)=>create(a,b),join,watch,unwatch,send,undo,showPower,plan,rematch,leave,room:c=>read(`salas/${c}`)};
+  async function senta(n,c,time){ // joga com quem está sozinho na mesa n; devolve false se outra pessoa chegou antes
+    try{await limit(db.ref().update({...larguei(),[`salas/${c}/u1`]:uid,[`salas/${c}/time/1`]:JSON.stringify(time),[`mesas/${n}/cheia`]:true}))}
+    catch(e){if(denied(e))return false;throw e}
+    semQueda();esperando=false;code=c;mesa=n;cheia=true;return true;
+  }
+  async function aguarda(time,perdi){ // entra na sala de espera, no fim da fila
+    await connect();const e=db.ref(`espera/${uid}`);
+    await limit(db.ref().update({...larguei(),[`espera/${uid}`]:{em:TS(),b:TS(),s:time.skin||'',...(perdi?{p:true}:{})}}));
+    semQueda();code='';mesa=0;cheia=false;esperando=true;e.onDisconnect().remove();
+  }
+  function comeca(){ // chegou alguém: cair agora não libera mais a mesa
+    cheia=true;semQueda();const o=db.ref(`salas/${code}/on/0`);o.onDisconnect().remove();o.set(true).catch(()=>{})}
+  const bate=()=>{const p=mesa?`mesas/${mesa}/b`:esperando?`espera/${uid}/b`:'';if(p&&vivo)db.ref(p).set(TS()).catch(()=>{})};
+  const placar=j=>{if(mesa)db.ref(`mesas/${mesa}/j`).set(j).catch(()=>{})};
+  const larga=()=>{unwatch();return db.ref(`salas/${code}/wo/${lado}`).set(true).catch(()=>{})}; // o outro sumiu; a mesa continua minha
+  const esquece=()=>{unwatch();code='';mesa=0;cheia=false;solta()};
+  async function voltaMesa(){cheia=true;if(mesa)return;const m=Object.entries(await read('mesas')||{}).find(([,q])=>q?.c===code);if(m)mesa=+m[0]}
+  return {get aberto(){return ABERTO||!!window.TESTE_ONLINE},MESAS:40,LUGARES:20,lista,olhaSalao,abre,senta,aguarda,comeca,bate,placar,larga,esquece,voltaMesa,get mesa(){return mesa},get vivo(){return vivo},get code(){return code},create,join,watch,unwatch,send,undo,showPower,plan,rematch,leave,room:c=>read(`salas/${c}`)};
 })();

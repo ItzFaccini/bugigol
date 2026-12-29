@@ -9,7 +9,7 @@ Futebol de mesa por turnos simultâneos, com objetos da cozinha. Cada time puxa 
 - `docs/comodos.js`: aparência dos oito cômodos da casa (bonecos, técnicos, bolas, campos e cenários).
 - `docs/som.js`: sons feitos na hora, sem arquivos de áudio.
 - `docs/video.js`: monta o vídeo dos gols para baixar (usa `docs/vendor/mp4-muxer.js`).
-- `docs/online.js`: salas por código, mesas abertas com fila e troca de jogadas pelo Firebase.
+- `docs/online.js`: salas por código, salão com 40 mesas e troca de jogadas pelo Firebase.
 - `docs/colecao.js`: desafios do campeonato e prêmios que eles liberam.
 - `docs/lan.js`: partida pela mesma rede Wi-Fi, só no app; tem as mesmas funções de `online.js`.
 - `docs/app.js`: ponte com o celular quando o jogo roda como app (galeria, compartilhar, botão voltar). No site não faz nada.
@@ -18,7 +18,7 @@ Futebol de mesa por turnos simultâneos, com objetos da cozinha. Cada time puxa 
 - `testes/equilibrio.js`: simula partidas para conferir se nada está forte demais.
 - `testes/seguranca.js`: tenta burlar as regras do banco.
 - `testes/colecao.js`: confere os desafios e os prêmios.
-- `testes/fila_bots.py`: mesas abertas com até 8 jogadores simulados, com quedas e abandonos.
+- `testes/salao_bots.py`: salão e sala de espera com até 8 jogadores simulados, com quedas e abandonos.
 - `testes/wifi_bots.py`: partidas pelo Wi-Fi numa rede de mentira, fechando o app no meio.
 - `testes/banco_simulado.js` e `testes/online_bots.py`: partidas online completas num banco de mentira.
 
@@ -42,6 +42,6 @@ O app de teste usa uma chave pública de propósito (`teste.keystore`). A chave 
 - [x] 4. Visual, sons e tutorial
 - [x] Extra: campeonato da casa, em pontos corridos e mata-mata, com 8 cômodos
 - [x] Extra: coleção com 21 prêmios
-- [x] Extra: mesas abertas com fila
+- [x] Extra: salão online com 40 mesas e sala de espera
 - [ ] 5. App Android e partida LAN
 - [ ] 6. Lançamento
