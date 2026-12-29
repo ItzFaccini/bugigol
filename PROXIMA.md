@@ -17,6 +17,7 @@
   - Decidido pelo dono em 29/12/2026: segue este desenho, e a reserva continua em 3 minutos, para o jogo começar logo.
   - Aproveitar o mesmo link na "Criar sala" (sugestão minha; ele não se opôs).
 - Aviso de gol (`#gol`, em tela baixa): aparece em cima do contador de rodadas e o esconde (print do dono, celular deitado, 29/12/2026). Descer para logo abaixo do contador, entre os dois técnicos, sem tapar os técnicos nem o campo. Testar com o nome mais comprido e em 891x412, 740x360 e 640x360.
+- Tela de time: arrastar as listas de Time, Campo e Bola com o dedo não funciona direito no celular (print do dono, 29/12/2026). Ele quer trocar por um menu seletor e vai mandar um desenho. ESPERAR o desenho antes de fazer. No mesmo print, "Nível do computador" fica escondido atrás dos botões.
 - (outros bugs e pedidos que o dono mandar)
 
 ## Ideias, esperando decisão do dono
