@@ -40,4 +40,24 @@ ok('marcar presença',as(cheia(),'beto').write('/salas/ABCD/on/1',true,undefined
 ok('marcar presença do outro',as(cheia(),'beto').write('/salas/ABCD/on/0',true,undefined,now),false);
 ok('jogador encerra a sala',as(cheia(),'beto').update('/',{'salas/ABCD':null,'jogadas/ABCD':null},now),true);
 ok('estranho apaga a sala',as(cheia(),'zeca').update('/',{'salas/ABCD':null},now),false);
+// mesas abertas, com fila
+const M=(cheia,m={})=>({salas:{ABCD:sala({mesa:true,...(cheia?{u1:'beto',time:{0:'{}',1:'{}'}}:{}),...m})},mesas:{ABCD:{u:'ana',em:now-1000,...(cheia?{cheia:true}:{})}}});
+const abre=(u,m={},e={})=>({...nova(u,{mesa:true,...m}),'mesas/ABCD':{u,em:now,...e}}),senta=u=>({'salas/ABCD/u1':u,'salas/ABCD/time/1':'{}','mesas/ABCD/cheia':true});
+ok('abrir mesa',as(null,'ana').update('/',abre('ana'),now),true);
+ok('abrir mesa em nome de outro',as(null,'zeca').update('/',abre('ana'),now),false);
+ok('abrir mesa já cheia',as(null,'ana').update('/',abre('ana',{},{cheia:true}),now),false);
+ok('mesa com hora falsa, para furar a fila',as(null,'ana').update('/',abre('ana',{},{em:5}),now),false);
+ok('mesa com lixo',as(null,'ana').update('/',abre('ana',{},{x:1}),now),false);
+ok('pôr sala particular de outro na lista',as({salas:{ABCD:sala()}},'zeca').write('/mesas/ABCD',{u:'zeca',em:now},undefined,now),false);
+ok('ver a fila',as(M(),'zeca').read('/mesas',now),true);ok('ver a fila sem entrar',as(M(),null).read('/mesas',now),false);
+ok('sentar na mesa livre',as(M(),'beto').update('/',senta('beto'),now),true);
+ok('sentar em mesa cheia',as(M(true),'zeca').update('/',senta('zeca'),now),false);
+ok('marcar cheia sem sentar',as(M(),'zeca').write('/mesas/ABCD/cheia',true,undefined,now),false);
+ok('sentar e fechar a própria mesa',as({salas:{...M().salas,WXYZ:sala({u0:'beto',mesa:true})},mesas:{...M().mesas,WXYZ:{u:'beto',em:now-500}}},'beto').update('/',{...senta('beto'),'salas/WXYZ':null,'jogadas/WXYZ':null,'mesas/WXYZ':null},now),true);
+ok('estranho apaga mesa',as(M(),'zeca').write('/mesas/ABCD',null,undefined,now),false);
+ok('apagar mesa esquecida',as({mesas:{ABCD:{u:'ana',em:now-dia}}},'zeca').write('/mesas/ABCD',null,undefined,now),true);
+ok('jogador encerra a mesa',as(M(true),'beto').update('/',{'salas/ABCD':null,'jogadas/ABCD':null,'mesas/ABCD':null},now),true);
+ok('avisar que o outro sumiu',as(M(true),'beto').update('/',{'salas/ABCD/wo/1':true,'mesas/ABCD':null},now),true);
+ok('avisar pelo outro',as(M(true),'beto').write('/salas/ABCD/wo/0',true,undefined,now),false);
+ok('estranho avisa',as(M(true),'zeca').write('/salas/ABCD/wo/1',true,undefined,now),false);
 console.log(ruim?ruim+' problema(s)':'tudo certo');process.exit(ruim?1:0);

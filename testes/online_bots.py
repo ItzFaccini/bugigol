@@ -8,7 +8,7 @@ async def main():
             async def nova(uid,url='http://localhost:8080/'):
                 ctx=await b.new_context(viewport={'width':800,'height':500});await ctx.add_init_script(f"window.TESTE_ONLINE={{port:5055,uid:'{uid}'}}")
                 pg=await ctx.new_page();pg.on('pageerror',lambda e:print(uid,'ERRO',e));await pg.goto(url,wait_until='domcontentloaded');await pg.wait_for_timeout(200);await pg.evaluate(H);return pg
-            A=await nova(f'a{n}');await A.click('text=Jogar online');await A.click('#c0');await A.click('#c0');await A.wait_for_selector('#card .code');c=await A.inner_text('#card .code')
+            A=await nova(f'a{n}');await A.click('text=Jogar online');await A.click('text=Criar sala');await A.click('#c0');await A.wait_for_selector('#card .code');c=await A.inner_text('#card .code')
             B=await nova(f'b{n}','http://localhost:8080/?sala='+c);await B.click('#c0');await B.click('#c0');await B.wait_for_timeout(800)
             tit=[];pod=0;recarga=0;voltas=0
             for t in range(1500):

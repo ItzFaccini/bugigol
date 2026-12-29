@@ -7,15 +7,25 @@
         ".read": "auth != null",
         ".write": "auth != null && ((!newData.exists() && (data.child('u0').val() === auth.uid || data.child('u1').val() === auth.uid)) || ((!data.exists() || data.child('criada').val() < now - 86400000) && newData.child('u0').val() === auth.uid && !newData.child('u1').exists()))",
         ".validate": "$c.matches(/^[A-Z]{4}$/) && newData.hasChildren(['v', 'u0', 'criada', 'semente', 'time'])",
-        "v": { ".validate": "newData.val() === 1" },
-        "u0": { ".validate": "newData.val() === auth.uid" },
+        "v": {
+          ".validate": "newData.val() === 1"
+        },
+        "u0": {
+          ".validate": "newData.val() === auth.uid"
+        },
         "u1": {
           ".write": "auth != null && !data.exists() && data.parent().child('u0').exists() && data.parent().child('u0').val() !== auth.uid && newData.val() === auth.uid",
           ".validate": "newData.isString()"
         },
-        "criada": { ".validate": "newData.val() === now" },
-        "semente": { ".validate": "newData.isNumber()" },
-        "tempo": { ".validate": "newData.isBoolean()" },
+        "criada": {
+          ".validate": "newData.val() === now"
+        },
+        "semente": {
+          ".validate": "newData.isNumber()"
+        },
+        "tempo": {
+          ".validate": "newData.isBoolean()"
+        },
         "time": {
           "$t": {
             ".write": "auth != null && !data.exists() && newData.parent().parent().child('u' + $t).val() === auth.uid",
@@ -50,7 +60,18 @@
             }
           }
         },
-        "$outro": { ".validate": false }
+        "mesa": {
+          ".validate": "newData.val() === true"
+        },
+        "wo": {
+          "$t": {
+            ".write": "auth != null && !data.exists() && data.parent().parent().child('u' + $t).val() === auth.uid",
+            ".validate": "newData.val() === true"
+          }
+        },
+        "$outro": {
+          ".validate": false
+        }
       }
     },
     "jogadas": {
@@ -62,6 +83,26 @@
             ".write": "auth != null && root.child('salas').child($c).child('u' + $t).val() === auth.uid && ((!data.exists() && newData.exists()) || (data.exists() && !newData.exists() && !(root.child('salas').child($c).child('pronto').child($r).child('0').exists() && root.child('salas').child($c).child('pronto').child($r).child('1').exists()) && !newData.parent().parent().parent().parent().child('salas').child($c).child('pronto').child($r).child($t).exists()))",
             ".validate": "$r.matches(/^[0-9]+_[0-9]+$/) && newData.isString() && newData.val().length < 1500"
           }
+        }
+      }
+    },
+    "mesas": {
+      ".read": "auth != null",
+      "$c": {
+        ".write": "auth != null && ((!newData.exists() && (data.child('u').val() === auth.uid || root.child('salas').child($c).child('u0').val() === auth.uid || root.child('salas').child($c).child('u1').val() === auth.uid || data.child('em').val() < now - 7200000)) || (!data.exists() && !newData.child('cheia').exists() && newData.child('u').val() === auth.uid && newData.parent().parent().child('salas').child($c).child('u0').val() === auth.uid && newData.parent().parent().child('salas').child($c).child('mesa').val() === true && !newData.parent().parent().child('salas').child($c).child('u1').exists()))",
+        ".validate": "$c.matches(/^[A-Z]{4}$/) && newData.hasChildren(['u', 'em'])",
+        "u": {
+          ".validate": "newData.val() === auth.uid"
+        },
+        "em": {
+          ".validate": "newData.val() === now"
+        },
+        "cheia": {
+          ".write": "auth != null && data.parent().exists() && !data.exists() && newData.parent().parent().parent().child('salas').child($c).child('u1').val() === auth.uid",
+          ".validate": "newData.val() === true"
+        },
+        "$outro": {
+          ".validate": false
         }
       }
     }
