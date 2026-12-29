@@ -8,10 +8,16 @@
 - Salão: botão Voltar sempre no alto, à esquerda; o voltar do Android também funciona com uma mesa escolhida. Falta rodar `testes/salao_bots.py` até o fim.
 
 ## A fazer
-- (bugs e pedidos que o dono mandar)
+- Salão, mesa reservada: hoje qualquer pessoa pode tocar em "Sou o amigo" e tomar o lugar. Pedido do dono: código para o amigo e convite por link, para garantir os 3 minutos.
+  - Ao reservar: mostrar um código curto e o botão "Convidar" (compartilhar o link; copiar, se não der).
+  - O link leva o amigo direto para a mesa. Quem tocar na mesa roxa sem o link precisa digitar o código.
+  - Conferir o código também nas regras do banco, não só na tela (hoje o código da sala fica visível em `mesas/`). Mudar regra do banco exige o ok do dono; depois, rodar `testes/seguranca.js` e `testes/salao_bots.py`.
+  - Link abrindo no app, para quem tem: exige `assetlinks.json` no site e ajuste no manifesto. Sem o app, abre no navegador.
+  - Quando os 3 minutos acabarem, a mesa abre para todos, como hoje.
+- (outros bugs e pedidos que o dono mandar)
 
 ## Ideias, esperando decisão do dono
 - Campeonato de pontos corridos com os 16 times (15 rodadas, 8 classificados).
 - Torneio com amigos no mesmo Wi-Fi.
 - Novos desafios da Coleção, pela planilha "Bugigol".
-- Botão de opinião, convite por link, reações rápidas, desafio do dia, inglês e espanhol.
+- Botão de opinião, reações rápidas, desafio do dia, inglês e espanhol.
