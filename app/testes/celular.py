@@ -152,7 +152,7 @@ confere('voltar sai do vídeo para os replays', 'Replays da partida' in p.js(CAR
 confere('sem erros no jogo', not p.js('ERROS.length'), str(p.js('ERROS.join(" | ")')))
 
 # online de verdade: cria uma sala e apaga
-p = abre(); p.toca('Jogar online'); time.sleep(.5); p.toca('Criar sala'); time.sleep(.5); p.toca('Pronto')
+p = abre(); p.toca('Jogar online'); time.sleep(.5); p.toca('Criar sala')
 confere('criar sala online', p.espera("!!document.querySelector('#card .code')", 40), p.js(CARTAO).replace('\n', ' ')[:160]); foto('10-sala')
 p.toca('Mandar convite'); time.sleep(3); foto('11-convite'); adb('shell', 'input', 'keyevent', '4'); time.sleep(1); p.toca('Cancelar'); time.sleep(2)
 
@@ -182,19 +182,23 @@ class Outro:
 
 
 TIME = json.dumps({'team': ['sal', 'tpa', 'gel', 'man'], 'form': 'equ', 'skin': ''})
+TIME60 = json.dumps({**json.loads(TIME), 'p': 1})  # p: conhece os 60 segundos de escolha
 RODADA = "document.getElementById('round').textContent"
 JOGA = "(()=>{const b=document.getElementById('ok');if(!b.hidden&&!b.disabled){b.click();return true}})()"
 p = abre(); versao = p.js("document.querySelector('script[src*=\"regras.js\"]').src.split('v=')[1]")
 print('endereços:', p.js("Capacitor.Plugins.Lan.enderecos().then(r=>r.l.join())"))
-p.toca('Mesmo Wi-Fi'); time.sleep(2); foto('13-wifi'); p.toca('Criar sala'); time.sleep(1); p.toca('Pronto')
+p.toca('Mesmo Wi-Fi'); time.sleep(2); foto('13-wifi'); p.toca('Criar sala')
 confere('criar sala no Wi-Fi', p.espera("!!document.querySelector('#card .code')", 15), p.js(CARTAO).replace('\n', ' ')); foto('14-sala-wifi')
 achou = p.js("Capacitor.Plugins.Lan.procurar({ms:1500}).then(r=>JSON.stringify(r.l))")
 confere('sala aparece na busca', bool(re.search(r'[A-Z]{12} 0', achou)), achou)
 adb('forward', 'tcp:47654', 'tcp:47653')
 try:
     o = Outro(socket.create_connection(('localhost', 47654), 10))
-    o.fala(op='entra', n=1, uid='COMPUTADOR', v=versao, time=TIME, id='')
+    o.fala(op='entra', n=1, uid='COMPUTADOR', v=versao, time=TIME60, id='')
     r = o.ate(lambda q: q.get('n') == 1); sala = o.ate(lambda q: 's' in q)['s']
+    confere('escolha antes do jogo', p.espera("!!document.getElementById('prazo')", 15)); time.sleep(1); foto('14b-escolha'); p.toca('Pronto')
+    s0 = o.ate(lambda q: (q.get('s') or {}).get('pronto', {}).get('0_0', {}).get('0'))
+    o.fala(op='joga', n=9, k='0_0', p={**json.loads(TIME), 'skin': 'qua1'}, m='p')
     confere('outro aparelho entra na sala', r.get('ok') == 1 and p.espera(RODADA + ".startsWith('Rodada 1')", 15), str(r)); time.sleep(1); foto('15-partida-wifi')
     p.espera(JOGA, 15); s0 = o.ate(lambda q: (q.get('s') or {}).get('pronto', {}).get('0_1', {}).get('0'))
     escondida = '0' not in s0['j'].get('0_1', {})
@@ -209,7 +213,7 @@ except Exception as e:
 
 # agora o app é quem entra
 srv = socket.create_server(('0.0.0.0', 47653)); srv.settimeout(25)
-p = abre(); p.toca('Mesmo Wi-Fi'); time.sleep(1); p.toca('Entrar com código'); time.sleep(1); p.js("document.getElementById('cod').value='" + codigo('10.0.2.2') + "'"); p.toca('Continuar'); time.sleep(1); p.toca('Pronto')
+p = abre(); p.toca('Mesmo Wi-Fi'); time.sleep(1); p.toca('Entrar com código'); time.sleep(1); p.js("document.getElementById('cod').value='" + codigo('10.0.2.2') + "'"); p.toca('Continuar')
 try:
     o = Outro(srv.accept()[0]); q = o.ate(lambda q: q.get('op') == 'entra')
     o.fala(n=q['n'], ok=1, id='ABCDEFGHJKLM')

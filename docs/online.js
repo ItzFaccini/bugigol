@@ -63,11 +63,12 @@ const Online=(()=>{
     if(Object.keys(up).length)return db.ref().update(up).catch(()=>{});
   }
   /* Salão: 40 mesas numeradas e uma sala de espera. A mesa guarda o código da sala da partida; quem ganha abre uma sala nova na mesma mesa.
-     Sentar é atômico: se dois tentarem, o banco só aceita um. Mesa ou pessoa sem sinal de vida há 3 minutos deixa de contar */
-  let mesa=0,cheia=false,esperando=false,cru=[null,null];const VIVA=180000,CALMA=15000,TS=()=>firebase.database.ServerValue.TIMESTAMP;
+     Sentar é atômico: se dois tentarem, o banco só aceita um. A reserva vale 3 minutos (RESERVA); depois a mesa fica aberta a todos.
+     Mesa ou pessoa sem sinal de vida há 3 minutos deixa de contar */
+  let mesa=0,cheia=false,esperando=false,cru=[null,null];const VIVA=180000,CALMA=15000,RESERVA=window.TESTE_ONLINE?.reserva||180000,TS=()=>firebase.database.ServerValue.TIMESTAMP;
   function lista(){
     const agora=Date.now()+atraso,ok=q=>q&&agora-q.b<VIVA,mesas={};
-    for(const [n,q] of Object.entries(cru[0]||{}))if(ok(q))mesas[n]={...q,n:+n,minha:!!code&&q.c===code};
+    for(const [n,q] of Object.entries(cru[0]||{}))if(ok(q)){const resta=q.res&&!q.cheia?Math.min(RESERVA,RESERVA-agora+q.em):0;mesas[n]={...q,n:+n,minha:!!code&&q.c===code,res:resta>0,resta}}
     const espera=Object.entries(cru[1]||{}).filter(([,q])=>ok(q)).map(([u,q])=>({...q,eu:u===uid,u,calma:!!q.p&&agora-q.em<CALMA})).sort((a,b)=>a.em-b.em||(a.u<b.u?-1:1));
     return {mesas,espera,outros:espera.filter(q=>!q.eu).length,
       sozinhas:Object.values(mesas).filter(q=>!q.cheia&&!q.res&&q.u!==uid).sort((a,b)=>a.em-b.em||a.n-b.n)};
@@ -101,5 +102,5 @@ const Online=(()=>{
   const larga=()=>{unwatch();return db.ref(`salas/${code}/wo/${lado}`).set(true).catch(()=>{})}; // o outro sumiu; a mesa continua minha
   const esquece=()=>{unwatch();code='';mesa=0;cheia=false;solta()};
   async function voltaMesa(){cheia=true;if(mesa)return;const m=Object.entries(await read('mesas')||{}).find(([,q])=>q?.c===code);if(m)mesa=+m[0]}
-  return {get aberto(){return ABERTO||!!window.TESTE_ONLINE},MESAS:40,LUGARES:20,lista,olhaSalao,abre,senta,aguarda,comeca,bate,placar,larga,esquece,voltaMesa,get mesa(){return mesa},get vivo(){return vivo},get code(){return code},create,join,watch,unwatch,send,undo,showPower,plan,rematch,leave,room:c=>read(`salas/${c}`)};
+  return {get aberto(){return ABERTO||!!window.TESTE_ONLINE},MESAS:40,LUGARES:20,RESERVA,lista,olhaSalao,abre,senta,aguarda,comeca,bate,placar,larga,esquece,voltaMesa,get mesa(){return mesa},get vivo(){return vivo},get code(){return code},create,join,watch,unwatch,send,undo,showPower,plan,rematch,leave,room:c=>read(`salas/${c}`)};
 })();

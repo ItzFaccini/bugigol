@@ -6,13 +6,14 @@ dump=lambda:json.loads(urllib.request.urlopen('http://localhost:8080/dump').read
 def mesas():
     m=dump().get('mesas') or {};return {int(k):v for k,v in (m.items() if isinstance(m,dict) else enumerate(m)) if v}
 espera=lambda:list((dump().get('espera') or {}).keys())
+PRONTO="""(()=>{const b=document.getElementById('c0');if(document.getElementById('prazo')&&b?.textContent.startsWith('Pronto'))b.click()})()""" # os 60 segundos de escolha antes da partida
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(executable_path='/usr/bin/google-chrome');erros=[]
         def ok(n,v,x=''):
             print('ok' if v else 'FALHOU',n,x if not v else '');v or erros.append(n)
-        async def nova(uid,col=None):
-            ctx=await b.new_context(viewport={'width':1000,'height':600});await ctx.add_init_script(f"window.TESTE_ONLINE={{port:5055,uid:'{uid}'}};{('localStorage.setItem(\"peteleco-colecao\",'+json.dumps(json.dumps(col))+')') if col else ''}")
+        async def nova(uid,col=None,reserva=0):
+            ctx=await b.new_context(viewport={'width':1000,'height':600});await ctx.add_init_script(f"window.TESTE_ONLINE={{port:5055,uid:'{uid}',reserva:{reserva}}};{('localStorage.setItem(\"peteleco-colecao\",'+json.dumps(json.dumps(col))+')') if col else ''}")
             pg=await ctx.new_page();pg.uid=uid;pg.on('pageerror',lambda e:(erros.append(str(e)),print(uid,'ERRO',e)));await pg.goto('http://localhost:8080/',wait_until='domcontentloaded');await pg.evaluate(H);return pg
         async def entra(pg):
             await pg.click('text=Jogar online');await pg.click('text=Ir para o salão');await pg.wait_for_selector('#recado')
@@ -28,7 +29,9 @@ async def main():
         async def mesa(pg,n,bt):
             await pg.click(f'[data-n="{n}"]');await pg.click(f'#acoes >> text={bt}')
         async def jogando(*l):
-            async def f():return all([await pg.evaluate("document.getElementById('over').hidden&&!!window.GG?.mesa&&!GG.fim") for pg in l])
+            async def f():
+                for pg in l:await pg.evaluate(PRONTO)
+                return all([await pg.evaluate("document.getElementById('over').hidden&&!!window.GG?.mesa&&!GG.fim") for pg in l])
             r=await ate(f);
             if not r:print('   ',[(pg.uid,(await rec(pg))[:90]) for pg in l])
             return r
@@ -48,7 +51,7 @@ async def main():
         for pg,c,q in ((A,'jar','sal'),(B,'gar','qua')):
             await entra(pg);await pg.click('#acoes >> text=Meu time');await pg.click(f'[data-levo=campo] [data-v={c}]');await pg.click(f'[data-levo=bola] [data-v={q}]');await pg.click('text=Pronto')
         # amigos: reservar a mesa 12
-        await mesa(A,12,'Reservar');ok('mesa 12 guardada',await diz(A,'Mesa 12, guardada'),await rec(A));ok('banco marca reservada',mesas()[12].get('res')==True)
+        await mesa(A,12,'Reservar');ok('mesa 12 guardada',await diz(A,'Mesa 12, guardada por'),await rec(A));ok('banco marca reservada',mesas()[12].get('res')==True)
         await entra(C);await C.click('#acoes >> text=Esperar minha vez');ok('C espera, sem roubar a mesa reservada',await diz(C,'Você é o próximo'),await rec(C));await C.wait_for_timeout(3000);ok('mesa 12 continua do amigo',not mesas()[12].get('cheia'))
         ok('B vê a reserva',await B.evaluate("document.querySelector('[data-n=\"12\"]').className")=='res');await mesa(B,12,'Sou o amigo');ok('amigos na mesma mesa',await juntos(A,B))
         await A.wait_for_timeout(600);print('  ',await A.inner_text('#tip'))
@@ -83,18 +86,27 @@ async def main():
         await B.context.close();await asyncio.sleep(1);ok('fechou: mesa livre',mesas()=={},mesas())
         for pg in (A,C,D):await pg.context.close()
         await asyncio.sleep(1);ok('salão vazio, sem salas esquecidas',not dump().get('mesas') and not dump().get('espera'),dump())
+        # reserva: sobrevive a uma queda rápida e acaba no tempo certo (aqui, 12 segundos)
+        R,E=await nova('r',None,12000),await nova('e',None,12000);await entra(R);await entra(E);await mesa(R,20,'Reservar');await diz(R,'guardada por')
+        await R.evaluate("firebase.database().goOffline()");ok('queda rápida: volta à mesa 20 com a reserva',await ate(lambda:_f(lambda:mesas().get(20,{}).get('res')==True and mesas()[20]['u']=='r'),8),mesas());ok('continua guardada',await diz(R,'guardada por',6),await rec(R))
+        await E.click('#acoes >> text=Esperar minha vez');await E.wait_for_timeout(2500);ok('durante a reserva, a espera não entra',not mesas()[20].get('cheia'));t0=time.time()
+        print('   contagem:',await E.evaluate("document.querySelector('[data-n=\"20\"] i')?.textContent"));ok('acabou a reserva: quem espera senta',await jogando(R,E) and await sala(R)==await sala(E),mesas());print('   em',round(time.time()-t0),'s')
+        for pg in (R,E):await pg.context.close()
+        await asyncio.sleep(1)
+        S=await nova('s',None,4000);await entra(S);await mesa(S,21,'Reservar');ok('sozinho: avisa que o tempo acabou',await diz(S,'O tempo da reserva acabou',12) and await S.evaluate("document.querySelector('[data-n=\"21\"]').className")=='esp eu',await rec(S));await S.context.close();await asyncio.sleep(1)
         # dois clicando na mesma mesa vazia, e dois na mesma pessoa
         L=[await nova(f'm{i}') for i in range(8)];[await entra(pg) for pg in L]
         for pg in L[:2]:await pg.click('[data-n="1"]')
-        await asyncio.gather(*[pg.evaluate("document.querySelector('#acoes button').click()") for pg in L[:2]]);await asyncio.sleep(1.5);t=[await rec(pg) for pg in L[:2]];ok('dois na mesma mesa vazia: só um senta',sum('Você está na mesa 1' in x for x in t)==1 and sum('chegou antes' in x for x in t)==1,t)
+        await asyncio.gather(*[pg.evaluate("document.querySelector('#acoes button').click()") for pg in L[:2]]);await asyncio.sleep(1.5);t=[await rec(pg) for pg in L[:2]];ok('dois na mesma mesa vazia: só um senta',sum('Você está na mesa 1.' in x for x in t)==1 and sum('chegou antes' in x for x in t)==1,t)
         for pg in L[:2]:
             if 'Você está' in await rec(pg):await pg.click('#acoes >> text=Levantar')
         await asyncio.sleep(1)
         # os 8 na espera ao mesmo tempo
-        await asyncio.gather(*[pg.evaluate("document.querySelector('#acoes button').click()") for pg in L]);ok('8 na espera viram 4 mesas',await ate(lambda:_f(lambda:len([1 for q in mesas().values() if q.get('cheia')])==4),25),mesas());ok('todos jogando',await jogando(*L))
+        await asyncio.gather(*[pg.evaluate("document.querySelector('#acoes button').click()") for pg in L]);ok('8 na espera viram 4 mesas',await ate(lambda:_f(lambda:len([1 for q in mesas().values() if q.get('cheia') and q['u'][0]=='m'])==4),25),mesas());ok('todos jogando',await jogando(*L))
         async def vai(i):
             for v in range(3):
                 for t in range(260):
+                    await L[i].evaluate(PRONTO)
                     if await L[i].evaluate("!!window.GG?.mesa&&!GG.fim&&!document.getElementById('ok').hidden&&document.getElementById('over').hidden"):
                         await L[i].evaluate("s=>{GG.score=s;GG.round=25;GG.aims=GG.aims.map(()=>null);document.getElementById('ok').click()}",[2,v%2]);break
                     await asyncio.sleep(.15)
