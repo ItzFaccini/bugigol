@@ -7,8 +7,8 @@ const Online=(()=>{
   const LETRAS='ABCDEFGHJKLMNPQRSTUVWXYZ'; // sem I e O, que confundem com 1 e 0
   let db=null,uid='',code='',stop=[],vez=0,vivo=false,atraso=0;
   const load=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(Error('rede'));document.head.append(s)});
-  /* As mesas abertas só aparecem depois que as regras novas estiverem no banco */
-  const ABERTO=false;
+  /* Chave das mesas abertas: false esconde a fila. As regras do banco foram publicadas em 29 de dezembro de 2026 */
+  const ABERTO=true;
   const limit=(p,ms=12000)=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(Error('rede')),ms))]);
   async function connect(){
     vez++;if(db)return db.goOnline();

@@ -42,6 +42,6 @@ O app de teste usa uma chave pública de propósito (`teste.keystore`). A chave 
 - [x] 4. Visual, sons e tutorial
 - [x] Extra: campeonato da casa, em pontos corridos e mata-mata, com 8 cômodos
 - [x] Extra: coleção com 21 prêmios
-- [ ] Extra: mesas abertas com fila (prontas; falta ligar em `online.js`, depois das regras novas do banco)
+- [x] Extra: mesas abertas com fila
 - [ ] 5. App Android e partida LAN
 - [ ] 6. Lançamento
