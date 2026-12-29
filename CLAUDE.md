@@ -51,3 +51,4 @@
 - "Ir para o salão" sempre abre antes a tela de time (`salao`), e no salão o time fica num botão amarelo em destaque no alto (`#meu`), a pedido do dono.
 - Listas que andam para o lado (`.roupa`) têm uma barrinha própria embaixo (`barrinhas`), a pedido do dono: no celular era difícil ver o resto. O botão Pronto fica sempre à vista.
 - Título da tela inicial: grande, e o último "o" é uma bola do jogo que troca a cada 4 segundos (`bolaTitulo`), a pedido do dono.
+- Antes de ligar passe, anúncio ou qualquer receita, nesta ordem: o dono abre atividade nas Finanças, muda a declaração no Play Console para comerciante (se estiver como não comerciante; conta pessoal de comerciante mostra endereço e telefone na loja), atualiza a política de privacidade e o formulário de segurança dos dados, e só então o código entra no ar. Lembre o dono disso.
