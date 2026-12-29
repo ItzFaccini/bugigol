@@ -26,6 +26,11 @@
 - (outros bugs e pedidos que o dono mandar)
 
 ## Ideias, esperando decisão do dono
+- Nome do jogador embaixo do placar de cada time (print do dono, 29/12/2026: logo abaixo de "Ketchup" à esquerda e de "Mostarda" à direita). Ele perguntou pelo nome da Play Store (Google Play Games).
+  - Google Play Games: só no app, exige configurar o serviço na Play Console e a pessoa ter perfil; no navegador não há.
+  - Sugestão minha: apelido do próprio jogo, montado com palavras prontas (sem texto livre: público 13+ e desconhecidos no salão). Funciona no app, no navegador e no Wi-Fi.
+  - Qualquer opção passa a enviar um nome ao adversário: atualizar `docs/privacidade.html` e o formulário de segurança dos dados ANTES de publicar. A regra "não mostra nomes" do salão muda junto.
+  - Não pode cobrir os técnicos. ESPERAR a escolha dele.
 - Campeonato de pontos corridos com os 16 times (15 rodadas, 8 classificados).
 - Torneio com amigos no mesmo Wi-Fi.
 - Novos desafios da Coleção, pela planilha "Bugigol".
