@@ -28,6 +28,7 @@
   - Site: apelido pronto, objeto + adjetivo ("Pipoca Veloz"), sem texto livre.
   - Sugestões minhas, a confirmar: quem está no app sem perfil do Play Games, ou não quis entrar, usa o apelido do site; na engrenagem, esconder o próprio nome e o nome do adversário; contra o computador, "Computador".
   - Exige: configurar os serviços do Play Games na Play Console (com o ok do dono), atualizar `docs/privacidade.html` e o formulário de segurança dos dados ANTES de publicar, mudar as regras do banco (ok do dono) e a nota "Não mostra nomes" no CLAUDE.md. Limitar o tamanho do nome e nunca tratá-lo como HTML.
+  - O dono quer isso na MESMA atualização dos consertos, não numa seguinte (29/12/2026).
   - Adjetivo concordando com o objeto (Pipoca Maluca, Pneu Maluco). Não pode cobrir os técnicos.
 - (outros bugs e pedidos que o dono mandar)
 
