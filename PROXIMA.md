@@ -16,6 +16,7 @@
   - Quando os 3 minutos acabarem, a mesa abre para todos, como hoje.
   - Decidido pelo dono em 29/12/2026: segue este desenho, e a reserva continua em 3 minutos, para o jogo começar logo.
   - Aproveitar o mesmo link na "Criar sala" (sugestão minha; ele não se opôs).
+- Aviso de gol (`#gol`, em tela baixa): aparece em cima do contador de rodadas e o esconde (print do dono, celular deitado, 29/12/2026). Descer para logo abaixo do contador, entre os dois técnicos, sem tapar os técnicos nem o campo. Testar com o nome mais comprido e em 891x412, 740x360 e 640x360.
 - (outros bugs e pedidos que o dono mandar)
 
 ## Ideias, esperando decisão do dono
