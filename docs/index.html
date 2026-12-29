@@ -136,7 +136,7 @@ body:not(.casa) #mute{display:none}main:has(#over:is(.solid,.dim):not([hidden]))
 <script src="som.js?v=2"></script>
 <script src="video.js?v=2"></script>
 <script src="comodos.js?v=16"></script>
-<script src="colecao.js?v=1"></script>
+<script src="colecao.js?v=2"></script>
 <script src="online.js?v=9"></script>
 <script src="lan.js?v=1"></script>
 <script>
@@ -269,8 +269,8 @@ const retrato=(s,k)=>k==='campo'?`<canvas data-f="${s}"></canvas>`:k==='bola'?`<
 const nomePremio=p=>{const [s,k]=p.split('-'),q=LAR[s];return k==='campo'?`Campo ${q.de} ${q.nome}`:k==='bola'?q.bolaNome:`${q.eq[0].nome} e ${q.eq[1].nome}`};
 function colecao(){
   const v=Colecao.vales,cartao=(s,k)=>{const tem=Colecao.tem(s,k),q=LAR[s],n=k==='campo'?'Campo':k==='bola'?q.bolaNome:`${q.eq[0].nome} e ${q.eq[1].nome}`;
-    return `<div class="premio${tem?' tem':''}">${retrato(s,k)}<span><b>${n}</b><small>${tem?'É seu!':Colecao.desafio(s,k)[0].toUpperCase()+Colecao.desafio(s,k).slice(1)+(k==='time'?` (${Colecao.vitorias(s)} de ${Colecao.VEZES})`:'')}</small></span>${tem?'':v?`<button data-t="${s}-${k}">Usar taça</button>`:CADEADO}</div>`};
-  show(`<h2>Coleção</h2><p><b>${Colecao.quantos} de ${Colecao.total} prêmios.</b> ${v?`Você tem ${v>1?v+' taças':'uma taça'} para trocar por ${v>1?'prêmios':'um prêmio'} à sua escolha.`:'Os desafios valem nos jogos do campeonato, e cada taça vale um prêmio à sua escolha.'} O que você ganhar aparece ao montar o time contra o computador ou em dois no mesmo aparelho.</p>
+    return `<div class="premio${tem?' tem':''}">${retrato(s,k)}<span><b>${n}</b><small>${Colecao.LIVRE?'Liberado':tem?'É seu!':Colecao.desafio(s,k)[0].toUpperCase()+Colecao.desafio(s,k).slice(1)+(k==='time'?` (${Colecao.vitorias(s)} de ${Colecao.VEZES})`:'')}</small></span>${tem?'':v?`<button data-t="${s}-${k}">Usar taça</button>`:CADEADO}</div>`};
+  show(`<h2>Coleção</h2><p>${Colecao.LIVRE?'<b>Tudo liberado durante os testes!</b> Escolha qualquer time, campo e bola ao montar a partida.':`<b>${Colecao.quantos} de ${Colecao.total} prêmios.</b> ${v?`Você tem ${v>1?v+' taças':'uma taça'} para trocar por ${v>1?'prêmios':'um prêmio'} à sua escolha.`:'Os desafios valem nos jogos do campeonato, e cada taça vale um prêmio à sua escolha.'} O que você ganhar aparece ao montar o time contra o computador ou em dois no mesmo aparelho.`}</p>
 <div class="colecao">${Colecao.SALAS.map(s=>`<section><h3>${LAR[s].nome}</h3>${Colecao.TIPOS.map(k=>cartao(s,k)).join('')}</section>`).join('')}</div>`,[['Jogar o campeonato',()=>cup()],['Voltar',menu]],true);
   $('card').classList.add('larga');pics();
   for(const b of $('card').querySelectorAll('[data-t]'))b.onclick=()=>{const [s,k]=b.dataset.t.split('-'),p=b.dataset.t;

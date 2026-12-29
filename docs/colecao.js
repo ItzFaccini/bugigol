@@ -2,6 +2,7 @@
    Prêmio: cômodo + tipo ("ban-campo"). Tipos: campo, bola e time (os dois times do cômodo, com bonecos e técnicos).
    A Cozinha é livre desde o começo. Só muda a aparência: ninguém fica mais forte por ter um prêmio. */
 const Colecao=(()=>{
+  const LIVRE=true; // fase de testes: tudo liberado e desafios escondidos. As vitórias continuam sendo guardadas. false volta ao normal
   const CHAVE='peteleco-colecao',TIPOS=['campo','bola','time'],SALAS=['ban','esc','qua','sal','lav','gar','jar'],VEZES=3;
   // m: a partida vencida contra o cômodo; o nosso lado é sempre o 0
   const FEITO={
@@ -22,14 +23,14 @@ const Colecao=(()=>{
   }
   const certo=p=>{const [s,t]=String(p).split('-');return SALAS.includes(s)&&TIPOS.includes(t)};
   const guarda=()=>{try{localStorage.setItem(CHAVE,JSON.stringify(C))}catch{}};
-  const tem=(s,t)=>s==='coz'||C.tem.includes(s+'-'+t);
-  const libera=(s,t)=>{if(!SALAS.includes(s)||tem(s,t))return [];C.tem.push(s+'-'+t);return [s+'-'+t]};
+  const ganhou=(s,t)=>s==='coz'||C.tem.includes(s+'-'+t),tem=(s,t)=>LIVRE||ganhou(s,t);
+  const libera=(s,t)=>{if(!SALAS.includes(s)||ganhou(s,t))return [];C.tem.push(s+'-'+t);return [s+'-'+t]};
   const conta=s=>{if(!SALAS.includes(s))return [];C.vit[s]=(C.vit[s]||0)+1;return [...libera(s,'campo'),...(C.vit[s]>=VEZES?libera(s,'time'):[])]};
-  function venceu(s,m){const o=conta(s);if(FEITO[s]?.ok(m))o.push(...libera(s,'bola'));guarda();return o} // devolve o que acabou de ser liberado
+  function venceu(s,m){const o=conta(s);if(FEITO[s]?.ok(m))o.push(...libera(s,'bola'));guarda();return LIVRE?[]:o} // devolve o que acabou de ser liberado
   const resta=()=>SALAS.length*TIPOS.length-C.tem.length;
   function taca(){if(C.vale<resta())C.vale++;guarda()} // campeão escolhe um prêmio
-  function troca(s,t){if(C.vale<1||!SALAS.includes(s)||tem(s,t))return false;C.vale--;libera(s,t);C.vale=Math.min(C.vale,resta());guarda();return true}
+  function troca(s,t){if(C.vale<1||!SALAS.includes(s)||ganhou(s,t))return false;C.vale--;libera(s,t);C.vale=Math.min(C.vale,resta());guarda();return true}
   const desafio=(s,t)=>t==='campo'?'vença um jogo contra este cômodo':t==='bola'?FEITO[s].txt:`vença ${VEZES} jogos contra este cômodo`;
-  return {TIPOS,SALAS,VEZES,abre,tem,venceu,taca,troca,desafio,total:SALAS.length*TIPOS.length,
-    get quantos(){return C.tem.length},get vales(){return C.vale},vitorias:s=>Math.min(VEZES,C.vit[s]||0)};
+  return {LIVRE,TIPOS,SALAS,VEZES,abre,tem,venceu,taca,troca,desafio,total:SALAS.length*TIPOS.length,
+    get quantos(){return C.tem.length},get vales(){return LIVRE?0:C.vale},vitorias:s=>Math.min(VEZES,C.vit[s]||0)};
 })();

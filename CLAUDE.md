@@ -52,3 +52,5 @@
 - Listas que andam para o lado (`.roupa`) têm uma barrinha própria embaixo (`barrinhas`), a pedido do dono: no celular era difícil ver o resto. O botão Pronto fica sempre à vista.
 - Título da tela inicial: grande, e o último "o" é uma bola do jogo que troca a cada 4 segundos (`bolaTitulo`), a pedido do dono.
 - Antes de ligar passe, anúncio ou qualquer receita, nesta ordem: o dono abre atividade nas Finanças, muda a declaração no Play Console para comerciante (em 29/12/2026 ele declarou não comerciante, com o jogo grátis e sem anúncios; conta pessoal de comerciante mostra endereço e telefone na loja), atualiza a política de privacidade e o formulário de segurança dos dados, e só então o código entra no ar. Lembre o dono disso.
+- Fase de testes, a pedido do dono: `LIVRE=true` em `docs/colecao.js` libera todos os times, campos e bolas e esconde os desafios. As vitórias continuam guardadas em silêncio. Antes do lançamento, pergunte ao dono, volte para `false`, aumente o `?v=` e refaça as imagens da loja que mostrarem cadeado ou não.
+- Idiomas: por enquanto só português. Inglês e espanhol ficaram para depois, combinado com o dono.
