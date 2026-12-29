@@ -92,6 +92,11 @@ body:not(.casa) #mute{display:none}main:has(#over:is(.solid,.dim):not([hidden]))
 #cod{width:100%;height:60px;font:400 34px/1 "Lilita One",Figtree,sans-serif;text-align:center;text-transform:uppercase;letter-spacing:.2em;border:2px solid #1f56b3;border-radius:12px;background:var(--panel);color:var(--ink)}.code{font:400 64px/1 "Lilita One",Figtree,sans-serif;letter-spacing:.12em;text-align:center;margin:0}.low .code{font-size:44px}
 .pw{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center}.pw canvas{width:46px;height:46px}#dica{min-height:3em}
 .low #card{width:min(720px,100%);padding:16px 20px;gap:10px}.low #card h1,.low #card h2{font-size:30px}.low #card .b{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.low #card .b button{padding:4px 8px}.low #dica{min-height:1.5em}.low #over{padding:8px 16px}.low #card{gap:8px;font-size:15px;line-height:1.35;padding:12px 18px}.low #card .seg button{min-height:40px;font-size:14px}.low label{min-height:36px}.low .team canvas{width:44px;height:44px}.low #card h2{font-size:26px!important}.low #card{gap:6px!important}.low legend{padding:0 0 2px}.low #over:not(.home){padding:4px 12px}.low #over:not(.home) #card{gap:4px!important;padding:8px 18px}.low #card .team button{padding:3px 2px 5px}
+.colecao{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}.colecao section{display:grid;gap:6px;align-content:start}.colecao h3{margin:0;font:400 22px/1.1 "Lilita One",Figtree,sans-serif}
+.premio{display:flex;align-items:center;gap:10px;min-height:62px;padding:5px 10px 5px 6px;border-radius:12px;background:light-dark(#e8effc,#294a86)}.premio>span:not(.dupla){flex:1;display:grid;line-height:1.25}.premio small{font-size:13px}.premio.tem{background:light-dark(#d9f7d2,#2c5a2b)}.premio canvas,.novos canvas{position:static;width:46px;height:46px;flex:none}.premio canvas[data-f],.novos canvas[data-f]{width:80px;height:50px;border-radius:8px}.premio canvas[data-b]{margin:0 17px}.dupla{display:flex;flex:none}.dupla canvas{width:40px!important;height:46px!important}
+.premio:not(.tem) canvas{filter:grayscale(1);opacity:.6}.cad{width:22px;flex:none;opacity:.6}#card .premio button{min-height:40px;padding:0 12px;font-size:14px;background:#ffc21a;color:#14213d}#card .roupa .nome,.low #card .roupa .nome{width:auto;padding:0 14px;font-size:15px}
+.novos{display:grid;gap:6px;justify-items:center;text-align:center;padding:10px;border-radius:14px;background:light-dark(#fff3cf,#5a4a12)}.novos>b{font:400 22px/1.1 "Lilita One",Figtree,sans-serif}.novos>div{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}.novos div span:not(.dupla){display:grid;justify-items:center;gap:2px}.novos small{font-weight:600}.vale{font-size:14px;line-height:1.3}
+@media(max-width:760px) and (max-height:480px){.home #card .b button:not(.main,.btut){font-size:14px;padding:4px!important}}.low .foto{align-self:start}
 #over.home{background:none;padding:14px 16px 18px;align-items:flex-end}
 /* Celular deitado: o desenho ocupa a tela toda e os botões ficam numa coluna à direita, ao alcance do polegar */
 .low header{padding-left:max(16px,var(--cl))!important;padding-right:max(10px,var(--cr))!important}.low #over{padding-left:max(16px,var(--cl))!important;padding-right:max(16px,var(--cr))!important}.casa #mute{right:max(10px,var(--cr))}
@@ -102,7 +107,7 @@ body:not(.casa) #mute{display:none}main:has(#over:is(.solid,.dim):not([hidden]))
 .low #card:has(#cod){width:min(560px,100%)}.curto #card:has(#cod) :is(h2,p){display:none}.curto #card:has(#cod){grid-template-columns:1fr auto;align-items:center}.curto #cod{height:48px;font-size:28px}
 .home #card{background:none;color:#fff;padding:0;width:min(420px,100%);margin:auto auto 0;gap:12px;min-height:100%;grid-template-rows:auto 1fr auto}
 .home #card h1{font-size:clamp(56px,17vw,92px);text-align:center;color:#fff;-webkit-text-stroke:10px #17438f;paint-order:stroke fill;line-height:.95;padding-top:6px}
-.home #card .b{grid-template-columns:1fr 1fr;align-self:end}.home #card .b button:last-child:nth-child(even){grid-column:1/-1}.low .home #card .b button:last-child:nth-child(even){grid-column:auto/span 2}.home #card .b .main{grid-column:1/-1;min-height:60px;font-size:20px}.home #card .b button:not(.main){background:#fff;color:#14213d;padding:6px 8px;line-height:1.2}
+.home #card .b{grid-template-columns:1fr 1fr;align-self:end}.home #card .b button:last-child:nth-child(even){grid-column:1/-1}.low .home #card .b button:last-child:nth-child(3n+2){grid-column:1/-1}.low .home #card .b button:last-child:nth-child(3n){grid-column:auto/span 2}.low .home #card .b button:last-child:nth-child(3n+1){grid-column:auto}.home #card .b .main{grid-column:1/-1;min-height:60px;font-size:20px}.home #card .b button:not(.main){background:#fff;color:#14213d;padding:6px 8px;line-height:1.2}
 .low .home#over{padding:10px 16px}.low .home #card{width:min(340px,46%);margin:0 0 0 auto;gap:8px;min-height:0;align-self:center;grid-template-rows:auto auto}.low .home #card h1{font-size:46px;-webkit-text-stroke-width:8px}.low .home #card{width:min(420px,49%)}.low .home #card .b{grid-template-columns:repeat(3,1fr);gap:8px}.low .home #card .b .main{min-height:48px;font-size:18px}
 </style>
 <main id="wrap"><canvas id="cv" aria-label="Campo de jogo: puxe uma peça para trás para mirar"></canvas>
@@ -117,6 +122,7 @@ body:not(.casa) #mute{display:none}main:has(#over:is(.solid,.dim):not([hidden]))
 <script src="som.js?v=2"></script>
 <script src="video.js?v=2"></script>
 <script src="comodos.js?v=6"></script>
+<script src="colecao.js?v=1"></script>
 <script src="online.js?v=5"></script>
 <script src="lan.js?v=1"></script>
 <script>
@@ -134,8 +140,8 @@ const roomId=()=>G?.room||'coz';
 let worn='';function dress(g=G){const k=g?.skin?g.skin.join():'';if(k===worn)return;worn=k;for(const t of [0,1]){wear(t,g?.skin?.[t]);const b=$('s'+t);b.style.background=COL[t];b.style.color=INK[t];b.nextElementSibling.textContent=NAME[t]}}
 let c=cv.getContext('2d');
 const LAR=COMODOS({get c(){return c},get view(){return view},get box(){return box},fill:(...a)=>fill(...a),line:(...a)=>line(...a),path:(...a)=>path(...a),rect:(...a)=>rect(...a),ring:(...a)=>ring(...a),prism:(...a)=>prism(...a),cyl:(...a)=>cyl(...a)});
-const SAVE='peteleco-times',S={team:[['sal','tpa','gel','man'],['sal','tpa','gel','man']],form:['equ','equ'],level:1,timed:true,mute:false,tut:false,skin:''};
-try{const o=JSON.parse(localStorage.getItem(SAVE));if(o&&o.team.every(t=>t.length===4&&t.every(k=>TYPES[k])&&okTeam(t))&&o.form.every(f=>FORMS[f])&&LEVEL[o.level])Object.assign(S,o)}catch{}
+const SAVE='peteleco-times',S={team:[['sal','tpa','gel','man'],['sal','tpa','gel','man']],form:['equ','equ'],level:1,timed:true,mute:false,tut:false,skin:'',vis:{eq:['',''],campo:'coz',bola:'coz'}};
+try{const o=JSON.parse(localStorage.getItem(SAVE));if(o&&o.team.every(t=>t.length===4&&t.every(k=>TYPES[k])&&okTeam(t))&&o.form.every(f=>FORMS[f])&&LEVEL[o.level])Object.assign(S,o,{vis:{...S.vis,...o.vis}})}catch{}
 const keep=()=>{try{localStorage.setItem(SAVE,JSON.stringify(S))}catch{}};
 let G=null,bodies=kickoff(S.team,S.form),anim=null,deadline=0,drag=null,sel=-1,pick=null,note='',view={s:1};
 const PACE=.8; // velocidade em que a jogada é mostrada; não muda a física
@@ -160,7 +166,7 @@ const onSeg=(id,f)=>{$(id).onclick=e=>{const b=e.target.closest('button');if(!b)
 function menu(){
   Rede.unwatch();R=null;waiting=false;const old=lastRoom();G=null;anim=null;party=null;parts=[];clearTimeout(auto);bodies=homeTeam();hud();
   const tut=[`<span class="tut"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 1 8.5 12 14l8-4v6h2V9z"/><path d="M5 12.6V16c0 1.7 3.1 3.2 7 3.2s7-1.5 7-3.2v-3.4L12 16z"/></svg><span><b>Tutorial</b><small>${S.tut?'Rever as 3 jogadas':'Aprenda a jogar em 3 jogadas'}</small></span></span>`,tutorial];
-  show('<h1>Bugigol</h1><span></span>',[...(old?[[`Voltar à sala ${old}`,()=>goBack(old)]]:[]),...(S.tut?[]:[tut]),['Jogar online',lobby],...(Lan.on?[['Mesmo Wi-Fi',perto]]:[]),['Campeonato',()=>cup()],['Contra o computador',()=>setup(0,true)],['Dois neste aparelho',()=>setup(0,false)],...(S.tut?[tut]:[]),['Bonecos e poderes',help]],true);
+  show('<h1>Bugigol</h1><span></span>',[...(old?[[`Voltar à sala ${old}`,()=>goBack(old)]]:[]),...(S.tut?[]:[tut]),['Jogar online',lobby],...(Lan.on?[['Mesmo <span style="white-space:nowrap">Wi-Fi</span>',perto]]:[]),['Campeonato',()=>cup()],['Contra o computador',()=>setup(0,true)],['Dois neste aparelho',()=>setup(0,false)],...(S.tut?[tut]:[]),['Coleção',()=>colecao()],['Bonecos e poderes',help]],true);
   $('over').className='home';$('card').querySelector('.tut').closest('button').classList.add('btut');fit();
 }
 // tela inicial: os quatro bonecos juntos, com os olhos seguindo o dedo ou o mouse
@@ -175,12 +181,12 @@ function help(){
 }
 const PLANO={equ:'Dois no meio e um na frente. Serve para tudo.',ret:'Dois logo na frente do gol, para fechar a defesa.',ata:'Dois atacantes abertos, e só um boneco entre eles e o gol.'};
 function setup(t,solo,go,back,copa){ // go: o que fazer com o time pronto, no online; copa: o time que joga o campeonato
-  if(S.skin&&!TIMES().includes(S.skin))S.skin='';const online=go&&!copa,veste=()=>copa||(online&&S.skin)||'coz'+t,nome=k=>casaDe(veste()).nomes?.[k]||TYPES[k].nome;
+  if(S.skin&&!TIMES().includes(S.skin))S.skin='';const online=go&&!copa,local=!go,veste=()=>copa||(online?S.skin||'coz'+t:meuTime(t)),nome=k=>casaDe(veste()).nomes?.[k]||TYPES[k].nome;
   const T=S.team[t],F=()=>FORMS[S.form[t]],opts=(solo?`<fieldset><legend>Nível do computador</legend>${seg('lv',[[0,'Fácil'],[1,'Médio'],[2,'Difícil']],S.level)}</fieldset>`:'')+(t?'':`<label><input type="checkbox" id="timed" ${S.timed?'checked':''}>Limite de tempo para mirar</label>`)+(phone()?'<p>A partida aparece deitada: vire o celular.</p>':'');
   show(`<h2 class="tec"><canvas id="cara" data-c="${t}" data-s="${veste()}"></canvas><span id="tit"></span></h2>
 <div class="campo"><canvas></canvas>${T.map((k,i)=>`<button id="m${i}"></button>`).join('')}</div>
 <fieldset><legend>Formação</legend>${seg('fm',Object.entries(FORMS).map(([k,f])=>[k,f.nome]),S.form[t])}</fieldset>
-<p id="dica" aria-live="polite"></p>${online?`<fieldset><legend>Seu time</legend><div class="roupa" id="roupa">${['',...TIMES()].map(id=>`<button data-v="${id}" aria-label="${id?eqDe(id).nome+', '+casaDe(id).nome:'Sortear'}" aria-pressed="${id===S.skin}">${id?`<canvas data-c="1" data-s="${id}"></canvas>`:'<b>?</b>'}</button>`).join('')}</div></fieldset>`:''}${opts}`,
+<p id="dica" aria-live="polite"></p>${online?`<fieldset><legend>Seu time</legend><div class="roupa" id="roupa">${['',...TIMES()].map(id=>`<button data-v="${id}" aria-label="${id?eqDe(id).nome+', '+casaDe(id).nome:'Sortear'}" aria-pressed="${id===S.skin}">${id?`<canvas data-c="1" data-s="${id}"></canvas>`:'<b>?</b>'}</button>`).join('')}</div></fieldset>`:''}${local?vitrine(t):''}${opts}`,
   [[go?'Pronto':solo||t?'Começar':'Escolher o outro time',()=>{keep();go?go():solo?begin(true):t?begin(false):setup(1,false)}],['Voltar',()=>back?back():t?setup(0,solo):menu()]],true);
   const cvs=document.querySelector('.campo canvas'),goal2=()=>kickoff([T,T],[S.form[t],S.form[t]]).slice(t*4,t*4+4);let now=goal2(),from=now,t0=-1e9;
   const paint=()=>T.forEach((k,i)=>{const b=$('m'+i),o=goal2()[i],[x,y]=MINI.pr(t,o.x,o.y);b.textContent=nome(k);b.setAttribute('aria-label',`${F().l[i]}: ${nome(k)}. Trocar`);b.style.left=x*100+'%';b.style.top=y*100+'%'});
@@ -189,9 +195,36 @@ function setup(t,solo,go,back,copa){ // go: o que fazer com o time pronto, no on
   T.forEach((_,i)=>$('m'+i).onclick=()=>{let n=KINDS.indexOf(T[i]);do{n=(n+1)%4;T[i]=KINDS[n]}while(!okTeam(T));paint();move(performance.now());tip(i);keep()});
   onSeg('fm',v=>{from=now;S.form[t]=v;t0=performance.now();paint();plano();requestAnimationFrame(move)});const titulo=()=>{const e=eqDe(veste());$('tit').textContent=online&&!S.skin?'Time sorteado':`Plano ${e.de} ${e.nome}`;$('cara').dataset.s=veste()};
   if(online)$('roupa').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;S.skin=b.dataset.v;keep();for(const q of $('roupa').children)q.setAttribute('aria-pressed',q===b);titulo();paint();pics();move(performance.now());$('dica').innerHTML=S.skin?`<b>${eqDe(S.skin).nome}</b>, do cômodo ${casaDe(S.skin).nome}. Muda só a aparência.`:'<b>Sorteio.</b> O time e o campo saem na hora, entre todos os cômodos.'};
+  if(local)ligaVitrine(t,()=>{titulo();paint();pics();move(performance.now())},x=>$('dica').innerHTML=x);
   titulo();paint();pics();plano();move(performance.now());
   if(solo)onSeg('lv',v=>S.level=+v);if(!t)$('timed').onchange=e=>{S.timed=e.target.checked;keep()};
 }
+/* O que já foi ganho: time, campo e bola. Só aparece para quem tem algum prêmio */
+const cenas=k=>['coz',...Colecao.SALAS].filter(s=>Colecao.tem(s,k));
+function vitrine(t){
+  const eq=cenas('time').flatMap(s=>[s+0,s+1]),fila=(k,l,cur,f,n)=>l.length<2?'':`<fieldset><legend>${n}</legend><div class="roupa" data-vis="${k}">${l.map(v=>`<button data-v="${v}" aria-pressed="${v===cur}" ${f(v)}</button>`).join('')}</div></fieldset>`;
+  if(!Colecao.quantos)return '';
+  return (eq.length>2?fila('eq',eq,meuTime(t),v=>`aria-label="${eqDe(v).nome}, ${casaDe(v).nome}"><canvas data-c="1" data-s="${v}"></canvas>`,'Time'):'')
+    +(t?'':fila('campo',cenas('campo'),meu('campo'),v=>`class="nome">${LAR[v].nome}`,'Campo')+fila('bola',cenas('bola'),meu('bola'),v=>`aria-label="${LAR[v].bolaNome}"><canvas data-b="${v}"></canvas>`,'Bola'));
+}
+function ligaVitrine(t,muda,diz){
+  for(const d of $('card').querySelectorAll('[data-vis]'))d.onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=d.dataset.vis,v=b.dataset.v;k==='eq'?S.vis.eq[t]=v:S.vis[k]=v;keep();
+    for(const q of d.children)q.setAttribute('aria-pressed',q===b);muda();diz(k==='eq'?`<b>${eqDe(v).nome}</b>, do cômodo ${casaDe(v).nome}. Muda só a aparência.`:k==='campo'?`<b>Campo: ${LAR[v].nome}.</b> Muda só a aparência.`:`<b>Bola: ${LAR[v].bolaNome}.</b> Rola igual às outras.`)};
+}
+/* Coleção: os prêmios de cada cômodo e o que falta fazer para ganhar */
+const CADEADO='<svg class="cad" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2.6"/><rect x="4.5" y="10" width="15" height="11" rx="2.5" fill="currentColor"/></svg>',PREMIO={campo:'Campo',bola:'Bola',time:'Times'};
+const retrato=(s,k)=>k==='campo'?`<canvas data-f="${s}"></canvas>`:k==='bola'?`<canvas data-b="${s}"></canvas>`:`<span class="dupla"><canvas data-c="1" data-s="${s}0"></canvas><canvas data-c="1" data-s="${s}1"></canvas></span>`;
+const nomePremio=p=>{const [s,k]=p.split('-'),q=LAR[s];return k==='campo'?`Campo ${q.de} ${q.nome}`:k==='bola'?q.bolaNome:`${q.eq[0].nome} e ${q.eq[1].nome}`};
+function colecao(){
+  const v=Colecao.vales,cartao=(s,k)=>{const tem=Colecao.tem(s,k),q=LAR[s],n=k==='campo'?'Campo':k==='bola'?q.bolaNome:`${q.eq[0].nome} e ${q.eq[1].nome}`;
+    return `<div class="premio${tem?' tem':''}">${retrato(s,k)}<span><b>${n}</b><small>${tem?'É seu!':Colecao.desafio(s,k)[0].toUpperCase()+Colecao.desafio(s,k).slice(1)+(k==='time'?` (${Colecao.vitorias(s)} de ${Colecao.VEZES})`:'')}</small></span>${tem?'':v?`<button data-t="${s}-${k}">Usar taça</button>`:CADEADO}</div>`};
+  show(`<h2>Coleção</h2><p><b>${Colecao.quantos} de ${Colecao.total} prêmios.</b> ${v?`Você tem ${v>1?v+' taças':'uma taça'} para trocar por ${v>1?'prêmios':'um prêmio'} à sua escolha.`:'Os desafios valem nos jogos do campeonato, e cada taça vale um prêmio à sua escolha.'} O que você ganhar aparece ao montar o time contra o computador ou em dois no mesmo aparelho.</p>
+<div class="colecao">${Colecao.SALAS.map(s=>`<section><h3>${LAR[s].nome}</h3>${Colecao.TIPOS.map(k=>cartao(s,k)).join('')}</section>`).join('')}</div>`,[['Jogar o campeonato',()=>cup()],['Voltar',menu]],true);
+  $('card').classList.add('larga');pics();
+  for(const b of $('card').querySelectorAll('[data-t]'))b.onclick=()=>{const [s,k]=b.dataset.t.split('-'),p=b.dataset.t;
+    show(`<h2>Trocar uma taça?</h2><p>Você leva: <b>${nomePremio(p)}</b>.</p>`,[['Trocar',()=>{Colecao.troca(s,k);Som.toast();colecao()}],['Voltar',()=>colecao()]],true)};
+}
+const novos=l=>l.length?`<div class="novos"><b>${l.length>1?'Novos na sua coleção!':'Novo na sua coleção!'}</b><div>${l.map(p=>`<span>${retrato(...p.split('-'))}<small>${nomePremio(p)}</small></span>`).join('')}</div></div>`:'';
 /* Campinho da tela de time: a metade do time, com os bonecos onde vão começar */
 const MINI=(()=>{const w=850,S=.62,K=.78,top=62,h=(H*S+top+26),x0=t=>t?W-w+62:-62;return {w,h,S,K,x0,top,pr:(t,x,y)=>[(x-x0(t))/w,(y*S+top)/h]}})();
 function mini(cvs,t,B,id){
@@ -222,8 +255,11 @@ function hud(){
 }
 function begin(solo){
   const team=S.team.map(t=>[...t]),form=[...S.form];if(solo){team[1]=randomTeam();form[1]=Object.keys(FORMS)[Math.floor(Math.random()*3)]}
-  G={v:5,solo,level:S.level,timed:S.timed,team,form,score:[0,0],round:1,turn:0,phase:'',b:kickoff(team,form),items:[],inv:[[],[]],aims:blank(),use:[null,null]};openRound();
+  G={v:5,solo,level:S.level,timed:S.timed,team,form,score:[0,0],round:1,turn:0,phase:'',b:kickoff(team,form),items:[],inv:[[],[]],aims:blank(),use:[null,null],...visual(solo)};openRound();
 }
+/* Aparência fora do campeonato e do online: só o que está na coleção. O computador joga com o outro time do mesmo cômodo */
+const meuTime=t=>{const q=S.vis.eq[t];return TIMES().includes(q)&&Colecao.tem(q.slice(0,3),'time')?q:'coz'+t},meu=(k)=>LAR[S.vis[k]]&&Colecao.tem(S.vis[k],k)?S.vis[k]:'coz';
+const irmao=q=>q.slice(0,3)+(1-q[3]),visual=solo=>({skin:duelo(meuTime(0),solo?irmao(meuTime(0)):meuTime(1)),room:meu('campo'),bola:meu('bola')});
 function deal(){dropItem(G,G.net?seeded(G.seed+G.round*7919):undefined);bodies=copy(G.b);G.aims=blank();G.use=[null,null];note='';shown='';shownAt=0}
 function openRound(){
   upright=false;  deal();if(G.net){G.first=G.net.me;return plan(G.net.me)}
@@ -332,7 +368,7 @@ function replays(){ // todas as rodadas; as marcadas viram um vídeo só
    Cada rodada (t: quem marcou, ou -1) guarda como começou e as jogadas; a cena refaz tudo, vista de trás de quem ataca, em pé (9:16).
    O topo e o rodapé ficam sem nada importante: é onde os stories põem os botões. */
 const FPS=30,FW=720,FH=1280;let job=0,film='';
-function keepRound(g){if(!G.tut)(G.plays=G.plays||[]).push(JSON.parse(JSON.stringify({t:g,team:G.team,form:G.form,round:G.round,score:G.score,b:G.b,items:G.items,inv:G.inv,aims:G.aims,use:G.use,skin:G.skin,room:G.room})))}
+function keepRound(g){if(!G.tut)(G.plays=G.plays||[]).push(JSON.parse(JSON.stringify({t:g,team:G.team,form:G.form,round:G.round,score:G.score,b:G.b,items:G.items,inv:G.inv,aims:G.aims,use:G.use,skin:G.skin,room:G.room,bola:G.bola})))}
 async function shoot(L){
   const name=L.length>1?'melhores-momentos':'rodada-'+(G.plays.indexOf(L[0])+1),longo=L.reduce((a,q)=>a+dura(q),0)>60; // vídeo longo sai em 720 por 1280, para não pesar
   if(!Video.ok())return show('<h2>Vídeo não disponível</h2><p>Este navegador não consegue montar vídeos. Abra o jogo no Chrome atualizado.</p>',[['Voltar',replays]],true);
@@ -367,7 +403,7 @@ function scene(L,fps,d,can,live){ // step(i) anda um quadro, render() desenha; c
     snd.slide(0);
   }
   function* all(){for(const q of L)yield* play(q)}
-  const init=()=>{F=[can.getContext('2d'),{w:FW,h:FH,d,att:0},view,back,[],null,null,[],{round:1,room:L[0].room},null,null,log];on(()=>{aimCamera();const f=c,v=view;c=back.getContext('2d');c.setTransform(d,0,0,d,0,0);c.lineCap=c.lineJoin='round';view=v.room;kitchen();view=v;c=f})};
+  const init=()=>{F=[can.getContext('2d'),{w:FW,h:FH,d,att:0},view,back,[],null,null,[],{round:1,room:L[0].room,bola:L[0].bola},null,null,log];on(()=>{aimCamera();const f=c,v=view;c=back.getContext('2d');c.setTransform(d,0,0,d,0,0);c.lineCap=c.lineJoin='round';view=v.room;kitchen();view=v;c=f})};
   const pill=(x,y,w,h,col,q=16)=>{c.beginPath();c.roundRect(x,y,w,h,q);c.fillStyle=col;c.fill()},LF='"Lilita One",Figtree,sans-serif';
   function board(sc){
     c.setTransform(d,0,0,d,0,0);c.textBaseline='middle';const y=168;
@@ -391,6 +427,7 @@ function scene(L,fps,d,can,live){ // step(i) anda um quadro, render() desenha; c
    K.eu é o nosso time; K.ids, os oito; K.liga[r], os jogos da rodada [casa, fora, gols, gols]; K.mata, semifinais e final. */
 const COPA='peteleco-copa';
 let K=null,TACAS=0;try{const o=JSON.parse(localStorage.getItem(COPA));TACAS=o?.tacas||0;if(o&&o.v===2&&o.ids.length===8&&o.ids.every(i=>TIMES().includes(i)))K=o}catch{}
+Colecao.abre(K);
 const saveCup=()=>{try{localStorage.setItem(COPA,JSON.stringify(K))}catch{}};
 const mix=a=>{a=[...a];for(let i=a.length;i-->1;){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const RODIZIO=(()=>{const q=[0,1,2,3,4,5,6,7],o=[];for(let r=0;r<7;r++){o.push([0,1,2,3].map(i=>[q[i],q[7-i]]));q.splice(1,0,q.pop())}return o})(); // todos contra todos em 7 rodadas
@@ -443,10 +480,11 @@ function cupMatch(){
   const team=[[...S.team[0]],randomTeam()],form=[S.form[0],Object.keys(FORMS)[Math.floor(Math.random()*3)]];
   return {v:5,cup:true,liga:!fase(),solo:true,skin:duelo(K.eu,foe()),room:K.campo,level:nivel(),timed:S.timed,team,form,score:[0,0],round:1,turn:0,phase:'',b:kickoff(team,form),items:[],inv:[[],[]],aims:blank(),use:[null,null]};
 }
+const emJogo=s=>{const l=Colecao.TIPOS.filter(k=>!Colecao.tem(s,k));return l.length?`<p class="vale"><b>Vale prêmio:</b> ${l.map(k=>k==='campo'?'vença e leve o campo':k==='bola'?`${FALTA(s)} e leve a bola`:`${Colecao.vitorias(s)} de ${Colecao.VEZES} vitórias para levar os times`).join('; ')}.</p>`:''},FALTA=s=>Colecao.desafio(s,'bola');
 function cupCard(){ // apresenta o adversário, com uma foto do campo sorteado
   const m=cupMatch(),id=m.skin[1],q=casaDe(id),casa=LAR[K.campo];
   show(`<h2>${titulo(fase())}</h2><div class="foto"><canvas></canvas><b>${eqDe(K.eu).nome} x ${eqDe(id).nome}</b></div>
-<div class="info"><p><b>Campo sorteado: ${casa.nome}.</b> Bola: ${casa.bolaNome}. Computador: ${NIVEL[m.level]}.</p><div class="elenco">${KINDS.map(k=>`<div><canvas data-k="${k}" data-t="1" data-s="${id}"></canvas><b>${q.nomes[k]}</b><small>joga como ${k==='sal'||k==='gel'?'o':'a'} ${TYPES[k].nome}</small></div>`).join('')}</div></div>`,
+<div class="info"><p><b>Campo sorteado: ${casa.nome}.</b> Bola: ${casa.bolaNome}. Computador: ${NIVEL[m.level]}.</p>${emJogo(id.slice(0,3))}<div class="elenco">${KINDS.map(k=>`<div><canvas data-k="${k}" data-t="1" data-s="${id}"></canvas><b>${q.nomes[k]}</b><small>joga como ${k==='sal'||k==='gel'?'o':'a'} ${TYPES[k].nome}</small></div>`).join('')}</div></div>`,
     [['Jogar',()=>{G=m;openRound()}],['Voltar',()=>cup()]],true);$('card').classList.add('larga');
   pics();snapshot(document.querySelector('.foto canvas'),m);
 }
@@ -461,10 +499,11 @@ function cupEnd(){
     G.done=true;delete K.jogo;G.fase=fase();playRound([a,b]);
     if(!G.fase){if(fase()&&!foe())K.fim='fora'}else if(!won)K.fim='perdeu';else if(fase()===3){K.fim='ganhou';TACAS=++K.tacas}
     if(K.fim)while(fase()<3)playRound();else sorteio();saveCup();
+    G.novos=won?Colecao.venceu(G.skin[1].slice(0,3),G):[];if(K.fim==='ganhou')Colecao.taca();
   }
-  const f=G.fase,pos=tabela().findIndex(q=>q.id===K.eu)+1,camp=f===2&&won,bt=[[camp?'Levantar a taça':'Continuar',()=>cup()]];if(G.plays?.length)bt.push(['Ver replays',replays]);
+  const vale=K.fim==='ganhou'&&Colecao.vales>0;const f=G.fase,pos=tabela().findIndex(q=>q.id===K.eu)+1,camp=f===2&&won,bt=[[camp?'Levantar a taça':'Continuar',()=>cup()]];if(vale)bt.push(['Trocar a taça por um prêmio',colecao]);if(G.plays?.length)bt.push(['Ver replays',replays]);
   const txt=f===0?`${won?'Mais 3 pontos':a===b?'Mais 1 ponto':'Nenhum ponto'}. ${art} ${eu.nome} ${K.liga.length<7?'está':'terminou'} em ${pos}º${K.liga.length<7?'':pos<5?' e vai à semifinal!':' e ficou fora da semifinal'}`:camp?`${art} ${eu.nome} é o time campeão da casa`:won?`${art} ${eu.nome} está na final!`:`${DE[1]==='da'?'A':'O'} ${NAME[1]} ${f===2?'levou a taça':'vai à final'}`;
-  show(`<h2 class="copa">${camp?TACA:''}${camp?'Campeão!':won?'Você venceu!':a===b?'Empate!':f?'Fim da linha':'Você perdeu'}</h2><p>Placar final: ${a} a ${b}. ${txt}${/!$/.test(txt)?'':'.'}</p>`,bt);
+  show(`<h2 class="copa">${camp?TACA:''}${camp?'Campeão!':won?'Você venceu!':a===b?'Empate!':f?'Fim da linha':'Você perdeu'}</h2><p>Placar final: ${a} a ${b}. ${txt}${/!$/.test(txt)?'':'.'}</p>${novos(G.novos||[])}`,bt);if(G.novos?.length)pics();
 }
 /* A partida do campeonato fica guardada em K.jogo a cada rodada, e a jogada vale assim que é confirmada (vai).
    Sair, fechar o app ou ficar sem bateria não apaga o placar: a pessoa volta para a mesma rodada. */
@@ -528,7 +567,7 @@ const lesson={
     if(g!==0){G.miss=(G.miss||0)+1;lesson.start(G.tut);$('tip').textContent=G.tut===2?'Quase! Ponha o ventilador atrás da bola e aponte para o gol da direita.':'Quase! Mire na bola, na direção do gol da direita.';return}
     G.miss=0;if(G.tut<3)return lesson.start(G.tut+1);
     S.tut=true;keep();G=null;bodies=homeTeam();hud();fit();
-    show('<h2>Você já sabe jogar!</h2><p>Mire, use os poderes e ganhe quem fizer 3 gols primeiro ou estiver na frente depois de 20 rodadas.</p>',[['Jogar online',lobby],...(Lan.on?[['Mesmo Wi-Fi',perto]]:[]),['Campeonato',()=>cup()],['Contra o computador',()=>setup(0,true)],['Voltar ao início',menu]],true);
+    show('<h2>Você já sabe jogar!</h2><p>Mire, use os poderes e ganhe quem fizer 3 gols primeiro ou estiver na frente depois de 20 rodadas.</p>',[['Jogar online',lobby],...(Lan.on?[['Mesmo <span style="white-space:nowrap">Wi-Fi</span>',perto]]:[]),['Campeonato',()=>cup()],['Contra o computador',()=>setup(0,true)],['Voltar ao início',menu]],true);
   }
 };
 function coach(){ // balão com a instrução do momento
@@ -863,12 +902,19 @@ function icon(k,x,y,s){ // poderes: círculo com desenho, sempre de frente para 
   if(k==='ima'){c.lineCap='butt';c.lineWidth=.3*s;c.strokeStyle='#d62f1c';c.beginPath();c.moveTo(x-.38*s,y-.2*s);c.lineTo(x-.38*s,y+.1*s);c.arc(x,y+.1*s,.38*s,Math.PI,0,true);c.lineTo(x+.38*s,y-.2*s);c.stroke();c.strokeStyle='#14213d';for(const d of [-.38,.38]){c.beginPath();c.moveTo(x+d*s,y-.5*s);c.lineTo(x+d*s,y-.2*s);c.stroke()}}
 }
 const objeto=k=>LAR[roomId()].pw?.[k][0]||{mel:'Mel',ven:'Ventilador',fer:'Fermento',ima:'Ímã'}[k]; // o que o poder é neste cômodo
+const FOTOS={};
+function fotoCampo(n){ // miniatura do campo de um cômodo; desenhada uma vez e guardada
+  const s=n.dataset.f,k=s+n.clientWidth;if(!n.clientWidth)return;if(!FOTOS[k]){snapshot(n,{room:s,skin:['coz0','coz1'],round:1,team:S.team,form:S.form,b:kickoff(S.team,S.form),items:[],inv:[[],[]],aims:blank(),use:[null,null],score:[0,0],turn:0});const q=FOTOS[k]=document.createElement('canvas');q.width=n.width;q.height=n.height;q.getContext('2d').drawImage(n,0,0);return}
+  const q=FOTOS[k];n.width=q.width;n.height=q.height;n.getContext('2d').drawImage(q,0,0);
+}
 function pics(){ // retratos dos bonecos e ícones nos botões e na ajuda
   const c0=c,v0=view,g0=G,d=Math.min(devicePixelRatio||1,3);
-  for(const n of document.querySelectorAll('canvas[data-k],canvas[data-p],canvas[data-c]')){
+  for(const n of document.querySelectorAll('canvas[data-k],canvas[data-p],canvas[data-c],canvas[data-b],canvas[data-f]')){
+    if(n.dataset.f){fotoCampo(n);continue}
     const w=n.clientWidth||46,casa=n.dataset.s,old=[NAME,DE,COL,SIDE,EDGE,INK,LITE].map(a=>a[1]);if(casa)wear(1,casa);
    n.width=n.height=w*d;c=n.getContext('2d');c.scale(d,d);c.lineCap=c.lineJoin='round';
     if(n.dataset.c){view={s:w/165,S:.35,K:.94,pr:(x,y,z=0)=>[w/2+x*w/165,w*.93+(y*.35-z*.94)*w/165,w/165]};bottle(casa?1:+n.dataset.c,0,0,0,{x:n.dataset.c==='1'?-400:400,y:300},0,0,casa)}
+    else if(n.dataset.b){const k=w/58;view={s:k,S:.8,K:.6,pr:(x,y,z=0)=>[w/2+x*k,w/2+y*k,k]};G={bola:n.dataset.b};try{drawBall({x:0,y:0,r:BR,vx:0,vy:0,a:0,c:1,s:0})}finally{G=g0}}
     else if(n.dataset.p)icon(n.dataset.p,w/2,w/2,w*.44);
     else{const s=w/92,T=.8;view={s,S:Math.sin(T),K:Math.cos(T),pr:(x,y,z=0)=>[w/2+x*s,w*.64+(y*Math.sin(T)-z*Math.cos(T))*s,s]};
       const o=mk(n.dataset.k,+(n.dataset.t||0),0,0);o.skin=casa;if(o.a){o.c=.88;o.s=.475}fill(ring(5,5,o.r+2),'#14213d33');piece(o,0,false,{x:10,y:60})}
@@ -922,7 +968,7 @@ function coaches(){
   view=v0;
 }
 function drawBall(o){
-  const q=LAR[roomId()].bola;if(q)return q(o);
+  const q=LAR[G?.bola||roomId()].bola;if(q)return q(o);
   const [x,y,k]=view.pr(o.x,o.y,o.r),r=o.r*k;
   c.beginPath();c.arc(x,y,r,0,7);c.fillStyle='#6fb52c';c.fill();c.lineWidth=3*k;c.strokeStyle='#2f5d10';c.stroke();
   c.beginPath();c.arc(x-5*k,y-5*k,4*k,0,7);c.fillStyle='#d6f2b0';c.fill();
