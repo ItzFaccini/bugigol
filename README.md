@@ -40,7 +40,7 @@ O app de teste usa uma chave pública de propósito (`teste.keystore`). A chave 
 - [x] 2. Bonecos, poderes, formações e computador em três níveis
 - [x] 3. Online por código, com Firebase
 - [x] 4. Visual, sons e tutorial
-- [x] Extra: campeonato da casa, em pontos corridos e mata-mata, com 8 cômodos
+- [x] Extra: campeonato da casa, em pontos corridos e mata-mata, com 8 ou 16 times e dificuldade à escolha
 - [x] Extra: coleção com 21 prêmios
 - [x] Extra: salão online com 40 mesas e sala de espera
 - [ ] 5. App Android e partida LAN

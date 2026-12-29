@@ -230,7 +230,7 @@ p = abre(); p.toca('Jogar online'); time.sleep(1); p.toca('Entrar com código');
 print('altura com teclado:', p.js('innerHeight'), p.js("(()=>{const a=document.getElementById('cod').getBoundingClientRect(),b=document.getElementById('c0').getBoundingClientRect();return [a.top,a.bottom,b.top,b.bottom].map(Math.round).join()})()")); foto('11b-teclado')
 
 # campeonato: fechar o app no meio da partida não apaga o placar
-p = abre(); p.toca('Campeonato'); time.sleep(1); p.js("document.getElementById('eq0').click()"); time.sleep(1); foto('11c-tabela'); p.toca('Continuar'); time.sleep(1); p.toca('Jogar'); time.sleep(3); foto('11d-campeonato')
+p = abre(); p.toca('Campeonato'); time.sleep(1); p.toca('Começar'); time.sleep(1); foto('11c-tabela'); p.toca('Continuar'); time.sleep(1); p.toca('Jogar'); time.sleep(3); foto('11d-campeonato')
 p = abre(); p.toca('Campeonato'); time.sleep(1)
 confere('partida do campeonato guardada', p.toca('Voltar ao jogo'))
 
