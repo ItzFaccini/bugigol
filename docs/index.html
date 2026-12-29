@@ -77,7 +77,8 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:6px}legend{font-weight:600
 #card .mesas .livre,.cores .livre{background:#eaf2ff;border-color:#b9cff2;color:#33538c}#card .mesas .esp,.cores .esp{background:#ffc21a;border-color:#d99700;color:#3a2600}#card .mesas .jogo,.cores .jogo{background:#d8402f;border-color:#a32a1c;color:#fff}#card .mesas .res,.cores .res{background:#7a4bc9;border-color:#57309c;color:#fff}
 #card .mesas .eu{border-color:#2f9e2a;box-shadow:0 0 0 3px #2f9e2a}#card .mesas .sel{outline:3px solid var(--ink);outline-offset:1px}.mesas .cad{width:17px;opacity:1}.mesas .q{width:22px;height:22px;border-radius:50%;background:#ffffffd9;color:#14213d;display:grid;place-items:center;font-size:15px}.mesas button>i{position:absolute;right:5px;top:4px;font:600 12px/1.2 Figtree,sans-serif;font-variant-numeric:tabular-nums}.mesas .vazio{background:none;border:2px dashed;color:inherit}
 @media(prefers-reduced-motion:no-preference){.mesas .esp .vazio{animation:pulsa 1.2s ease-in-out infinite alternate}}@keyframes pulsa{to{transform:scale(1.18)}}
-.espera{display:grid;gap:6px;align-content:start;background:light-dark(#fff3cf,#4a3d12);border-radius:14px;padding:8px}.espera h3{margin:0;font:400 17px/1.1 "Lilita One",Figtree,sans-serif}.cads{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.cads span{height:36px;border-radius:9px;border:2px dashed light-dark(#d9bd6a,#8d7631);display:grid;place-items:center;font-size:12px;color:light-dark(#7a5f14,#d9bd6a)}.cads .tem{border:0;background:#ffc21a;color:#3a2600;font-size:16px}.cads .eu{box-shadow:0 0 0 3px #2f9e2a}.cads img{width:32px;height:32px}
+.espera{display:grid;gap:6px;align-content:start;background:light-dark(#fff3cf,#4a3d12);border-radius:14px;padding:8px}.sai{display:flex;align-items:center;gap:12px}#card #sai{display:flex;align-items:center;gap:4px;min-height:44px;padding:0 14px 0 8px;font-size:16px}#sai svg{width:22px;height:22px}.low #card #sai{min-height:38px;padding:0 12px 0 6px;font-size:15px}.low .sai{gap:9px}
+.espera h3{margin:0;font:400 17px/1.1 "Lilita One",Figtree,sans-serif}.cads{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.cads span{height:36px;border-radius:9px;border:2px dashed light-dark(#d9bd6a,#8d7631);display:grid;place-items:center;font-size:12px;color:light-dark(#7a5f14,#d9bd6a)}.cads .tem{border:0;background:#ffc21a;color:#3a2600;font-size:16px}.cads .eu{box-shadow:0 0 0 3px #2f9e2a}.cads img{width:32px;height:32px}
 .recado{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;min-height:50px}.recado p{flex:1 1 240px;line-height:1.3}#acoes{display:flex;flex-wrap:wrap;gap:8px}#card #acoes button{min-height:46px;padding:0 16px;font-size:16px}#card.cheio{width:min(980px,100%);gap:10px}
 .low #card.cheio{padding:8px 14px;gap:6px}.low .mesas{gap:4px}.low #card .mesas button{height:clamp(38px,calc((100vh - 130px)/5),52px);border-width:2px;border-radius:9px}.low .mesas button>b{left:4px;top:3px;font-size:13px}.low .mesas img{width:21px;height:21px}.low .mesas em{font-size:12px}.low .mesas .q{width:18px;height:18px;font-size:12px}.low .cads span{height:30px}.low .cads img{width:26px;height:26px}.low .recado{min-height:40px;flex-wrap:nowrap}.low .recado p{flex:1;font-size:14px}.low #acoes{flex-wrap:nowrap}.low #card #acoes button{min-height:40px;padding:0 12px;font-size:14px;white-space:nowrap}.low .cores{font-size:13px}
 body:not(.low,.slim) #card .mesas button{height:68px}body:not(.low,.slim) .mesas img{width:32px;height:32px}@media(max-width:760px){.low .mesas img{width:18px;height:18px}}.slim .mesas img{width:23px;height:23px}
@@ -797,11 +798,11 @@ const relogio=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return `${s/60|0}:${St
 const time=id=>TIMES().includes(id)?id:'';
 function telaSalao(){
   if(!fila)return entraSalao();G=null;anim=null;party=null;parts=[];clearTimeout(auto);bodies=homeTeam();hud();fila.sel=0;
-  show(`<div class="topo"><h2>Salão</h2><button class="meutime" id="meu">${time(S.skin)?cara(S.skin):'<b class="q">?</b>'}<span><small>Seu time</small><b>${time(S.skin)?eqDe(S.skin).nome:'Sorteado'}</b></span><em>Trocar</em></button><p class="cores"><i class="livre"></i>Livre<i class="esp"></i>Falta um<i class="jogo"></i>Em jogo<i class="res"></i>Reservada</p></div>
+  show(`<div class="topo"><div class="sai"><button id="sai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Voltar</button><h2>Salão</h2></div><button class="meutime" id="meu">${time(S.skin)?cara(S.skin):'<b class="q">?</b>'}<span><small>Seu time</small><b>${time(S.skin)?eqDe(S.skin).nome:'Sorteado'}</b></span><em>Trocar</em></button><p class="cores"><i class="livre"></i>Livre<i class="esp"></i>Falta um<i class="jogo"></i>Em jogo<i class="res"></i>Reservada</p></div>
 <div class="salao"><div class="mesas">${Array.from({length:Online.MESAS},(_,i)=>`<button data-n="${i+1}"></button>`).join('')}</div>
-<div class="espera"><h3>Sala de espera <span id="ne"></span></h3><div class="cads">${'<span></span>'.repeat(Online.LUGARES)}</div></div></div>
+<div class="espera"><h3>Sala de espera <span id="ne" style="white-space:nowrap"></span></h3><div class="cads">${'<span></span>'.repeat(Online.LUGARES)}</div></div></div>
 <div class="recado"><p id="recado" aria-live="polite"></p><div id="acoes"></div></div>`,[['',()=>{}]],true);
-  $('card').classList.add('larga','cheio');$('card').querySelector('.b').remove();$('meu').onclick=()=>fila&&!fila.indo&&meuPlano();
+  $('card').classList.add('larga','cheio');$('card').querySelector('.b').remove();$('sai').onclick=lobby;$('meu').onclick=()=>fila&&!fila.indo&&meuPlano();
   $('card').querySelector('.mesas').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.n;fila.sel=fila.sel===n||n===Online.mesa?0:n;pintaSalao()};
   pintaSalao();
 }
@@ -825,7 +826,7 @@ function pintaSalao(){
   else if(n){t=`<b>Mesa ${n}.</b> Tem alguém esperando adversário${q.v?`, com ${vezes(q.v)}`:''}.`;a=[['Jogar',()=>jogar(q)]]}
   else if(f.modo==='mesa'){const r=l.mesas[Online.mesa]?.res;t=r?`<b>Mesa ${Online.mesa}, guardada</b> por <span id="resta" aria-hidden="true"></span>. Diga ao seu amigo para vir ao salão e tocar na mesa ${Online.mesa}.`:`<b>Você está na mesa ${Online.mesa}.</b> ${f.guarda?'O tempo da reserva acabou, agora qualquer um pode sentar. ':f.v?`${vezes(f.v)[0].toUpperCase()+vezes(f.v).slice(1)}! `:''}A partida começa quando alguém sentar.`;a=[treino,['Levantar',levantar]]}
   else if(f.modo==='espera'){t=i<0?'Entrando na sala de espera...':`<b>${i?`Você é o ${i+1}º da espera.`:'Você é o próximo!'}</b> ${l.espera.length<2&&!l.sozinhas.length?'Quando chegar mais alguém, ou uma partida acabar, você joga.':'A partida começa sozinha.'}`;a=[treino,['Sair da espera',levantar]]}
-  else{t=f.aviso||'Toque numa mesa ou espere a sua vez. Quem ganha fica, quem perde vai para a espera.';a=[esperar,['Voltar',lobby]]}
+  else{t=f.aviso||'Toque numa mesa ou espere a sua vez. Quem ganha fica, quem perde vai para a espera.';a=[esperar]}
   if(f.indo){t='Só um instante...';a=[]}
   const e=$('recado'),k=t+a.map(x=>x[0]);if(e.dataset.k!==k){e.dataset.k=k;e.innerHTML=t;$('acoes').replaceChildren(...a.map(([x,y],i)=>{const b=document.createElement('button');b.textContent=x;if(!i)b.className='main';b.onclick=y;return b}))}
   const r=$('resta');if(r)r.textContent=relogio((l.mesas[n]||l.mesas[Online.mesa])?.resta||0); // à parte, para não refazer os botões a cada segundo
@@ -1359,7 +1360,7 @@ App.voltar(()=>{
   if(tv){replays();return true}
   if($('over').hidden){options();return true}
   if($('over').className==='home')return false;
-  const b=[...$('card').querySelectorAll('.b button,#acoes button')],q=b.find(x=>/^(Continuar|Voltar|Cancelar|Levantar|Sair da espera)/.test(x.textContent)&&!x.disabled);
+  const b=[...$('card').querySelectorAll('.b button,#acoes button'),...$('card').querySelectorAll('#sai')],q=b.find(x=>/^(Continuar|Voltar|Cancelar|Levantar|Sair da espera)/.test(x.textContent)&&!x.disabled);
   if(q&&G?.phase!=='pass')q.click();return true;
 });
 hot?.ready?hot.ready(start):start(hot?.data);

@@ -94,6 +94,11 @@ async def main():
         for pg in (R,E):await pg.context.close()
         await asyncio.sleep(1)
         S=await nova('s',None,4000);await entra(S);await mesa(S,21,'Reservar');ok('sozinho: avisa que o tempo acabou',await diz(S,'O tempo da reserva acabou',12) and await S.evaluate("document.querySelector('[data-n=\"21\"]').className")=='esp eu',await rec(S));await S.context.close();await asyncio.sleep(1)
+        # Voltar, no alto à esquerda: existe com uma mesa escolhida e libera o lugar de quem sai
+        V,X=await nova('v'),await nova('x');await entra(V);await entra(X);await V.click('[data-n="9"]');ok('Voltar à vista com a mesa escolhida',await V.is_visible('#sai'));await V.click('#acoes >> text=Sentar');await diz(V,'Você está na mesa 9');await V.click('#sai');ok('Voltar sentado: mesa livre',await ate(lambda:_f(lambda:mesas()=={}),6) and await V.is_visible('text=Ir para o salão'),mesas())
+        await X.click('#acoes >> text=Esperar minha vez');await diz(X,'Você é o próximo');await X.click('[data-n="4"]');await X.click('#sai');ok('Voltar da espera: lugar livre',await ate(lambda:_f(lambda:espera()==[]),6),espera())
+        for pg in (V,X):await pg.context.close()
+        await asyncio.sleep(1)
         # dois clicando na mesma mesa vazia, e dois na mesma pessoa
         L=[await nova(f'm{i}') for i in range(8)];[await entra(pg) for pg in L]
         for pg in L[:2]:await pg.click('[data-n="1"]')

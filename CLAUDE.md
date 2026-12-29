@@ -58,3 +58,5 @@
 - Recompensas da Coleção: o dono está definindo os desafios na planilha Google "Bugigol", aba "Coleção", coluna "Novo desafio". Não mude desafio nem prêmio por conta própria.
 - Ideias combinadas para depois: campeonato de pontos corridos com os 16 times (15 rodadas, 8 classificados) e torneio com amigos no mesmo Wi-Fi.
 - Categoria de cada boneco, com os nomes escolhidos pelo dono: Pesado (`sal`), Rápido (`man`), Refletor (`tpa`, o que quica) e Cúbico (`gel`). Aparece como etiqueta colorida (`categ`) na tela de time, na apresentação do adversário e em "Bonecos e poderes". Mesma categoria, mesma cor em todos os cômodos.
+- Salão: o botão Voltar fica sempre no alto, à esquerda (`#sai`), a pedido do dono: ele sumia ao tocar numa mesa. Sai do salão em qualquer situação e libera a mesa ou o lugar na espera.
+- Atualizações em lote, a pedido do dono: anote bugs e pedidos em `PROXIMA.md` e só corrija e publique (site e app) quando ele disser.
