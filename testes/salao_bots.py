@@ -16,7 +16,7 @@ async def main():
             ctx=await b.new_context(viewport={'width':1000,'height':600});await ctx.add_init_script(f"window.TESTE_ONLINE={{port:5055,uid:'{uid}',reserva:{reserva}}};{('localStorage.setItem(\"peteleco-colecao\",'+json.dumps(json.dumps(col))+')') if col else ''}")
             pg=await ctx.new_page();pg.uid=uid;pg.on('pageerror',lambda e:(erros.append(str(e)),print(uid,'ERRO',e)));await pg.goto('http://localhost:8080/',wait_until='domcontentloaded');await pg.evaluate(H);return pg
         async def entra(pg):
-            await pg.click('text=Jogar online');await pg.click('text=Ir para o salão');await pg.wait_for_selector('#recado')
+            await pg.click('text=Jogar online');await pg.click('text=Ir para o salão');await pg.click('text=Ir para as mesas');await pg.wait_for_selector('#recado')
         async def ate(f,t=30):
             t0=time.time()
             while time.time()-t0<t:
@@ -49,7 +49,7 @@ async def main():
         tudo={'v':1,'tem':['jar-campo','sal-bola'],'vit':{},'vale':0};outro={'v':1,'tem':['gar-campo','qua-bola'],'vit':{},'vale':0}
         A,B,C,D=await nova('a',tudo),await nova('b',outro),await nova('c'),await nova('d')
         for pg,c,q in ((A,'jar','sal'),(B,'gar','qua')):
-            await entra(pg);await pg.click('#acoes >> text=Meu time');await pg.click(f'[data-levo=campo] [data-v={c}]');await pg.click(f'[data-levo=bola] [data-v={q}]');await pg.click('text=Pronto')
+            await entra(pg);await pg.click('#meu');await pg.click(f'[data-levo=campo] [data-v={c}]');await pg.click(f'[data-levo=bola] [data-v={q}]');await pg.click('text=Pronto')
         # amigos: reservar a mesa 12
         await mesa(A,12,'Reservar');ok('mesa 12 guardada',await diz(A,'Mesa 12, guardada por'),await rec(A));ok('banco marca reservada',mesas()[12].get('res')==True)
         await entra(C);await C.click('#acoes >> text=Esperar minha vez');ok('C espera, sem roubar a mesa reservada',await diz(C,'Você é o próximo'),await rec(C));await C.wait_for_timeout(3000);ok('mesa 12 continua do amigo',not mesas()[12].get('cheia'))
