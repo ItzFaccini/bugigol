@@ -14,6 +14,8 @@
   - Conferir o código também nas regras do banco, não só na tela (hoje o código da sala fica visível em `mesas/`). Mudar regra do banco exige o ok do dono; depois, rodar `testes/seguranca.js` e `testes/salao_bots.py`.
   - Link abrindo no app, para quem tem: exige `assetlinks.json` no site e ajuste no manifesto. Sem o app, abre no navegador.
   - Quando os 3 minutos acabarem, a mesa abre para todos, como hoje.
+  - Decidido pelo dono em 29/12/2026: segue este desenho, e a reserva continua em 3 minutos, para o jogo começar logo.
+  - Aproveitar o mesmo link na "Criar sala" (sugestão minha; ele não se opôs).
 - (outros bugs e pedidos que o dono mandar)
 
 ## Ideias, esperando decisão do dono
