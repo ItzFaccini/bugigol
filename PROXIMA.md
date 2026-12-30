@@ -33,13 +33,15 @@
 - Fim do campeonato, quando o jogador é campeão (pedido do dono, 30/12/2026): cena com o time dele comemorando em volta da taça, dois bonecos de cada lado e o técnico atrás da taça.
   - Usar os 4 bonecos que ele escalou na final, cada um com a comemoração própria (`FESTA`), e a do técnico (`TEC`).
   - Pintar de trás para a frente: técnico, taça, bonecos. A taça não pode tapar o rosto do técnico.
-  - Sugestões minhas, a confirmar: papel picado nas cores do time, som de torcida e botão para baixar a cena em pé, para stories.
+  - Só para o jogador em 1º lugar, e sem pódio (decisão do dono, 30/12/2026).
+  - Com papel picado nas cores do time e botão para baixar a cena em pé, para stories (ele aprovou: "muito bom").
 - Campeonato: disputa de terceiro lugar entre os dois que perdem a semifinal (pedido do dono, 30/12/2026). Vale para 8 e 16 times.
   - Quem perde a semifinal joga essa partida em vez de ser eliminado ali. Se o jogador está na final, o computador resolve o 3º lugar.
   - Mata-mata: gol de ouro até alguém marcar. Mostrar no chaveamento, antes da final.
   - Mexe em `fase()` e no fim da copa: campeonatos já salvos precisam continuar abrindo. Rodar `testes/campeonato.py`.
   - Prêmio pelo 3º lugar: só se o dono definir (ele cuida das recompensas).
-  - Sugestão minha, a confirmar: pódio no fim, com 1º, 2º e 3º.
+  - Jogador em 3º: animação do pódio com os técnicos do 1º, 2º e 3º, cada um com uma medalha pendurada no pescoço (decisão do dono, 30/12/2026). Ouro, prata e bronze. A fita usa `faixa`/`friso`, para não ficar atrás do corpo; conferir nos 16 técnicos.
+  - A CONFIRMAR: o que aparece quando o jogador fica em 2º. Sugestão minha: o mesmo pódio. Em 4º, ou eliminado antes, segue a tela de hoje.
 - (outros bugs e pedidos que o dono mandar)
 
 ## Ideias, esperando decisão do dono
