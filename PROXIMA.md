@@ -34,6 +34,12 @@
   - Usar os 4 bonecos que ele escalou na final, cada um com a comemoração própria (`FESTA`), e a do técnico (`TEC`).
   - Pintar de trás para a frente: técnico, taça, bonecos. A taça não pode tapar o rosto do técnico.
   - Sugestões minhas, a confirmar: papel picado nas cores do time, som de torcida e botão para baixar a cena em pé, para stories.
+- Campeonato: disputa de terceiro lugar entre os dois que perdem a semifinal (pedido do dono, 30/12/2026). Vale para 8 e 16 times.
+  - Quem perde a semifinal joga essa partida em vez de ser eliminado ali. Se o jogador está na final, o computador resolve o 3º lugar.
+  - Mata-mata: gol de ouro até alguém marcar. Mostrar no chaveamento, antes da final.
+  - Mexe em `fase()` e no fim da copa: campeonatos já salvos precisam continuar abrindo. Rodar `testes/campeonato.py`.
+  - Prêmio pelo 3º lugar: só se o dono definir (ele cuida das recompensas).
+  - Sugestão minha, a confirmar: pódio no fim, com 1º, 2º e 3º.
 - (outros bugs e pedidos que o dono mandar)
 
 ## Ideias, esperando decisão do dono
