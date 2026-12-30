@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.bugigol.jogo",
+      "sha256_cert_fingerprints": ["AC:14:1F:FD:EB:54:D9:1D:9E:9A:53:22:AD:D0:AA:59:00:03:0A:AA:D8:5C:DD:C5:4A:C6:D4:E5:26:B2:B9:A0"]
+    }
+  }
+]

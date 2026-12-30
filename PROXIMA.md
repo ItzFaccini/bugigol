@@ -2,7 +2,7 @@
 
 ## Falta desta atualização (depende do dono)
 - Play Games: criar o projeto na Play Console, pôr o número em `game_services_project_id` e refazer o formulário de segurança dos dados antes de enviar.
-- Convite abrindo direto no app: `docs/.well-known/assetlinks.json` com a impressão digital da chave de assinatura da Play Console.
+- Publicar o site (`git push origin HEAD:main`) só depois de o dono testar o APK (pedido dele, 30/12/2026). As regras do Firebase já foram publicadas nesse dia. O `assetlinks.json` vai junto.
 
 ## A fazer
 - Campeonato em LAN com amigos (pedido do dono, 30/12/2026).
