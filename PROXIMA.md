@@ -52,6 +52,9 @@
   - Ideia técnica: todos guardam cópia da tabela e da partida; ordem de sucessão combinada na entrada; se o organizador some, o próximo da ordem abre a sala e os outros se ligam a ele. Se o antigo volta, entra como jogador comum. Cuidar de dois organizadores ao mesmo tempo (rede dividida).
   - Sugestões minhas, a confirmar: 3 a 8 amigos, computador completa até 4 ou 8, só mata-mata; quem volta reassume na rodada seguinte.
   - Limites: precisa todos no mesmo Wi-Fi; se a rede for o roteador do celular do organizador e ele for embora, a rede cai junto. `Fio.java` aceita 6 ligações (precisa de 7 para 8 jogadores) e `lan.js` trata um adversário só.
+- Site: convite para baixar o app depois de alguns jogos (pedido do dono, 30/12/2026): "Está gostando? Baixe o app na Play Store".
+  - Só no site, nunca dentro do app. Só LIGAR quando o app estiver público: em teste fechado o link da loja não funciona para quem não é testador. Deixar pronto e desligado.
+  - Sugestões minhas, a confirmar: aparece no fim da 3ª partida terminada, nunca durante o jogo; "Agora não" some por mais 10 partidas, no máximo 3 vezes; quem tocou em baixar não vê mais. Só em Android; no computador, mostrar um QR code; no iPhone, não mostrar.
 - (outros bugs e pedidos que o dono mandar)
 
 ## Ideias, esperando decisão do dono
