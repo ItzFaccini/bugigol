@@ -55,6 +55,8 @@
 - Site: convite para baixar o app depois de alguns jogos (pedido do dono, 30/12/2026): "Está gostando? Baixe o app na Play Store".
   - Só no site, nunca dentro do app. Só LIGAR quando o app estiver público: em teste fechado o link da loja não funciona para quem não é testador. Deixar pronto e desligado.
   - Sugestões minhas, a confirmar: aparece no fim da 3ª partida terminada, nunca durante o jogo; "Agora não" some por mais 10 partidas, no máximo 3 vezes; quem tocou em baixar não vê mais. Só em Android; no computador, mostrar um QR code; no iPhone, não mostrar.
+- Tela inicial, app e site: botãozinho do Instagram do jogo (pedido do dono, 30/12/2026), que abre https://www.instagram.com/jogabugigol/ (no app do Instagram, se houver; senão, no navegador).
+  - Pequeno, num canto, sem disputar com os botões de jogar. Toque de pelo menos 48 px. No app, abrir fora do jogo (não dentro da tela do Capacitor). Sem código de rastreio do Instagram: é só um link.
 - (outros bugs e pedidos que o dono mandar)
 
 ## Ideias, esperando decisão do dono
