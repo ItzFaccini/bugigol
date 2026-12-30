@@ -806,6 +806,7 @@ const lesson={
     G.miss=0;G.fala=L.fim;coach();clearTimeout(auto);auto=setTimeout(()=>{if(G===eu&&G.tut===n&&G.phase==='done')lesson.start(n+1)},L.durante||L.inimigo?4200:2400);
   }
 };
+const podeMirar=i=>!G?.tut||LESSON[G.tut].only.includes(i); // no tutorial, só o boneco da jogada responde ao toque
 function coach(){ // balão com o passo e a instrução do momento
   const L=LESSON[G.tut],e=$('tip'),plan=G.phase==='plan',t=G.fala&&(!plan||!lesson.ready())?G.fala:plan?lesson.ready()?L.then:L.vento&&pick!==null?'Ponha o ventilador atrás da bola e, sem soltar, puxe para trás para apontar.':L.say:L.durante;
   if(plan&&lesson.ready())G.fala='';e.hidden=!t;
@@ -1304,7 +1305,7 @@ function piece(o,i,plan,ball,v=-1){ // v: segundos de comemoração
   const melt=v<0||outra?0:(e=>e*e*(3-2*e))(Math.min(1,v/2.6)),T=TYPES[o.k],q=o.r/T.r,h=T.h*q*(1-melt*(o.k==='gel'?.78:.45)),t=o.t,x=o.x,y=o.y,R=o.r;
   if(melt>0){const n=R*(o.k==='gel'?1+.85*melt:1+.6*melt),pud=ring(x,y,n,30).map(([a,b],j)=>{const m=1+.09*Math.sin(j*Math.PI/5+i)*melt;return [x+(a-x)*m,y+(b-y)*m]});
     fill(pud,o.k==='gel'?'#5fb4dcd0':'#e9b93a');fill(pud.map(([a,b])=>[x+(a-x)*.88,y+(b-y)*.88]),o.k==='gel'?'#b5e4f7d0':'#ffe184')}
-  if(plan&&t===G.turn){
+  if(plan&&t===G.turn&&podeMirar(i)){
     if(!G.aims[i]&&sel!==i)c.setLineDash([10*view.s,8*view.s]);
     line(ring(x,y,(o.a?o.a*1.32:R)+9),sel===i?'#3b7f1f':'#14213d',sel===i?7:4,0);c.setLineDash([]);
   }
@@ -1497,7 +1498,7 @@ function frame(now){
 cv.addEventListener('pointerdown',e=>{
   if(!G||G.phase!=='plan'||drag)return;
   const [u,v]=spot(e),[x,y]=view.inv(u,v),[sx,sy]=at(e);let best=-1,bd=1e9;
-  bodies.forEach((o,i)=>{if(o.t!==G.turn)return;const d=reach(u,v,o.x,o.y,TYPES[o.k].h);if(d<Math.max(30,(o.r+10)*view.s)&&d<bd){bd=d;best=i}});
+  bodies.forEach((o,i)=>{if(o.t!==G.turn||!podeMirar(i))return;const d=reach(u,v,o.x,o.y,TYPES[o.k].h);if(d<Math.max(30,(o.r+10)*view.s)&&d<bd){bd=d;best=i}});
   // ventilador: o toque põe no campo, o puxão aponta, igual a um boneco; tocar nele de novo reaponta
   const fan=G.use[G.turn],put=pick!==null&&G.inv[G.turn][pick]==='ven',near=!put&&pick===null&&fan&&fan.k==='ven'&&reach(u,v,fan.x,fan.y,40)<Math.min(bd,Math.max(30,38*view.s));
   const hold=()=>{e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch{}};
