@@ -7,7 +7,7 @@ permissions:
   contents: write # só para deixar o instalador no ramo apk-teste
 jobs:
   montar:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
       HOUSE_NUMERO: ${{ github.run_number }}
