@@ -64,5 +64,5 @@
 
 ## Ideias, esperando decisão do dono
 - Novos desafios da Coleção, pela planilha "Bugigol".
-- Música de fundo (ideia do dono, 30/12/2026, sem data): quando entrar, volume próprio, separado dos efeitos, em Configurações. Só música feita para o jogo ou com licença livre para uso comercial; cuidado com os vídeos dos gols nas redes.
+- Música de fundo (ideia do dono, 30/12/2026, sem data). Primeira amostra, "Perseguição", feita em `musica/perseguicao.py` (52 s, emenda sozinha) e mandada a ele: esperando a opinião. Não entra no jogo sem ele aprovar. quando entrar, volume próprio, separado dos efeitos, em Configurações. Só música feita para o jogo ou com licença livre para uso comercial; cuidado com os vídeos dos gols nas redes.
 - Botão de opinião, reações rápidas, desafio do dia, inglês e espanhol.
