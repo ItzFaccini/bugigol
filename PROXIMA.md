@@ -16,7 +16,7 @@
   - Quando os 3 minutos acabarem, a mesa abre para todos, como hoje.
   - Decidido pelo dono em 29/12/2026: segue este desenho, e a reserva continua em 3 minutos, para o jogo começar logo.
   - Aproveitar o mesmo link na "Criar sala" (sugestão minha; ele não se opôs).
-- Aviso de gol (`#gol`, em tela baixa): aparece em cima do contador de rodadas e o esconde (print do dono, celular deitado, 29/12/2026). Descer para logo abaixo do contador, entre os dois técnicos, sem tapar os técnicos nem o campo. Testar com o nome mais comprido e em 891x412, 740x360 e 640x360.
+- Aviso de gol (`#gol`, em tela baixa): aparece em cima do contador de rodadas e o esconde (print do dono, celular deitado, 29/12/2026). Descer para logo abaixo do contador, entre os dois técnicos, sem tapar os técnicos nem o campo. Texto novo, do dono (30/12/2026): "Mostarda marcou! 0 a 1", sem "do" nem "da", para todos os times. Testar com o nome mais comprido e em 891x412, 740x360 e 640x360.
 - Tela de time: trocar as listas de arrastar (Time, Campo e Bola) por um seletor de setas, desenho do dono (29/12/2026): seta para a esquerda, retrato grande no meio, seta para a direita e o nome embaixo, com o cômodo entre parênteses: "Rolinho (Banheiro)". Igual para bola e campo. Motivo: arrastar com o dedo não funciona direito no celular.
   - Dá a volta no fim da lista (depois do último vem o primeiro). Setas grandes, de pelo menos 48 px. Segurar a seta passa rápido.
   - Ao trocar o time, o campinho e os nomes dos bonecos mudam na hora, como já é.
@@ -26,7 +26,8 @@
 - Nome do jogador embaixo do placar de cada time (print do dono, 29/12/2026: logo abaixo de "Ketchup" à esquerda e de "Mostarda" à direita). DECIDIDO pelo dono:
   - App: nome do perfil do Google Play Games (não é o nome real da conta Google).
   - Site: apelido pronto, objeto + adjetivo ("Pipoca Veloz"), sem texto livre.
-  - Sugestões minhas, a confirmar: quem está no app sem perfil do Play Games, ou não quis entrar, usa o apelido do site; na engrenagem, esconder o próprio nome e o nome do adversário; contra o computador, "Computador".
+  - Sugestões minhas, a confirmar: quem está no app sem perfil do Play Games, ou não quis entrar, usa o apelido do site; contra o computador, "Computador" (perguntei duas vezes; ele não respondeu).
+  - Na engrenagem, esconder o próprio nome e o do adversário: aprovado pelo dono (30/12/2026).
   - Exige: configurar os serviços do Play Games na Play Console (com o ok do dono), atualizar `docs/privacidade.html` e o formulário de segurança dos dados ANTES de publicar, mudar as regras do banco (ok do dono) e a nota "Não mostra nomes" no CLAUDE.md. Limitar o tamanho do nome e nunca tratá-lo como HTML.
   - O dono quer isso na MESMA atualização dos consertos, não numa seguinte (29/12/2026).
   - Adjetivo concordando com o objeto (Pipoca Maluca, Pneu Maluco). Não pode cobrir os técnicos.
@@ -42,10 +43,13 @@
   - Prêmio pelo 3º lugar: só se o dono definir (ele cuida das recompensas).
   - Jogador em 3º: animação do pódio com os técnicos do 1º, 2º e 3º, cada um com uma medalha do tipo roseta, aquela fita de premiação COLADA no peito, com as duas pontas penduradas (decisão do dono, 30/12/2026; antes seria no pescoço). Ouro, prata e bronze, com 1, 2 e 3 no centro. Um desenho só, pintado por cima do corpo (como `selo`), com a posição ajustada em cada um dos 16 técnicos, sem tapar rosto nem emblema.
   - Jogador em 2º: o mesmo pódio (decisão do dono, 30/12/2026). Pódio padrão: 1º no centro e mais alto, 2º um pouco mais baixo, 3º o mais baixo. Em 4º, ou eliminado antes, segue a tela de hoje.
+- Tela inicial reorganizada (pedido do dono, 30/12/2026), de cima para baixo: "Jogar online"; "Jogar offline", que abre um menu com os modos sem internet (contra o computador, dois no mesmo aparelho, campeonato); "Jogar em LAN", que abre "Contra um amigo" e "Campeonato em LAN".
+  - Manter Tutorial, Coleção e "Bonecos e poderes" à vista, e o título grande com a bola.
+  - LAN só existe no app. Voltar do Android fecha o menu de dentro primeiro. Conferir `app/testes/celular.py`, que procura os botões pelo texto.
+- Campeonato de pontos corridos com os 16 times: entra nesta atualização (decisão do dono, 30/12/2026). Todos contra todos, 15 rodadas, os 8 primeiros vão às quartas. Terceiro modo em `pickCup`. Sem prêmio próprio até ele definir.
+- Campeonato em LAN com amigos: citado por ele no menu (30/12/2026). A CONFIRMAR se entra nesta ou na seguinte, e o formato. Hoje a LAN liga só dois aparelhos.
 - (outros bugs e pedidos que o dono mandar)
 
 ## Ideias, esperando decisão do dono
-- Campeonato de pontos corridos com os 16 times (15 rodadas, 8 classificados).
-- Torneio com amigos no mesmo Wi-Fi.
 - Novos desafios da Coleção, pela planilha "Bugigol".
 - Botão de opinião, reações rápidas, desafio do dia, inglês e espanhol.
