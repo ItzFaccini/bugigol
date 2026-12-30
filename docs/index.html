@@ -40,7 +40,7 @@ body.rot{position:fixed;left:0;top:0;transform-origin:0 0}
 </style>
 <header><div class="t"><span class="pts" id="s0">0</span><span class="quem"><span>Ketchup</span><small></small></span></div>
 <div id="info"><span id="round">Rodada 1 de 20</span><span id="clock"></span></div>
-<div class="dir"><div class="t b"><span class="pts" id="s1">0</span><span class="quem"><span>Mostarda</span><small></small></span></div><button id="gear" aria-label="Opções da partida"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.8 1.17V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-2.9-1.08l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.2 14.2H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.08-2.9l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 2.8-1.17V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.8 1.17l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0 1.17 2.8H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1.1z"/><circle cx="12" cy="12" r="3"/></svg></button></div></header>
+<div class="dir"><button id="pula">Pular</button><div class="t b"><span class="pts" id="s1">0</span><span class="quem"><span>Mostarda</span><small></small></span></div><button id="gear" aria-label="Opções da partida"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.8 1.17V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-2.9-1.08l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.2 14.2H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.08-2.9l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 2.8-1.17V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.8 1.17l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0 1.17 2.8H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1.1z"/><circle cx="12" cy="12" r="3"/></svg></button></div></header>
 <style>
 main{flex:1;position:relative;min-height:0}
 canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
@@ -108,6 +108,9 @@ body:not(.slim) #over #card:has(.campo),body.low:not(.slim) #over:not(.home) #ca
 /* Tela inicial: online, offline e LAN em destaque; o resto embaixo */
 .home #card .b.casab,.low .home #card .b.casab{grid-template-columns:repeat(6,1fr)}.home #card .b.casab button{grid-column:span 2!important}.home #card .b.casab .g{grid-column:1/-1!important;font-size:20px;min-height:58px}.home #card .b.casab .on{background:#3b7f1f!important;color:#fff!important}.home #card .b.casab .btut.main{background:#ffc21a!important}.low .home #card .b.casab .g{min-height:46px;font-size:18px}.low .home #card .b.casab .m{grid-column:span 3!important}.home #card .b.casab .d{grid-column:span 3!important}.home #card .b.casab .btut:not(.main) small{display:none}
 .breve{font:700 12px/1 Figtree,sans-serif;background:#ffc21a;color:#14213d;border-radius:99px;padding:4px 8px;margin-left:8px;display:inline-block}
+/* Tutorial */
+#pula{display:none;pointer-events:auto;min-height:44px;padding:0 18px;background:#fff;color:#14213d;border-radius:14px}.tuto #pula{display:block}.tuto header .t,.tuto #info{display:none}.tuto header{grid-template-columns:1fr}.passos{display:flex;gap:5px;flex:none}.passos i{width:11px;height:11px;border-radius:50%;background:#c3d2ee}.passos .foi{background:#3b7f1f}.passos .vez{background:#ffc21a;box-shadow:0 0 0 2px #b57c00}.tuto #tip{font-size:17px;top:8px;max-width:min(600px,calc(100% - 340px))}.low.tuto #tip{font-size:15.5px;max-width:min(560px,calc(100% - 330px))}.slim.tuto header .dir{margin-left:auto}.slim.tuto #tip{top:58px;max-width:94%;flex-direction:column;gap:6px;width:94%}
+#card.avisao{width:min(620px,100%);text-align:center;gap:16px}#card.avisao h2{font-size:clamp(34px,6vw,52px)!important}.regras{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.regras>div{display:grid;gap:4px;align-content:start;background:#ffc21a;color:#14213d;border-radius:16px;padding:16px 10px}.regras b{font:400 clamp(26px,4.4vw,38px)/1 "Lilita One",Figtree,sans-serif}.regras span{font-weight:600;line-height:1.25}.slim .regras{grid-template-columns:1fr}.low #card.avisao{gap:10px!important;padding:16px 20px!important}.low #card.avisao h2{font-size:38px!important}#card.avisao .b .main{min-height:56px;font-size:20px}
 /* Jogos da rodada */
 .linha{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}#card #rod{display:flex;align-items:center;gap:7px;min-height:46px;padding:0 14px;font-size:15px;background:#ffc21a;color:#14213d}#rod svg{width:20px;height:20px}.low #card #rod{min-height:40px;padding:0 11px;font-size:14px}.low .linha .prox{margin-bottom:0}.low .linha{margin-bottom:6px;flex-wrap:nowrap}.jg b{white-space:nowrap}@media(max-width:760px){.low .linha .prox>small{max-width:112px;line-height:1.15}.low .linha .prox{gap:10px;padding:3px 12px}.low #rod .mais{display:none}.low .jg{font-size:13px;gap:4px}.low .jg span{gap:4px}}
 .navr{width:min(420px,100%);justify-self:center}.jgs{display:grid;gap:6px}body:not(.slim) .jgs.dupla8{grid-template-columns:1fr 1fr;gap:6px 16px}.jgs section{display:grid;gap:6px;align-content:start}.jgs h3{margin:0;font:400 18px/1.1 "Lilita One",Figtree,sans-serif}
@@ -178,8 +181,8 @@ const roomId=()=>G?.room||'coz';
 let worn='';function dress(g=G){const k=g?.skin?g.skin.join():'';if(k===worn)return;worn=k;for(const t of [0,1]){wear(t,g?.skin?.[t]);const b=$('s'+t);b.style.background=COL[t];b.style.color=INK[t];b.nextElementSibling.firstElementChild.textContent=NAME[t]}}
 let c=cv.getContext('2d');
 const LAR=COMODOS({get c(){return c},get view(){return view},get box(){return box},fill:(...a)=>fill(...a),line:(...a)=>line(...a),path:(...a)=>path(...a),rect:(...a)=>rect(...a),ring:(...a)=>ring(...a),prism:(...a)=>prism(...a),cyl:(...a)=>cyl(...a)});
-const SAVE='peteleco-times',S={team:[['sal','tpa','gel','man'],['sal','tpa','gel','man']],form:['equ','equ'],level:1,timed:true,mute:false,vol:{fx:1,mu:.5},esc:{eu:false,ele:false},nome:'',jogos:0,baixe:{n:0,em:3},tut:false,skin:'',vis:{eq:['',''],campo:'coz',bola:'coz'},rede:{campo:'',bola:''}};
-try{const o=JSON.parse(localStorage.getItem(SAVE));if(o&&o.team.every(t=>t.length===4&&t.every(k=>TYPES[k])&&okTeam(t))&&o.form.every(f=>FORMS[f])&&LEVEL[o.level])Object.assign(S,o,{vol:{...S.vol,...o.vol},esc:{...S.esc,...o.esc},baixe:{...S.baixe,...o.baixe},vis:{...S.vis,...o.vis},rede:{...S.rede,...o.rede}})}catch{}
+const SAVE='peteleco-times',S={team:[['sal','tpa','gel','man'],['sal','tpa','gel','man']],form:['equ','equ'],level:1,timed:true,mute:false,vol:{fx:1,mu:.5},esc:{eu:false,ele:false},nome:'',jogos:0,baixe:{n:0,em:3},tut:false,dicas:{},skin:'',vis:{eq:['',''],campo:'coz',bola:'coz'},rede:{campo:'',bola:''}};
+try{const o=JSON.parse(localStorage.getItem(SAVE));if(o&&o.team.every(t=>t.length===4&&t.every(k=>TYPES[k])&&okTeam(t))&&o.form.every(f=>FORMS[f])&&LEVEL[o.level])Object.assign(S,o,{dicas:{...o.dicas},vol:{...S.vol,...o.vol},esc:{...S.esc,...o.esc},baixe:{...S.baixe,...o.baixe},vis:{...S.vis,...o.vis},rede:{...S.rede,...o.rede}})}catch{}
 const keep=()=>{try{localStorage.setItem(SAVE,JSON.stringify(S))}catch{}};
 let G=null,bodies=kickoff(S.team,S.form),anim=null,deadline=0,drag=null,sel=-1,pick=null,note='',view={s:1};
 const PACE=.8; // velocidade em que a jogada é mostrada; não muda a física
@@ -227,7 +230,7 @@ function bolaTitulo(){
 setInterval(bolaTitulo,4000);
 function menu(){
   saiFila();  Rede.unwatch();R=null;waiting=false;const old=lastRoom();G=null;anim=null;party=null;parts=[];clearTimeout(auto);bodies=homeTeam();hud();
-  const tut=[`<span class="tut"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 1 8.5 12 14l8-4v6h2V9z"/><path d="M5 12.6V16c0 1.7 3.1 3.2 7 3.2s7-1.5 7-3.2v-3.4L12 16z"/></svg><span><b>Tutorial</b><small>${S.tut?'Rever as 3 jogadas':'Aprenda a jogar em 3 jogadas'}</small></span></span>`,tutorial];
+  const tut=[`<span class="tut"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 1 8.5 12 14l8-4v6h2V9z"/><path d="M5 12.6V16c0 1.7 3.1 3.2 7 3.2s7-1.5 7-3.2v-3.4L12 16z"/></svg><span><b>Tutorial</b><small>${S.tut?'Rever os 5 passos':'Aprenda a jogar em 5 passos'}</small></span></span>`,tutorial];
   const bt=[...(old?[[`Voltar à sala ${old}`,()=>goBack(old),'g']]:[]),...(S.tut?[]:[[...tut,'g btut']]),['Jogar online',lobby,'g on'],['Jogar offline',offline,Lan.on?'g m':'g'],...(Lan.on?[['Jogar em LAN',perto,'g m']]:[]),['Coleção',()=>colecao(),S.tut?'':'d'],['Bonecos e poderes',help,S.tut?'':'d'],...(S.tut?[[...tut,'btut']]:[])];
   show('<h1 aria-label="Bugigol">Bugig<span class="bola"></span>l</h1><span></span>',bt,true);
   $('over').className='home';$('card').querySelector('.b').classList.add('casab');bt.forEach((b,i)=>b[2]&&$('c'+i).classList.add(...b[2].split(' ')));bolaTitulo();fit();
@@ -346,9 +349,9 @@ function mini(cvs,t,B,id){
 }
 const tally=v=>v.forEach((n,t)=>$('s'+t).textContent=n);
 function hud(){
-  dress();nomes();layout();Som.musica(G?'jogo':'menu',!!tv);
+  dress();nomes();layout();document.body.classList.toggle('tuto',!!G?.tut);Som.musica(G?'jogo':'menu',!!tv);
   document.querySelector('footer').hidden=document.querySelector('header').hidden=!G||G.phase==='prep';tally(G?G.score:[0,0]);
-  $('round').textContent=!G?'':G.tut?`Treino: jogada ${G.tut} de 3`:G.round>20?`Gol de ouro${G.cup?'':` ${G.round-20} de 5`}`:`Rodada ${G.round} de 20`;if(!G)$('clock').textContent='';
+  $('round').textContent=!G?'':G.tut?`Tutorial: passo ${LESSON[G.tut].p} de ${PASSOS}`:G.round>20?`Gol de ouro${G.cup?'':` ${G.round-20} de 5`}`:`Rodada ${G.round} de 20`;if(!G)$('clock').textContent='';
   share();const back=canUndo();$('undo').hidden=!back;const foe=G&&(G.phase==='plan'||G.phase==='wait')&&G.use[1-G.turn],hint=foe?`${NAME[1-G.turn]} vai usar ${POW[foe.k].nome}! `:'';const p=!!G&&G.phase==='plan',u=p&&G.use[G.turn];$('ok').disabled=false;$('ok').hidden=$('clear').hidden=$('chips').hidden=!p;
   if(p)[0,1].forEach(j=>{const k=G.inv[G.turn][j],b=$('p'+j);b.className=k?(pick===j||u&&u.slot===j?'has on':'has'):'';b.disabled=!k;
     b.setAttribute('aria-label',k?POW[k].nome:'Espaço para poder');b.innerHTML=k?`<canvas data-p="${k}"></canvas><span class="balao" aria-hidden="true"><b>${POW[k].nome}</b>${POW[k].faz}</span>`:''});
@@ -366,9 +369,9 @@ const meuTime=t=>{const q=S.vis.eq[t];return TIMES().includes(q)&&Colecao.tem(q.
 const irmao=q=>q.slice(0,3)+(1-q[3]),visual=solo=>({skin:duelo(meuTime(0),solo?irmao(meuTime(0)):meuTime(1)),room:meu('campo'),bola:meu('bola')});
 function deal(){dropItem(G,G.net?seeded(G.seed+G.round*7919):undefined);bodies=copy(G.b);G.aims=blank();G.use=[null,null];note='';shown='';shownAt=0}
 function openRound(){
-  upright=false;  deal();if(G.net){G.first=G.net.me;return plan(G.net.me)}
+  upright=false;  deal();if(G.net){dicasDaRodada();G.first=G.net.me;return plan(G.net.me)}
   if(G.cup){G.first=0;guarda()}
-  G.first=G.solo?0:(G.round+1)%2; // quem planejou por último começa: só uma troca de mãos por rodada
+  dicasDaRodada();G.first=G.solo?0:(G.round+1)%2; // quem planejou por último começa: só uma troca de mãos por rodada
   G.round===1&&!G.solo?pass(G.first):plan(G.first);
 }
 function pass(t,first){
@@ -379,7 +382,7 @@ function pass(t,first){
 function plan(t){sel=-1;pick=null;drag=null;G.phase='plan';G.turn=t;$('over').hidden=true;deadline=G.timed?performance.now()+15000+(G.inv[t].length?5000:0):0;if(!deadline)$('clock').textContent='';if(G.net)readFoe();if(G.solo)think();hud()}
 function replan(t){sel=-1;pick=null;drag=null;G.phase='plan';G.turn=t;$('over').hidden=true;hud()} // volta para a mira com o tempo que restava
 function think(){ // o computador decide no começo da rodada, sem ver a sua mira, e o poder dele fica à mostra
-  const g=G,n=G.round;setTimeout(()=>{if(G===g&&g.round===n&&g.phase==='plan'&&!drag){g.bot={n,m:botPlan(g,1,g.level)};g.use[1]=g.bot.m.use;hud()}},350);
+  const g=G,n=G.round;setTimeout(()=>{if(G===g&&g.round===n&&g.phase==='plan'&&!drag){g.bot={n,m:botPlan(g,1,g.level)};g.use[1]=g.bot.m.use;hud();if(g.use[1])dica('dele','O adversário vai usar um poder! Ele avisa antes, e você ainda pode mudar a sua jogada.')}},350);
 }
 function confirmPlan(){
   if(!G||G.phase!=='plan')return;drag=null;sel=-1;pick=null;
@@ -436,11 +439,14 @@ function after(g){
   if(over()){
     jogou(G);if(G.cup)return cupEnd();
     const bt=[['Revanche',()=>N?askRematch():begin(G.solo)]];if(G.plays?.length)bt.push(['Ver replays',replays]);bt.push([N?'Sair da sala':fila?'Voltar ao salão':'Voltar ao início',N?quit:fila?telaSalao:menu]);
+    if(G.prim)return show(`<h2>${lead===0?'Você venceu!':lead<0?'Empate!':'Faltou pouco!'}</h2><p>Placar final: ${a} a ${b}. ${lead===0?'Primeira vitória, e já de tutorial completo.':'O tutorial está completo. Que tal uma revanche?'}</p>`,[...(lead===0?[['Jogar online',lobby],['Jogar offline',offline]]:[['Revanche',estreia],['Jogar offline',offline]]),...(G.plays?.length?[['Ver replays',replays]]:[]),['Voltar ao início',menu]]);
     show(`<h2>${lead<0?'Empate!':N?lead===N.me?'Você venceu!':'Você perdeu':`${NAME[lead]} venceu!`}</h2><p>Placar final: ${a} a ${b}, em ${G.round} rodadas.</p>${baixe()}`,bt);ligaBaixe();
     if(N&&R?.rev?.[N.j+1]?.[N.me])waitRematch();return N&&onRoom(R);
   }
-  forward(g);openRound();
-  if(g<0&&G.round===21)flash('Gol de ouro! Quem marcar primeiro ganha, e os gols ficam mais largos a cada rodada.');
+  forward(g);
+  if(G.round===21&&(G.prim||!S.dicas.ouro)&&(G.solo||!G.net)&&!G.cup){S.dicas.ouro=1;keep();G.phase='done';G.end={b:copy(G.b),items:G.items,inv:G.inv};hud();return aviso('Gol de ouro!',[['Empate','depois das 20 rodadas'],['1 gol','decide: quem marcar primeiro ganha'],['Gol maior','a cada rodada, para não demorar']],'São até 5 rodadas extras.','Vamos lá',openRound)}
+  openRound();
+  if(G.round===21)flash('Gol de ouro! Quem marcar primeiro ganha, e os gols ficam mais largos a cada rodada.');
 }
 /* Convite para o app, só no site. DESLIGADO até o app ficar público: em teste fechado, o link da loja não abre para todos */
 const CONVITE=false,IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
@@ -748,63 +754,90 @@ let pausa=false;
 function options(){
   if(!G||!$('over').hidden)return;const N=G.net,T=G.tut;drag=null;pausa=!N;if(pausa)Som.slide(0);
   const volta=()=>{pausa=false;$('over').hidden=true;hud()},sai=()=>{pausa=false;if(G.cup&&G.phase==='plan'&&deadline&&K.jogo){K.jogo.resta=deadline-performance.now();saveCup()}T?menu():G.cup?cup():N?quit():fila?telaSalao():menu()};
-  show(`<h2>${T?'Treino':pausa?'Partida pausada':'Opções'}</h2><p>${T?'Você pode voltar ao tutorial quando quiser.':G.cup?'Se sair, a partida fica guardada com este placar e continua desta rodada.':G.mesa?'O tempo continua correndo. Se você sair, conta como derrota e você deixa a mesa.':N?'O tempo continua correndo. Se você sair, a partida acaba para os dois.':fila?'Se sair, esta partida se perde, mas você não perde o seu lugar no salão.':'Se sair, esta partida se perde.'}</p>${ajustes()}`,
-    [['Continuar',volta],[T?'Sair do treino':G.mesa?'Sair da mesa':N?'Sair da sala':G.cup?'Sair e continuar depois':'Sair da partida',sai],...(G.cup?[['Desistir da partida',desistir]]:[])]);ligaAjustes();
+  show(`<h2>${T?'Tutorial':pausa?'Partida pausada':'Opções'}</h2><p>${T?'Você pode voltar ao tutorial quando quiser.':G.cup?'Se sair, a partida fica guardada com este placar e continua desta rodada.':G.mesa?'O tempo continua correndo. Se você sair, conta como derrota e você deixa a mesa.':N?'O tempo continua correndo. Se você sair, a partida acaba para os dois.':fila?'Se sair, esta partida se perde, mas você não perde o seu lugar no salão.':'Se sair, esta partida se perde.'}</p>${ajustes()}`,
+    [['Continuar',volta],[T?'Sair do tutorial':G.mesa?'Sair da mesa':N?'Sair da sala':G.cup?'Sair e continuar depois':'Sair da partida',sai],...(G.cup?[['Desistir da partida',desistir]]:[])]);ligaAjustes();
 }
 
-/* ---------- Treino: três jogadas em que sempre dá para marcar ---------- */
-const LESSON=[null,
-  {put:{3:[W-430,H/2+30],8:[W-250,H/2+30]},only:[3],say:'Toque na Manteiga, puxe para trás e solte. Ela vai para o lado contrário, como na sinuca.',then:'Isso! Agora toque em Confirmar.',from:3},
-  {put:{0:[150,H/2],2:[W-560,H/2+140],8:[W-430,H/2-20]},only:[],inv:['ven'],say:'Agora um poder: o Vento. Toque no botão do ventilador.',then:'Ventilador apontado. Toque em Confirmar e veja a bola voar.'},
-  {put:{0:[110,H/2],1:[W-520,H/2-150],2:[W-540,H/2+150],3:[W-400,H/2+10],8:[W-290,H/2],4:[W-90,H/2-130],7:[W-480,H/2+250]},only:[0,1,2,3],inv:['fer'],say:'Jogo de verdade: mire quantos bonecos quiser. Tudo se mexe junto, até o adversário.',then:'Quando estiver bom, toque em Confirmar.',from:3}];
+/* ---------- Tutorial: 5 passos, desenho do dono ----------
+   LESSON são as jogadas guiadas (o passo 3 tem duas: pegar e usar o poder); o passo 5 é uma partida de verdade no Fácil (G.prim).
+   ok diz se a jogada deu certo: quando não daria, lesson.go corrige a mira de leve, e bem mais depois de dois erros. */
+const PASSOS=5,LESSON=[null,
+  {p:1,put:{3:[W-430,H/2+30],8:[W-250,H/2+30]},only:[3],say:'Toque na Manteiga, puxe para trás e solte. Ela vai para o lado contrário, como na sinuca.',then:'Isso! Agora toque em Confirmar.',from:3,ok:(w,g)=>g===0,erro:'Quase! Mire na bola, na direção do gol da direita.',fim:'Gol! É assim que se chuta.'},
+  {p:2,put:{0:[190,120],3:[190,280],2:[190,440],1:[190,600],4:[720,120],5:[720,280],6:[720,440],7:[720,600],8:[W/2-90,H/2]},rival:['man','man','man','man'],only:[0,1,2,3],etiqueta:true,say:'São 4 categorias. Puxe um boneco: os quatro vão dar o mesmo chute. Compare!',then:'Toque em Confirmar e veja a diferença.',durante:'O Pesado empurra tudo. O Rápido chega antes. O Refletor quica. O Cúbico gira e bate torto.',from:0,ok:()=>true,fim:'Cada categoria tem a sua hora. Misture no seu time!'},
+  {p:3,put:{3:[W/2-230,H/2+30],8:[W-200,150]},item:'ven',only:[3],say:'Os poderes aparecem na linha do meio. Mire no ventilador e encoste nele para pegar.',then:'Toque em Confirmar para ir buscar.',from:3,ok:w=>w.inv[0].length>0,erro:'Quase! Mire bem no ventilador, na linha do meio.',fim:'Pegou! Agora ele é seu.'},
+  {p:3,put:{0:[150,H/2],2:[W-560,H/2+140],8:[W-430,H/2-20]},only:[],inv:['ven'],vento:true,say:'Hora de usar: toque no botão do ventilador.',then:'Ventilador apontado. Toque em Confirmar e veja a bola voar.',ok:(w,g)=>g===0,erro:'Quase! Ponha o ventilador atrás da bola e aponte para o gol da direita.',fim:'Que ventania! Cada poder faz uma coisa diferente.'},
+  {p:4,put:{0:[300,130],2:[620,70],3:[W-420,H-120],8:[430,H/2],6:[660,H/2]},only:[0],rival:['gel','tpa','man','sal'],inimigo:[6,[-240,0]],say:'Agora defenda! A seta é o chute dele. Ponha o Saleiro no caminho.',then:'Toque em Confirmar e segure essa!',from:0,dir:[-.35,.94],ok:(w,g)=>g!==1,erro:'Passou! Ponha o Saleiro no caminho da bola, na frente do gol da esquerda.',fim:'Que defesa! No jogo de verdade a mira dele fica escondida: você precisa adivinhar.'}];
 function tutorial(){
   const team=[['sal','tpa','gel','man'],['gel','tpa','sal','man']];
   G={v:5,tut:1,solo:false,timed:false,team,form:['equ','equ'],score:[0,0],round:1,turn:0,first:0,phase:'',b:null,items:[],inv:[[],[]],aims:blank(),use:[null,null]};lesson.start(1);
 }
 const lesson={
   start(n){
-    const L=LESSON[n];G.tut=n;G.round=1;G.items=[];G.inv=[[...(L.inv||[])],[]];G.aims=blank();G.use=[null,null];note='';
+    if(n>=LESSON.length)return estreia();
+    const L=LESSON[n];G.tut=n;G.fala='';G.round=1;G.team[1]=L.rival||['gel','tpa','sal','man'];G.items=L.item?[{k:L.item,x:W/2,y:H/2+30}]:[];G.inv=[[...(L.inv||[])],[]];G.aims=blank();G.use=[null,null];note='';
+    if(L.inimigo)G.aims[L.inimigo[0]]=[...L.inimigo[1]]; // fica à mostra desde o começo
     // quem não entra na jogada espera longe, fora do caminho da bola
     G.b=kickoff(G.team,G.form).map((o,i)=>{const q=L.put[i];return q?{...o,x:q[0],y:q[1]}:{...o,x:o.t?W-150-(i-4)*95:140+i*95,y:o.t?i%2?60:H-60:i%2?H-60:60}});
     bodies=copy(G.b);sel=-1;pick=null;drag=null;deadline=0;G.phase='plan';G.turn=0;$('over').hidden=true;$('clock').textContent='';hud();fit();
   },
-  ready(){return G.tut===2?!!G.use[0]:G.aims.slice(0,4).some(Boolean)},
-  score(aims,use){const w=newWorld(G,aims,[use,null]);w.half=halfNow();let g=-1;while(g<0&&!ended(w))g=step(w);return g===0},
-  go(){ // procura, perto do que a pessoa mirou, a jogada mais parecida que termina em gol
+  ready(){return LESSON[G.tut].vento?!!G.use[0]:G.aims.slice(0,4).some(Boolean)},
+  score(aims,use){const w=newWorld(G,aims,[use,null]);w.half=halfNow();let g=-1;while(g<0&&!ended(w))g=step(w);return LESSON[G.tut].ok(w,g)},
+  go(){ // procura, perto do que a pessoa mirou, a jogada mais parecida que dá certo
     if(!lesson.ready()){hud();return}
-    const turn=(x,y,a)=>[x*Math.cos(a)-y*Math.sin(a),x*Math.sin(a)+y*Math.cos(a)],A=G.aims.map(v=>v&&[...v]),u=G.use[0]&&{...G.use[0]};
-    if(G.tut===3){A[4]=[0,60];A[7]=[-90,-40]} // o adversário se mexe, mas não atrapalha
+    const L=LESSON[G.tut],turn=(x,y,a)=>[x*Math.cos(a)-y*Math.sin(a),x*Math.sin(a)+y*Math.cos(a)],A=G.aims.map(v=>v&&[...v]),u=G.use[0]&&{...G.use[0]};
+    if(L.etiqueta)for(let i=0;i<4;i++)A[i]=[AIM,0]; // todos levam o mesmo chute
     let best=null;
     if(!lesson.score(A,u)){
-      const i=G.tut===2?-1:A[3]?3:A.findIndex((v,n)=>n<4&&v),b=G.b;
-      find:for(let d=0;d<=(G.miss>1?90:40);d++)for(const z of d?[1,-1]:[1])for(const f of [1,1.25,1.6,2.2,3.5]){
+      const i=L.vento?-1:A[L.only[0]]?L.only[0]:A.findIndex((v,n)=>n<4&&v),b=G.b;
+      find:for(let d=0;d<=(G.miss>1?90:40);d++)for(const z of d?[1,-1]:[1])for(const f of L.inimigo?G.miss>1?[1,.8,1.25,.6,1.6,2.2,3.5,6,.4]:[1,.8,1.25,.6,1.6,2.2]:[1,1.25,1.6,2.2,3.5]){
         const a=z*d*Math.PI/90,T=A.map(v=>v&&[...v]);let v=u&&{...u};
         if(i<0){[v.dx,v.dy]=turn(u.dx,u.dy,a);if(f>1)break}
-        else{const q=turn(...A[i],a),L=Math.hypot(...q),n=Math.min(AIM,L*f);T[i]=[q[0]/L*n,q[1]/L*n]}
+        else{const q=turn(...A[i],a),N=Math.hypot(...q),n=Math.min(AIM,N*f);T[i]=[q[0]/N*n,q[1]/N*n]}
         if(lesson.score(T,v)){best=[T,v];break find}
       }
-      if(!best&&G.tut===2&&(G.miss>1||G.use[0].x>b[8].x-60)){ // ventilador na frente da bola: puxa para trás dela
+      if(!best&&L.vento&&(G.miss>1||G.use[0].x>b[8].x-60)){ // ventilador na frente da bola: puxa para trás dela
         const v={...u,x:b[8].x-150,y:b[8].y,dx:1,dy:0};if(lesson.score(A,v))best=[A,v]}
     }
     G.aims=best?best[0]:A;G.use=[best?best[1]:u,null];play();
   },
   after(g){
-    if(g!==0){G.miss=(G.miss||0)+1;lesson.start(G.tut);$('tip').textContent=G.tut===2?'Quase! Ponha o ventilador atrás da bola e aponte para o gol da direita.':'Quase! Mire na bola, na direção do gol da direita.';return}
-    G.miss=0;if(G.tut<3)return lesson.start(G.tut+1);
-    S.tut=true;keep();G=null;bodies=homeTeam();hud();fit();
-    show('<h2>Você já sabe jogar!</h2><p>Mire, use os poderes e ganhe quem fizer 3 gols primeiro ou estiver na frente depois de 20 rodadas.</p>',[['Jogar online',lobby],...(Lan.on?[['Jogar em LAN',perto]]:[]),['Campeonato',()=>cup()],['Contra o computador',()=>setup(0,true)],['Voltar ao início',menu]],true);
+    const L=LESSON[G.tut],n=G.tut,w={inv:G.end.inv},eu=G;
+    if(!L.ok(w,g)){G.miss=(G.miss||0)+1;lesson.start(n);G.fala=L.erro;coach();return}
+    G.miss=0;G.fala=L.fim;coach();clearTimeout(auto);auto=setTimeout(()=>{if(G===eu&&G.tut===n&&G.phase==='done')lesson.start(n+1)},L.durante||L.inimigo?4200:2400);
   }
 };
-function coach(){ // balão com a instrução do momento
-  const L=LESSON[G.tut],e=$('tip');e.hidden=G.phase!=='plan';if(e.hidden)return;
-  e.textContent=lesson.ready()?L.then:G.tut===2&&pick!==null?'Ponha o ventilador atrás da bola e, sem soltar, puxe para trás para apontar.':L.say;
-  $('ok').disabled=!lesson.ready();
+function coach(){ // balão com o passo e a instrução do momento
+  const L=LESSON[G.tut],e=$('tip'),plan=G.phase==='plan',t=G.fala&&(!plan||!lesson.ready())?G.fala:plan?lesson.ready()?L.then:L.vento&&pick!==null?'Ponha o ventilador atrás da bola e, sem soltar, puxe para trás para apontar.':L.say:L.durante;
+  if(plan&&lesson.ready())G.fala='';e.hidden=!t;
+  if(t){const k=G.tut+t;if(e.dataset.k!==k||!e.firstElementChild){e.dataset.k=k;e.innerHTML=`<span class="passos" aria-label="Passo ${L.p} de ${PASSOS}">${Array.from({length:PASSOS},(_,i)=>`<i class="${i+1<L.p?'foi':i+1===L.p?'vez':''}"></i>`).join('')}</span><span>${t}</span>`}}
+  if(plan)$('ok').disabled=!lesson.ready();
 }
-function ghost(now){ // mostra o gesto: um dedo puxando o boneco para trás
-  if(!G?.tut||G.phase!=='plan'||drag||lesson.ready())return;const L=LESSON[G.tut];if(L.from===undefined&&pick===null)return;
-  const o=L.from!==undefined?bodies[L.from]:{x:bodies[8].x-150,y:bodies[8].y,t:0,r:30},t=(now/1650)%1,e=Math.min(1,Math.max(0,(t-.15)/.5)),k=e*e*(3-2*e),x=o.x-k*130;
-  c.globalAlpha=t>.85?(1-t)/.15:Math.min(1,t/.1);if(k>.1)arrow(o,[k*170,0]);
-  const [u,v,q]=view.pr(x,o.y,10);c.beginPath();c.arc(u,v,Math.max(13,22*q),0,7);c.fillStyle='#fffffff0';c.fill();c.lineWidth=3;c.strokeStyle='#14213d';c.stroke();c.globalAlpha=1;
+function pular(){
+  if(!G?.tut||!$('over').hidden)return;pausa=true;Som.slide(0);const fica=()=>{pausa=false;$('over').hidden=true;hud()};
+  show('<h2>Pular?</h2><p>O tutorial fica na tela inicial, se quiser rever depois.</p>',[['Continuar o tutorial',fica],['Pular este passo',()=>{pausa=false;clearTimeout(auto);anim=null;endCheer();Som.slide(0);lesson.start(LESSON.findIndex((q,i)=>i>G.tut&&q.p>LESSON[G.tut].p)+1?LESSON.findIndex((q,i)=>i>G.tut&&q.p>LESSON[G.tut].p):LESSON.length)}],['Sair do tutorial',()=>{pausa=false;S.tut=true;keep();menu()}]]);
+}
+/* Passo 5: a primeira partida, com as regras de verdade. Os avisos são grandes, a pedido do dono, e o relógio espera a pessoa ler */
+function estreia(){
+  clearTimeout(auto);const team=[['sal','tpa','gel','man'],['sal','tpa','gel','man']],form=['equ','equ'];S.tut=true;keep();
+  G={v:5,solo:true,prim:true,level:0,timed:true,team,form,score:[0,0],round:1,turn:0,phase:'done',b:kickoff(team,form),items:[],inv:[[],[]],aims:blank(),use:[null,null],nomes:['','Computador']};G.end={b:copy(G.b),items:[],inv:[[],[]]};bodies=copy(G.b);note='';hud();fit();
+  aviso('Agora é para valer!',[['15 s','para definir cada jogada'],['3 gols','e você ganha na hora'],['20 rodadas','e ganha quem tiver mais gols']],'Você é o Ketchup, contra o computador.','Começar',openRound);
+}
+function aviso(tit,linhas,txt,bt,vai){
+  show(`<h2>${tit}</h2><div class="regras">${linhas.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('')}</div>${txt?`<p>${txt}</p>`:''}`,[[bt,()=>{$('over').hidden=true;vai()}]]);$('card').classList.add('avisao');
+}
+/* Dicas da primeira vez, uma vez cada uma, em qualquer partida contra o computador ou online */
+function dica(k,t){if(S.dicas[k]||!G||G.tut||!G.solo&&!G.net)return;S.dicas[k]=1;keep();setTimeout(()=>G&&G.phase==='plan'&&flash(t),500)}
+function dicasDaRodada(){
+  if(G.items.length)dica('item','Surgiu um poder na linha do meio! Encoste um boneco nele para pegar.');
+  else if(G.inv[0].length&&!G.net||G.net&&G.inv[G.net.me].length)dica('usar','Você tem um poder! Toque no botão dele para usar. Vale um por rodada.');
+}
+function ghost(now){ // mostra o gesto: um dedo puxando o boneco para trás. No passo 2, também as etiquetas das categorias
+  if(!G?.tut)return;const L=LESSON[G.tut];
+  if(L.etiqueta)for(let i=0;i<4;i++){const o=bodies[i],[u,v,q]=view.pr(o.x,o.y,TYPES[o.k].h+34),n=CATEG[o.k];c.font=`800 ${Math.max(11,24*q)}px Figtree,sans-serif`;c.textAlign='center';c.textBaseline='middle';const w=c.measureText(n).width+16,h=Math.max(16,34*q);c.beginPath();c.roundRect(u-w/2,v-h/2,w,h,h/2);c.fillStyle={sal:'#46536b',man:'#ffc21a',tpa:'#2f7a24',gel:'#bfe6f7'}[o.k];c.fill();c.fillStyle=o.k==='sal'||o.k==='tpa'?'#fff':'#14213d';c.fillText(n,u,v+1);c.textAlign='left';c.textBaseline='alphabetic'}
+  if(G.phase!=='plan'||drag||lesson.ready())return;if(L.from===undefined&&pick===null)return;const [dx,dy]=L.dir||[1,0];
+  const o=L.from!==undefined?bodies[L.from]:{x:bodies[8].x-150,y:bodies[8].y,t:0,r:30},t=(now/1650)%1,e=Math.min(1,Math.max(0,(t-.15)/.5)),k=e*e*(3-2*e),x=o.x-k*130*dx,y=o.y-k*130*dy;
+  c.globalAlpha=t>.85?(1-t)/.15:Math.min(1,t/.1);if(k>.1)arrow(o,[k*170*dx,k*170*dy]);
+  const [u,v,q]=view.pr(x,y,10);c.beginPath();c.arc(u,v,Math.max(13,22*q),0,7);c.fillStyle='#fffffff0';c.fill();c.lineWidth=3;c.strokeStyle='#14213d';c.stroke();c.globalAlpha=1;
 }
 
 /* ---------- Online ---------- */
@@ -1419,7 +1452,7 @@ function draw(now=performance.now()){
   [...bodies.map((o,i)=>[view.pr(o.x,o.y)[1],o,i]),...items.map(o=>[view.pr(o.x,o.y)[1],o,-1])].sort((a,b)=>a[0]-b[0]).forEach(([,o,i])=>{if(i<0){const [x,y,k]=view.pr(o.x,o.y,24+4*Math.sin(now/300));icon(o.k,x,y,21*k)}else if(o.t<0)drawBall(o);else piece(o,i,plan,ball,joy(o,i,now))});
   for(const q of parts){const [x,y,k]=view.pr(q.x,q.y,q.z);c.globalAlpha=Math.min(1,q.l*2);c.beginPath();c.arc(x,y,3*k,0,7);c.fillStyle=q.p?q.p[0]:'#fff';c.fill();c.lineWidth=k;c.strokeStyle=q.p?q.p[1]:'#5b6b86';c.stroke()}c.globalAlpha=1;
   // miras: só do time da vez; na revelação, as dos dois
-  if(plan||rev)G.aims.forEach((a,i)=>{if(a&&(rev||bodies[i].t===G.turn))arrow(bodies[i],a)});
+  if(plan||rev)G.aims.forEach((a,i)=>{if(a&&(rev||G.tut||bodies[i].t===G.turn))arrow(bodies[i],a)});
   ghost(now);
 }
 function arrow(o,[ax,ay]){
@@ -1504,7 +1537,7 @@ function target(x,y,i){ // escolhe onde o poder age
 [0,1].forEach(j=>$('p'+j).onclick=()=>{ // toca para usar, toca de novo para desistir
   const u=G.use[G.turn],on=pick===j||u&&u.slot===j;G.use[G.turn]=null;pick=on?null:j;hud();
 });
-$('ok').onclick=confirmPlan;$('gear').onclick=options;$('undo').onclick=undo;
+$('ok').onclick=confirmPlan;$('gear').onclick=options;$('pula').onclick=pular;$('undo').onclick=undo;
 $('clear').onclick=()=>{G.aims=G.aims.map((a,i)=>bodies[i].t===G.turn?null:a);G.use[G.turn]=null;pick=null;hud()};
 $('stop').onclick=replays;
 $('cfg').onclick=config;$('insta').href=App.insta;Som.volume(S.vol.fx,S.vol.mu);Som.mute(S.mute);

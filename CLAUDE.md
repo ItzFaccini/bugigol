@@ -13,7 +13,7 @@
 - Mudou `database.rules.json`? Rode `testes/seguranca.js`. Mudou o fluxo online? Rode os bots com pelo menos quatro partidas.
 - `banco_simulado.js` precisa de `firebase-server` com `firebase@7`, instalados fora do projeto.
 - Gol não abre painel: `cheer` roda a comemoração por `CHEER` segundos e o jogo segue sozinho. Painel só no fim da partida.
-- Treino (`LESSON`, `lesson`): sempre dá para fazer gol. A mira do jogador é corrigida de leve e, depois de dois erros, a correção fica bem mais forte. Mexeu na física ou no campo? Teste as três jogadas com miras boas e ruins.
+- Tutorial (`LESSON`, `lesson`, `estreia`), a pedido do dono: 5 passos (chutar, as quatro categorias, pegar e usar poder, defender e uma partida de verdade). A mira é corrigida de leve e, depois de dois erros, bem mais forte: sempre dá para passar. O passo 5 (`G.prim`) é partida completa contra o computador no Fácil, com relógio e avisos grandes (`aviso`): 15 s por jogada, 3 gols ou mais gols em 20 rodadas, e gol de ouro explicado no empate. O dono não quer que a tela diga que está no Fácil. Botão Pular sempre à vista. `dica` mostra cada dica só uma vez, nas primeiras partidas. Mexeu na física ou no campo? Rode `python3 testes/tutorial.py`.
 - A mesa não tem borda de madeira, a pedido do dono: a bola quica na linha azul.
 - A cozinha é desenhada uma vez só, em `kitchen()`, e reaproveitada. Não desenhe nada pesado dela a cada quadro.
 - Replay só no fim da partida (`replays`), a pedido do dono: durante o jogo não dava tempo. Todas as rodadas ficam guardadas em `G.plays` por `keepRound`, inclusive ao voltar para uma sala. A pessoa marca as que quer e baixa um vídeo só; os gols já vêm marcados. Rodada sem gol não tem câmera lenta nem comemoração.
