@@ -40,7 +40,7 @@
   - Mata-mata: gol de ouro até alguém marcar. Mostrar no chaveamento, antes da final.
   - Mexe em `fase()` e no fim da copa: campeonatos já salvos precisam continuar abrindo. Rodar `testes/campeonato.py`.
   - Prêmio pelo 3º lugar: só se o dono definir (ele cuida das recompensas).
-  - Jogador em 3º: animação do pódio com os técnicos do 1º, 2º e 3º, cada um com uma medalha pendurada no pescoço (decisão do dono, 30/12/2026). Ouro, prata e bronze. A fita usa `faixa`/`friso`, para não ficar atrás do corpo; conferir nos 16 técnicos.
+  - Jogador em 3º: animação do pódio com os técnicos do 1º, 2º e 3º, cada um com uma medalha do tipo roseta, aquela fita de premiação COLADA no peito, com as duas pontas penduradas (decisão do dono, 30/12/2026; antes seria no pescoço). Ouro, prata e bronze, com 1, 2 e 3 no centro. Um desenho só, pintado por cima do corpo (como `selo`), com a posição ajustada em cada um dos 16 técnicos, sem tapar rosto nem emblema.
   - A CONFIRMAR: o que aparece quando o jogador fica em 2º. Sugestão minha: o mesmo pódio. Em 4º, ou eliminado antes, segue a tela de hoje.
 - (outros bugs e pedidos que o dono mandar)
 
