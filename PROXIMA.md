@@ -30,6 +30,10 @@
   - Exige: configurar os serviços do Play Games na Play Console (com o ok do dono), atualizar `docs/privacidade.html` e o formulário de segurança dos dados ANTES de publicar, mudar as regras do banco (ok do dono) e a nota "Não mostra nomes" no CLAUDE.md. Limitar o tamanho do nome e nunca tratá-lo como HTML.
   - O dono quer isso na MESMA atualização dos consertos, não numa seguinte (29/12/2026).
   - Adjetivo concordando com o objeto (Pipoca Maluca, Pneu Maluco). Não pode cobrir os técnicos.
+- Fim do campeonato, quando o jogador é campeão (pedido do dono, 30/12/2026): cena com o time dele comemorando em volta da taça, dois bonecos de cada lado e o técnico atrás da taça.
+  - Usar os 4 bonecos que ele escalou na final, cada um com a comemoração própria (`FESTA`), e a do técnico (`TEC`).
+  - Pintar de trás para a frente: técnico, taça, bonecos. A taça não pode tapar o rosto do técnico.
+  - Sugestões minhas, a confirmar: papel picado nas cores do time, som de torcida e botão para baixar a cena em pé, para stories.
 - (outros bugs e pedidos que o dono mandar)
 
 ## Ideias, esperando decisão do dono
