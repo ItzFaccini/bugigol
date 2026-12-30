@@ -159,7 +159,7 @@ body:not(.casa) #canto,main:not(:has(#over.home:not([hidden]))) #canto{display:n
 <footer><span id="msg"></span><div id="chips"><button id="p0"></button><button id="p1"></button></div><div><button id="undo">Voltar atrás</button><button id="clear">Limpar</button><button class="main" id="ok">Confirmar</button></div></footer>
 <div id="tv" hidden><canvas id="tvf" width="48" height="27" aria-hidden="true"></canvas><canvas id="tvc" aria-label="Replay do gol"></canvas><button id="stop">Voltar</button></div>
 <script src="app.js?v=6"></script>
-<script src="regras.js?v=6"></script>
+<script src="regras.js?v=7"></script>
 <script src="som.js?v=3"></script>
 <script src="video.js?v=2"></script>
 <script src="comodos.js?v=17"></script>
@@ -351,7 +351,7 @@ const tally=v=>v.forEach((n,t)=>$('s'+t).textContent=n);
 function hud(){
   dress();nomes();layout();document.body.classList.toggle('tuto',!!G?.tut);Som.musica(G?'jogo':'menu',!!tv);
   document.querySelector('footer').hidden=document.querySelector('header').hidden=!G||G.phase==='prep';tally(G?G.score:[0,0]);
-  $('round').textContent=!G?'':G.tut?`Tutorial: passo ${LESSON[G.tut].p} de ${PASSOS}`:G.round>20?`Gol de ouro${G.cup?'':` ${G.round-20} de 5`}`:`Rodada ${G.round} de 20`;if(!G)$('clock').textContent='';
+  $('round').textContent=!G?'':G.tut?`Tutorial: passo ${LESSON[G.tut].p} de ${PASSOS}`:G.round>20?`Gol de ouro${G.cup||G.mesa?'':` ${G.round-20} de 5`}`:`Rodada ${G.round} de 20`;if(!G)$('clock').textContent='';
   share();const back=canUndo();$('undo').hidden=!back;const foe=G&&(G.phase==='plan'||G.phase==='wait')&&G.use[1-G.turn],hint=foe?`${NAME[1-G.turn]} vai usar ${POW[foe.k].nome}! `:'';const p=!!G&&G.phase==='plan',u=p&&G.use[G.turn];$('ok').disabled=false;$('ok').hidden=$('clear').hidden=$('chips').hidden=!p;
   if(p)[0,1].forEach(j=>{const k=G.inv[G.turn][j],b=$('p'+j);b.className=k?(pick===j||u&&u.slot===j?'has on':'has'):'';b.disabled=!k;
     b.setAttribute('aria-label',k?POW[k].nome:'Espaço para poder');b.innerHTML=k?`<canvas data-p="${k}"></canvas><span class="balao" aria-hidden="true"><b>${POW[k].nome}</b>${POW[k].faz}</span>`:''});
@@ -430,7 +430,7 @@ function salt(dt,now){ // o Saleiro joga sal para cima; o sal cai e fica na mesa
   parts=parts.filter(q=>q.l>0);
 }
 const hop=v=>v<2.4?Math.abs(Math.sin(v*7))*24:0;
-const over=()=>{const [a,b]=G.score;return a>=3||b>=3||(G.round>=20&&(a!==b||!!G.liga))||(!G.cup&&G.round>=25)};
+const over=()=>{const [a,b]=G.score;return a>=3||b>=3||(G.round>=20&&(a!==b||!!G.liga))||(!G.cup&&!G.mesa&&G.round>=25)}; // no mata-mata e no salão não há empate: o gol de ouro segue até alguém marcar
 function forward(g){G.b=g>=0?kickoff(G.team,G.form):G.end.b;G.items=G.end.items;G.inv=G.end.inv;G.bot=null;G.round=G.cup?Math.min(25,G.round+1):G.round+1} // na copa não tem empate: o gol de ouro continua
 let auto=0,tipT=0,inGame=null;
 function after(g){
@@ -1047,11 +1047,11 @@ function minhaVez(){ // na espera, a cada segundo: já posso sentar?
   const livres=[];for(let n=1;n<=Online.MESAS;n++)if(!l.mesas[n])livres.push(n);const n=livres[k/2];if(n)sentar(n);
 }
 function chegou(me){const f=fila;f.modo='jogo';f.veio=!!G?.solo;desliga(f);paraJogo();Som.toast();if(me)enter(1);else Online.comeca()}
-/* Fim de uma partida de mesa. No empate, fica quem tinha mais vitórias; se forem iguais, quem já estava na mesa */
+/* Fim de uma partida de mesa. Não há empate: o gol de ouro segue até alguém marcar */
 function fimMesa(lead,motivo){
   const me=G.net.me,s=G.seg;
   if(!G.fim){
-    const fica=lead>=0?lead:s[1]>s[0]?1:0;G.fim={fica,lead,motivo};if(motivo)G.end={b:copy(bodies),items:[],inv:[[],[]]};G.phase='done';
+    const fica=lead;G.fim={fica,lead,motivo};if(motivo)G.end={b:copy(bodies),items:[],inv:[[],[]]};G.phase='done';
     fila.seg=[0,1].map(t=>t===fica?s[t]+(lead===t?1:0):0);fila.v=fila.seg[me];liga(fila).catch(e=>console.warn(e));
   }
   const eu=G.fim.fica===me,[a,b]=G.score,m=G.fim.motivo,n=Online.mesa;lead=G.fim.lead;G.fim.ate=performance.now()+PAUSA;hud();

@@ -47,7 +47,7 @@ async def main():
         async def acaba(A,B,placar):
             la=await A.evaluate("GG.net.me")
             for pg in (A,B):
-                await pg.wait_for_selector('#ok:visible',timeout=20000);await pg.evaluate("s=>{GG.score=s;GG.round=25;GG.aims=GG.aims.map(()=>null)}",placar if la==0 else placar[::-1])
+                await pg.wait_for_selector('#ok:visible',timeout=20000);await pg.evaluate("s=>{GG.score=s;GG.round=Math.max(25,GG.round);GG.aims=GG.aims.map(()=>null)}",placar if la==0 else placar[::-1])
             for pg in (A,B):await pg.evaluate("document.getElementById('ok').click()")
             async def f():return await fim(A) and await fim(B)
             return await ate(f)
@@ -74,7 +74,14 @@ async def main():
         ok('C vence A',await acaba(C,A,[1,0]));await A.click('#c0');await C.wait_for_timeout(400);await C.click('#c0');ok('C fica na 12 e B entra, saindo do treino',await juntos(C,B) and list(mesas())==[12],mesas());print('   B vê:',await B.inner_text('#tip'))
         await A.click('#acoes >> text=Sair da espera');await A.wait_for_timeout(500);ok('espera vazia',espera()==[],espera())
         r1=await C.evaluate("[GG.room,GG.bola||'']");ok('B vence C',await acaba(B,C,[2,0]));await C.click('#c0');await B.click('#c0');ok('ninguém na espera: revanche',await juntos(B,C) and await B.evaluate('GG.net.j')==1);r2=await C.evaluate("[GG.room,GG.bola||'']");ok('na revanche troca quem escolhe',r1!=r2 and ('gar' in (r1[0],r2[0])) and ('qua' in (r1[1],r2[1])),[r1,r2])
-        ok('empate: fica B, que vinha de vitória',await acaba(B,C,[1,1]) and 'Você fica na mesa 12' in await B.inner_text('#card'),await B.inner_text('#card'))
+        # sem empate no salão: da rodada 25 em diante o gol de ouro continua, igual nos dois aparelhos
+        for pg in (B,C):await pg.wait_for_selector('#ok:visible',timeout=20000);await pg.evaluate("GG.score=[1,1];GG.round=25")
+        for n in (26,27,28):
+            for pg in (B,C):await pg.evaluate("GG.aims=GG.aims.map(()=>null);document.getElementById('ok').click()")
+            async def segue():return all([await pg.evaluate("n=>GG.round===n&&GG.phase==='plan'",n) for pg in (B,C)])
+            ok(f'gol de ouro continua na rodada {n}',await ate(segue),[await pg.evaluate("[GG.round,GG.phase]") for pg in (B,C)])
+        e=[await pg.evaluate("[document.getElementById('round').textContent,JSON.stringify(GG.b),goalHalf(GG.round)]") for pg in (B,C)];ok('mesma mesa nos dois, com o gol no tamanho máximo',e[0]==e[1] and e[0][0]=='Gol de ouro' and e[0][2]==248,e)
+        ok('gol de ouro: fica B',await acaba(B,C,[2,1]) and 'Você fica na mesa 12' in await B.inner_text('#card'),await B.inner_text('#card'))
         # chega gente durante a espera pela revanche
         await B.click('#c0');await diz(B,'revanche',5);await A.click('#acoes >> text=Esperar minha vez');ok('chegou A enquanto B esperava a revanche',await juntos(B,A));ok('C vai para a espera sozinho',await diz(C,'Você é o próximo',20),await rec(C))
         # D senta em mesa aberta; quem espera vai para lá
@@ -127,7 +134,7 @@ async def main():
                 for t in range(260):
                     await L[i].evaluate(PRONTO)
                     if await L[i].evaluate("!!window.GG?.mesa&&!GG.fim&&!document.getElementById('ok').hidden&&document.getElementById('over').hidden"):
-                        await L[i].evaluate("s=>{GG.score=s;GG.round=25;GG.aims=GG.aims.map(()=>null);document.getElementById('ok').click()}",[2,v%2]);break
+                        await L[i].evaluate("s=>{GG.score=s;GG.round=Math.max(25,GG.round);GG.aims=GG.aims.map(()=>null);document.getElementById('ok').click()}",[2,v%2]);break
                     await asyncio.sleep(.15)
                 for t in range(200):
                     if await fim(L[i]):await asyncio.sleep((i*7%5)*.4);await L[i].evaluate("document.getElementById('c0').click()");break

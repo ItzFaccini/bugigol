@@ -109,7 +109,7 @@ function step(w){ // devolve o time que marcou, ou -1
 }
 const ended=w=>w.t>=MAXT||w.t>=w.min&&still(w.b);
 function simulate(g,aims,use){const w=newWorld(g,aims,use);let r=-1;while(r<0&&!ended(w))r=step(w);return {w,g:r}}
-const goalHalf=r=>108+(r>20?(r-20)*28:0);
+const goalHalf=r=>108+(r>20?(Math.min(r,25)-20)*28:0); // cresce até a rodada 25 e para
 function clampAim(dx,dy){const d=Math.sqrt(dx*dx+dy*dy);return d>AIM?[dx/d*AIM,dy/d*AIM]:[dx,dy]}
 function dropItem(g,rnd=Math.random){ // um poder a cada 3 rodadas, sempre na linha do meio, à mesma distância dos dois times
   if(g.round%3||g.items.length>1)return;
