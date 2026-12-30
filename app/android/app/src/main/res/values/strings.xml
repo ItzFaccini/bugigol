@@ -4,6 +4,6 @@
     <string name="title_activity_main">Bugigol</string>
     <string name="package_name">com.bugigol.jogo</string>
     <string name="custom_url_scheme">com.bugigol.jogo</string>
-    <!-- Número do projeto nos serviços do Play Games (Play Console). Vazio: o app usa o apelido e não chama o Play Games -->
-    <string name="game_services_project_id" translatable="false"></string>
+    <!-- Número do projeto nos serviços do Play Games (Play Console); é público. Vazio: o app usa o apelido e não chama o Play Games -->
+    <string name="game_services_project_id" translatable="false">42145417422</string>
 </resources>
