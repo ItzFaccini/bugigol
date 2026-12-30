@@ -57,8 +57,12 @@
   - Sugestões minhas, a confirmar: aparece no fim da 3ª partida terminada, nunca durante o jogo; "Agora não" some por mais 10 partidas, no máximo 3 vezes; quem tocou em baixar não vê mais. Só em Android; no computador, mostrar um QR code; no iPhone, não mostrar.
 - Tela inicial, app e site: botãozinho do Instagram do jogo (pedido do dono, 30/12/2026), que abre https://www.instagram.com/jogabugigol/ (no app do Instagram, se houver; senão, no navegador).
   - Pequeno, num canto, sem disputar com os botões de jogar. Toque de pelo menos 48 px. No app, abrir fora do jogo (não dentro da tela do Capacitor). Sem código de rastreio do Instagram: é só um link.
+- Tela inicial: botão de Configurações, a engrenagem (pedido do dono, 30/12/2026), para mexer em áudio e privacidade antes de jogar.
+  - Mesmo painel da engrenagem da partida (`options`), sem "Sair". Vale o mesmo ajuste nos dois lugares, guardado no aparelho. O botão de som solto da tela inicial sai: o som passa a ficar aqui.
+  - Áudio: controle de volume dos efeitos já nesta atualização (sugestão minha), com o mudo. Privacidade: esconder meu nome, esconder o nome do adversário e link da política de privacidade.
 - (outros bugs e pedidos que o dono mandar)
 
 ## Ideias, esperando decisão do dono
 - Novos desafios da Coleção, pela planilha "Bugigol".
+- Música de fundo (ideia do dono, 30/12/2026, sem data): quando entrar, volume próprio, separado dos efeitos, em Configurações. Só música feita para o jogo ou com licença livre para uso comercial; cuidado com os vídeos dos gols nas redes.
 - Botão de opinião, reações rápidas, desafio do dia, inglês e espanhol.
