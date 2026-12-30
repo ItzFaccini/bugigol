@@ -47,7 +47,11 @@
   - Manter Tutorial, Coleção e "Bonecos e poderes" à vista, e o título grande com a bola.
   - LAN só existe no app. Voltar do Android fecha o menu de dentro primeiro. Conferir `app/testes/celular.py`, que procura os botões pelo texto.
 - Campeonato de pontos corridos com os 16 times: entra nesta atualização (decisão do dono, 30/12/2026). Todos contra todos, 15 rodadas, os 8 primeiros vão às quartas. Terceiro modo em `pickCup`. Sem prêmio próprio até ele definir.
-- Campeonato em LAN com amigos: citado por ele no menu (30/12/2026). A CONFIRMAR se entra nesta ou na seguinte, e o formato. Hoje a LAN liga só dois aparelhos.
+- Campeonato em LAN com amigos (pedido do dono, 30/12/2026). Se entra nesta atualização ou na seguinte: A CONFIRMAR.
+  - Decidido por ele: quem sai é substituído pelo computador até voltar (nada de W.O.). Ele quer que outro celular assuma como organizador se o primeiro cair. Ele topa testar com uns 4 aparelhos.
+  - Ideia técnica: todos guardam cópia da tabela e da partida; ordem de sucessão combinada na entrada; se o organizador some, o próximo da ordem abre a sala e os outros se ligam a ele. Se o antigo volta, entra como jogador comum. Cuidar de dois organizadores ao mesmo tempo (rede dividida).
+  - Sugestões minhas, a confirmar: 3 a 8 amigos, computador completa até 4 ou 8, só mata-mata; quem volta reassume na rodada seguinte.
+  - Limites: precisa todos no mesmo Wi-Fi; se a rede for o roteador do celular do organizador e ele for embora, a rede cai junto. `Fio.java` aceita 6 ligações (precisa de 7 para 8 jogadores) e `lan.js` trata um adversário só.
 - (outros bugs e pedidos que o dono mandar)
 
 ## Ideias, esperando decisão do dono
