@@ -12,9 +12,14 @@ async def main():
         b=await p.chromium.launch(executable_path='/usr/bin/google-chrome');erros=[]
         def ok(n,v,x=''):
             print('ok' if v else 'FALHOU',n,x if not v else '');v or erros.append(n)
-        async def nova(uid,col=None,reserva=0):
+        async def nova(uid,col=None,reserva=0,busca=''):
             ctx=await b.new_context(viewport={'width':1000,'height':600});await ctx.add_init_script(f"window.TESTE_ONLINE={{port:5055,uid:'{uid}',reserva:{reserva}}};{('localStorage.setItem(\"peteleco-colecao\",'+json.dumps(json.dumps(col))+')') if col else ''}")
-            pg=await ctx.new_page();pg.uid=uid;pg.on('pageerror',lambda e:(erros.append(str(e)),print(uid,'ERRO',e)));await pg.goto('http://localhost:8080/',wait_until='domcontentloaded');await pg.evaluate(H);return pg
+            pg=await ctx.new_page();pg.uid=uid;pg.on('pageerror',lambda e:(erros.append(str(e)),print(uid,'ERRO',e)));await pg.goto('http://localhost:8080/'+busca,wait_until='domcontentloaded');await pg.evaluate(H);return pg
+        async def escolhe(pg,k,v): # seletor de setas: anda até o item
+            for _ in range(20):
+                if await pg.get_attribute(f'[data-sel="{k}"]','data-v')==v:return
+                await pg.click(f'[data-sel="{k}"] [data-d="1"]')
+            raise Exception(f'não achei {k} {v}')
         async def entra(pg):
             await pg.click('text=Jogar online');await pg.click('text=Ir para o salão');await pg.click('text=Ir para as mesas');await pg.wait_for_selector('#recado')
         async def ate(f,t=30):
@@ -49,11 +54,16 @@ async def main():
         tudo={'v':1,'tem':['jar-campo','sal-bola'],'vit':{},'vale':0};outro={'v':1,'tem':['gar-campo','qua-bola'],'vit':{},'vale':0}
         A,B,C,D=await nova('a',tudo),await nova('b',outro),await nova('c'),await nova('d')
         for pg,c,q in ((A,'jar','sal'),(B,'gar','qua')):
-            await entra(pg);await pg.click('#meu');await pg.click(f'[data-levo=campo] [data-v={c}]');await pg.click(f'[data-levo=bola] [data-v={q}]');await pg.click('text=Pronto')
+            await entra(pg);await pg.click('#meu');await escolhe(pg,'campo',c);await escolhe(pg,'bola',q);await pg.click('text=Pronto')
         # amigos: reservar a mesa 12
         await mesa(A,12,'Reservar');ok('mesa 12 guardada',await diz(A,'Mesa 12, guardada por'),await rec(A));ok('banco marca reservada',mesas()[12].get('res')==True)
         await entra(C);await C.click('#acoes >> text=Esperar minha vez');ok('C espera, sem roubar a mesa reservada',await diz(C,'Você é o próximo'),await rec(C));await C.wait_for_timeout(3000);ok('mesa 12 continua do amigo',not mesas()[12].get('cheia'))
-        ok('B vê a reserva',await B.evaluate("document.querySelector('[data-n=\"12\"]').className")=='res');await mesa(B,12,'Sou o amigo');ok('amigos na mesma mesa',await juntos(A,B))
+        ok('B vê a reserva',await B.evaluate("document.querySelector('[data-n=\"12\"]').className")=='res');k=await A.inner_text('.chv')
+        async def tenta(pg,n,c):await mesa(pg,n,'Tenho o código');await pg.fill('#cod',c);await pg.click('#c0')
+        await tenta(B,12,'AAAA' if k!='AAAA' else 'BBBB');ok('código errado não entra',await diz(B,'não confere') and not mesas()[12].get('cheia'),await rec(B))
+        r=await B.evaluate("(async()=>{const c=(await firebase.database().ref('mesas/12').once('value')).val().c;const o=[];for(const f of [()=>firebase.database().ref('chaves/'+c).once('value'),()=>firebase.database().ref().update({['salas/'+c+'/u1']:'b',['salas/'+c+'/time/1']:'{}','mesas/12/cheia':true})])try{await f();o.push('passou')}catch{o.push('negado')}return o.join()})()");ok('banco não mostra o código nem deixa entrar sem ele',r=='negado,negado',r)
+        await tenta(B,12,k);ok('amigos na mesma mesa',await juntos(A,B));ok('código apagado depois de usado',not dump().get('chaves'),dump().get('chaves'))
+        nm=await A.evaluate("[GG.nomes[1],JSON.parse(localStorage.getItem('peteleco-times')).nome]");nb=await B.evaluate("[GG.nomes[0],JSON.parse(localStorage.getItem('peteleco-times')).nome,document.querySelectorAll('.quem small')[0].textContent]");ok('cada um vê o nome do outro',nm[0]==nb[1] and nb[0]==nm[1]==nb[2],[nm,nb])
         await A.wait_for_timeout(600);print('  ',await A.inner_text('#tip'))
         rb=[await pg.evaluate("[GG.room,GG.bola,GG.net.me,GG.skin.join()]") for pg in (A,B)];ok('campo de um e bola do outro',(rb[0][0],rb[0][1]) in(('jar','qua'),('gar','sal')) and rb[0][:2]==rb[1][:2] and rb[0][3]==rb[1][3],rb);antes=rb[0][:2]
         await A.wait_for_timeout(900);await C.wait_for_timeout(300);ok('placar aparece no salão',await C.evaluate("document.querySelector('[data-n=\"12\"] em')?.textContent")=='0x0')
@@ -86,6 +96,10 @@ async def main():
         await B.context.close();await asyncio.sleep(1);ok('fechou: mesa livre',mesas()=={},mesas())
         for pg in (A,C,D):await pg.context.close()
         await asyncio.sleep(1);ok('salão vazio, sem salas esquecidas',not dump().get('mesas') and not dump().get('espera'),dump())
+        # convite por link: leva direto para a mesa
+        Y=await nova('y');await entra(Y);await mesa(Y,30,'Reservar');await diz(Y,'guardada por');k=await Y.inner_text('.chv')
+        Z=await nova('z',None,0,f'?mesa=30&k={k}');ok('link leva direto para a mesa do amigo',await juntos(Y,Z));await Y.click('#gear');await Y.click('text=Sair da mesa');await Z.context.close();await Y.context.close();await asyncio.sleep(1)
+        Z=await nova('z2',None,0,f'?mesa=31&k={k}');ok('convite vencido avisa',await diz(Z,'não está mais reservada'),await rec(Z));await Z.context.close()
         # reserva: sobrevive a uma queda rápida e acaba no tempo certo (aqui, 12 segundos)
         R,E=await nova('r',None,12000),await nova('e',None,12000);await entra(R);await entra(E);await mesa(R,20,'Reservar');await diz(R,'guardada por')
         await R.evaluate("firebase.database().goOffline()");ok('queda rápida: volta à mesa 20 com a reserva',await ate(lambda:_f(lambda:mesas().get(20,{}).get('res')==True and mesas()[20]['u']=='r'),8),mesas());ok('continua guardada',await diz(R,'guardada por',6),await rec(R))
@@ -95,7 +109,7 @@ async def main():
         await asyncio.sleep(1)
         S=await nova('s',None,4000);await entra(S);await mesa(S,21,'Reservar');ok('sozinho: avisa que o tempo acabou',await diz(S,'O tempo da reserva acabou',12) and await S.evaluate("document.querySelector('[data-n=\"21\"]').className")=='esp eu',await rec(S));await S.context.close();await asyncio.sleep(1)
         # Voltar, no alto à esquerda: existe com uma mesa escolhida e libera o lugar de quem sai
-        V,X=await nova('v'),await nova('x');await entra(V);await entra(X);await V.click('[data-n="9"]');ok('Voltar à vista com a mesa escolhida',await V.is_visible('#sai'));await V.click('#acoes >> text=Sentar');await diz(V,'Você está na mesa 9');await V.click('#sai');ok('Voltar sentado: mesa livre',await ate(lambda:_f(lambda:mesas()=={}),6) and await V.is_visible('text=Ir para o salão'),mesas())
+        V,X=await nova('v'),await nova('x');await entra(V);await entra(X);await V.click('[data-n="9"]');ok('Voltar à vista com a mesa escolhida',await V.is_visible('#sai'));await V.click('#acoes >> text=Sentar');await diz(V,'Você está na mesa 9');await V.click('#sai');ok('Voltar sentado: mesa livre',await ate(lambda:_f(lambda:9 not in mesas()),6) and await V.is_visible('text=Ir para o salão'),mesas())
         await X.click('#acoes >> text=Esperar minha vez');await diz(X,'Você é o próximo');await X.click('[data-n="4"]');await X.click('#sai');ok('Voltar da espera: lugar livre',await ate(lambda:_f(lambda:espera()==[]),6),espera())
         for pg in (V,X):await pg.context.close()
         await asyncio.sleep(1)

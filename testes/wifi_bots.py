@@ -41,8 +41,8 @@ async def main():
             async def nova(uid,ip):
                 ctx=await b.new_context(viewport={'width':800,'height':500});ap=Aparelho(ip);await ctx.expose_function('NATIVO',ap.nativo);await ctx.add_init_script(NATIVO)
                 pg=await ctx.new_page();ap.pg=pg;pg.ap=ap;pg.on('pageerror',lambda e:print(uid,'ERRO',e));await pg.goto(U,wait_until='domcontentloaded');await pg.wait_for_timeout(200);await pg.evaluate(H);return pg
-            A=await nova(f'a{n}',f'192.168.{n}.{20+n}');await A.click('text=Mesmo Wi-Fi');await A.click('#c0');await A.wait_for_selector('#card .code');c=await A.inner_text('#card .code')
-            B=await nova(f'b{n}',f'192.168.{n}.{120+n}');await B.click('text=Mesmo Wi-Fi')
+            A=await nova(f'a{n}',f'192.168.{n}.{20+n}');await A.click('text=Jogar em LAN');await A.click('#c0');await A.wait_for_selector('#card .code');c=await A.inner_text('#card .code')
+            B=await nova(f'b{n}',f'192.168.{n}.{120+n}');await B.click('text=Jogar em LAN')
             if n%2:await B.click(f'text=Entrar na sala {c}')
             else:await B.click('#c1');await B.fill('#cod',c);await B.click('#c0')
             for pg in (A,B):await pg.wait_for_selector('#prazo');await pg.click('#c0')

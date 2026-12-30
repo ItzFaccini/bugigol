@@ -113,7 +113,7 @@ print('quadro de vídeo:', p.js('''(async()=>{const o=[],T=()=>performance.now()
  e.close();o.push(`${w} leitura ${willReadFrequently}: criar ${Math.round(a/3)} codificar ${Math.round(b/3)} respiro ${Math.round(r/3)} ms`)}return o.join(' | ')})()'''))
 
 # partida
-p.toca('Contra o computador'); time.sleep(1.5); foto('2-time')
+p.toca('Jogar offline'); time.sleep(.5); p.toca('Contra o computador'); time.sleep(1.5); foto('2-time')
 p.js("(()=>{const t=document.getElementById('timed');if(t.checked)t.click()})()")
 p.toca('Começar'); time.sleep(3); foto('3-partida')
 adb('shell', 'input', 'keyevent', '4'); p.espera(ABERTO, 15); time.sleep(1)
@@ -187,7 +187,7 @@ RODADA = "document.getElementById('round').textContent"
 JOGA = "(()=>{const b=document.getElementById('ok');if(!b.hidden&&!b.disabled){b.click();return true}})()"
 p = abre(); versao = p.js("document.querySelector('script[src*=\"regras.js\"]').src.split('v=')[1]")
 print('endereços:', p.js("Capacitor.Plugins.Lan.enderecos().then(r=>r.l.join())"))
-p.toca('Mesmo Wi-Fi'); time.sleep(2); foto('13-wifi'); p.toca('Criar sala')
+p.toca('Jogar em LAN'); time.sleep(2); foto('13-wifi'); p.toca('Criar sala')
 confere('criar sala no Wi-Fi', p.espera("!!document.querySelector('#card .code')", 15), p.js(CARTAO).replace('\n', ' ')); foto('14-sala-wifi')
 achou = p.js("Capacitor.Plugins.Lan.procurar({ms:1500}).then(r=>JSON.stringify(r.l))")
 confere('sala aparece na busca', bool(re.search(r'[A-Z]{12} 0', achou)), achou)
@@ -213,7 +213,7 @@ except Exception as e:
 
 # agora o app é quem entra
 srv = socket.create_server(('0.0.0.0', 47653)); srv.settimeout(25)
-p = abre(); p.toca('Mesmo Wi-Fi'); time.sleep(1); p.toca('Entrar com código'); time.sleep(1); p.js("document.getElementById('cod').value='" + codigo('10.0.2.2') + "'"); p.toca('Continuar')
+p = abre(); p.toca('Jogar em LAN'); time.sleep(1); p.toca('Entrar com código'); time.sleep(1); p.js("document.getElementById('cod').value='" + codigo('10.0.2.2') + "'"); p.toca('Continuar')
 try:
     o = Outro(srv.accept()[0]); q = o.ate(lambda q: q.get('op') == 'entra')
     o.fala(n=q['n'], ok=1, id='ABCDEFGHJKLM')
@@ -230,14 +230,14 @@ p = abre(); p.toca('Jogar online'); time.sleep(1); p.toca('Entrar com código');
 print('altura com teclado:', p.js('innerHeight'), p.js("(()=>{const a=document.getElementById('cod').getBoundingClientRect(),b=document.getElementById('c0').getBoundingClientRect();return [a.top,a.bottom,b.top,b.bottom].map(Math.round).join()})()")); foto('11b-teclado')
 
 # campeonato: fechar o app no meio da partida não apaga o placar
-p = abre(); p.toca('Campeonato'); time.sleep(1); p.toca('Começar'); time.sleep(1); foto('11c-tabela'); p.toca('Continuar'); time.sleep(1); p.toca('Jogar'); time.sleep(3); foto('11d-campeonato')
-p = abre(); p.toca('Campeonato'); time.sleep(1)
+p = abre(); p.toca('Jogar offline'); time.sleep(.5); p.toca('Campeonato'); time.sleep(1); p.toca('Começar'); time.sleep(1); foto('11c-tabela'); p.toca('Continuar'); time.sleep(1); p.toca('Jogar'); time.sleep(3); foto('11d-campeonato')
+p = abre(); p.toca('Jogar offline'); time.sleep(.5); p.toca('Campeonato'); time.sleep(1)
 confere('partida do campeonato guardada', p.toca('Voltar ao jogo'))
 
 # sem internet
 adb('shell', 'cmd', 'connectivity', 'airplane-mode', 'enable'); time.sleep(3)
 p = abre(); time.sleep(3)
-confere('abre sem internet', p.js(LETRAS) and p.toca('Campeonato')); time.sleep(1.5); foto('12-sem-internet')
+confere('abre sem internet', p.js(LETRAS) and p.toca('Jogar offline') and p.toca('Campeonato')); time.sleep(1.5); foto('12-sem-internet')
 adb('shell', 'cmd', 'connectivity', 'airplane-mode', 'disable')
 open('fotos/registro.txt', 'w').write(adb('logcat', '-d', '-v', 'brief', '*:W')[-60000:])
 print('FALHAS:', falhas or 'nenhuma')

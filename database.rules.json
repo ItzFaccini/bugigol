@@ -14,8 +14,12 @@
           ".validate": "newData.val() === auth.uid"
         },
         "u1": {
-          ".write": "auth != null && !data.exists() && data.parent().child('u0').exists() && data.parent().child('u0').val() !== auth.uid && newData.val() === auth.uid",
+          ".write": "auth != null && !data.exists() && data.parent().child('u0').exists() && data.parent().child('u0').val() !== auth.uid && newData.val() === auth.uid && (!root.child('chaves').child($c).exists() || root.child('chaves').child($c).child('em').val() < now - 180000 || root.child('chaves').child($c).child('k').val() === newData.parent().child('k').val())",
           ".validate": "newData.isString()"
+        },
+        "k": {
+          ".write": "auth != null && !data.exists() && !data.parent().child('u1').exists() && newData.parent().child('u1').val() === auth.uid",
+          ".validate": "newData.isString() && newData.val().matches(/^[A-Z]{4}$/)"
         },
         "criada": {
           ".validate": "newData.val() === now"
@@ -126,6 +130,21 @@
         "cheia": {
           ".write": "auth != null && data.parent().exists() && !data.exists() && newData.parent().parent().parent().child('salas').child(data.parent().child('c').val()).child('u1').val() === auth.uid",
           ".validate": "newData.val() === true"
+        },
+        "$outro": {
+          ".validate": false
+        }
+      }
+    },
+    "chaves": {
+      "$c": {
+        ".write": "auth != null && (newData.exists() ? (newData.parent().parent().child('salas').child($c).child('u0').val() === auth.uid && !newData.parent().parent().child('salas').child($c).child('u1').exists() && (!data.exists() || !root.child('salas').child($c).exists() || data.child('em').val() < now - 180000)) : (!root.child('salas').child($c).exists() || data.child('em').val() < now - 180000 || root.child('salas').child($c).child('u0').val() === auth.uid || root.child('salas').child($c).child('u1').val() === auth.uid))",
+        ".validate": "$c.matches(/^[A-Z]{4}$/) && newData.hasChildren(['k', 'em'])",
+        "k": {
+          ".validate": "newData.isString() && newData.val().matches(/^[A-Z]{4}$/)"
+        },
+        "em": {
+          ".validate": "newData.val() === now"
         },
         "$outro": {
           ".validate": false

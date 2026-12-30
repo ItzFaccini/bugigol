@@ -14,6 +14,8 @@ import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
+import com.google.android.gms.games.PlayGames;
+import com.google.android.gms.games.PlayGamesSdk;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
@@ -57,6 +59,35 @@ public class Casa extends Plugin {
         q.put("r", direita);
         corte = q;
         notifyListeners("corte", q);
+    }
+
+    /** O nome do perfil do Play Games, para aparecer embaixo do placar. Vazio se a pessoa não tem perfil ou não entrou: o jogo usa o apelido. */
+    @PluginMethod
+    public void perfil(PluginCall call) {
+        if (getContext().getString(R.string.game_services_project_id).isEmpty()) {
+            nome(call, "");
+            return;
+        }
+        getActivity().runOnUiThread(() -> {
+            try {
+                PlayGamesSdk.initialize(getContext());
+                PlayGames.getGamesSignInClient(getActivity()).isAuthenticated().addOnCompleteListener(t -> {
+                    if (!t.isSuccessful() || !t.getResult().isAuthenticated()) {
+                        nome(call, "");
+                        return;
+                    }
+                    PlayGames.getPlayersClient(getActivity()).getCurrentPlayer().addOnCompleteListener(p -> nome(call, p.isSuccessful() && p.getResult() != null ? p.getResult().getDisplayName() : ""));
+                });
+            } catch (RuntimeException e) {
+                nome(call, "");
+            }
+        });
+    }
+
+    private static void nome(PluginCall call, String n) {
+        JSObject q = new JSObject();
+        q.put("nome", n);
+        call.resolve(q);
     }
 
     @PluginMethod

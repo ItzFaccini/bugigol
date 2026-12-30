@@ -1,8 +1,8 @@
-/* Bugigol: som. Tudo é gerado na hora, sem arquivos.
+/* Bugigol: som. As batidas são geradas na hora; a música vem de dois arquivos, feitos por musica/perseguicao.py.
    Um material só para todos: copo de vidro numa mesa de madeira.
    slide(v) arrasta, knock(f) bate, toast() brinda no gol. */
 const Som=(()=>{
-  let a=null,out,drag,low,high,off=false;
+  let a=null,out,drag,low,high,off=false,fx=1,mu=.5;const alto=()=>off?0:.9*fx;
   function make(ctx){ // monta a mesa de som; ctx pode ser de teste, sem alto-falante
     const n=ctx.sampleRate*3,buf=ctx.createBuffer(1,n,ctx.sampleRate),d=buf.getChannelData(0);
     let b=0,grip=1,next=0; // o copo prende e solta na madeira: ruído em pequenos trancos
@@ -19,8 +19,9 @@ const Som=(()=>{
     return {out:o,drag:g,low:l,high:h};
   }
   function wake(){ // o navegador só libera som depois de um toque
-    if(!a){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;try{a=new C();({out,drag,low,high}=make(a));out.gain.value=off?0:.9}catch{a=null;return}}
+    if(!a){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;try{a=new C();({out,drag,low,high}=make(a));out.gain.value=alto()}catch{a=null;return}}
     if(a.state==='suspended'&&!document.hidden)a.resume().catch(()=>{});
+    toca();
   }
   const DRAG=.75; // volume do arrastar
   function pull(n,t,v){v=Math.min(1,v);n.drag.gain.setTargetAtTime(v<.01?0:DRAG*(.12+v*.6),t,v<.01?.05:.03);n.low.frequency.setTargetAtTime(300+v*420,t,.05);n.high.frequency.setTargetAtTime(1700+v*900,t,.05)}
@@ -41,8 +42,22 @@ const Som=(()=>{
     for(const [t,k,v] of ev)k==='slide'?pull(n,t,v):k==='knock'?hit(x,n.out,t,force(v)):cling(x,n.out,t);
     return x.startRendering();
   }
-  function mute(v){off=v;if(a)out.gain.setTargetAtTime(v?0:.9,a.currentTime,.02)}
+  function ajusta(){if(!a)return;out.gain.setTargetAtTime(alto(),a.currentTime,.02);toca()}
+  function mute(v){off=v;ajusta()}
+  function volume(efeitos,musica){fx=efeitos;mu=musica;ajusta()} // de 0 a 1
+  /* Música: 'menu' (a correria) e 'jogo' (a calma, para pensar na jogada). Cada arquivo traz de novo o começo no fim:
+     a volta é feita 0,2 s para dentro, assim a emenda não estala, seja qual for o aparelho. */
+  const TEMA={menu:['musica-menu.mp3',51.627907,.55],jogo:['musica-jogo.mp3',55.384615,.32]},pronta={};let quer='',baixo=false;
+  function toca(){
+    if(!a)return;const t=a.currentTime,cala=off||!mu;
+    for(const k in pronta){const q=pronta[k];if(q.g)q.g.gain.setTargetAtTime(k===quer&&!cala?mu*TEMA[k][2]*(baixo?.25:1):0,t,k===quer?.5:.25)}
+    if(!quer||cala||pronta[quer])return;const k=quer,q=pronta[k]={}; // só baixa quando vai tocar
+    fetch(TEMA[k][0]).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>a.decodeAudioData(b)).then(b=>{
+      const s=a.createBufferSource(),g=a.createGain();s.buffer=b;s.loop=true;s.loopStart=.2;s.loopEnd=.2+TEMA[k][1];g.gain.value=0;s.connect(g);g.connect(a.destination);s.start();q.g=g;toca();
+    }).catch(()=>{setTimeout(()=>{delete pronta[k]},30000)}); // sem o arquivo, o jogo segue sem música
+  }
+  const musica=(k,b=false)=>{if(k===quer&&b===baixo)return;quer=k;baixo=b;toca()};
   document.addEventListener('visibilitychange',()=>{if(a)document.hidden?a.suspend().catch(()=>{}):a.resume().catch(()=>{})});
   addEventListener('pointerdown',wake,true);addEventListener('keydown',wake,true);
-  return {slide,knock,toast,mute,track,make,hit,ding};
+  return {slide,knock,toast,mute,volume,musica,track,make,hit,ding,get tema(){return quer}};
 })();

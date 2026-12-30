@@ -6,6 +6,11 @@ H="{const d=dropItem;window.dropItem=(g,r)=>{window.GG=g;return d(g,r)}};0"
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(executable_path='/usr/bin/google-chrome');erros=[]
+        async def escolhe(pg,k,v): # seletor de setas: anda até o item
+            for _ in range(20):
+                if await pg.get_attribute(f'[data-sel="{k}"]','data-v')==v:return
+                await pg.click(f'[data-sel="{k}"] [data-d="1"]')
+            raise Exception(f'não achei {k} {v}')
         def ok(n,v,x=''):print('ok' if v else 'FALHOU',n,x if not v else '');v or erros.append(n)
         async def nova(uid,url='',tem=None,decide=0,w=891,h=412):
             col=json.dumps(json.dumps({'v':1,'tem':tem or [],'vit':{},'vale':0}))
@@ -25,10 +30,9 @@ async def main():
         ta,tb=await cartao(A),await cartao(B);ok('um tem o campo, o outro a bola',('Campo que você leva' in ta)!=('Campo que você leva' in tb) and ('Bola que você leva' in ta)!=('Bola que você leva' in tb),[ta,tb]);await foto(A,'dono');await foto(B,'convidado')
         acampo='Campo que' in ta
         for pg in (A,B):ok('botão Pronto à vista',await pg.evaluate("document.getElementById('c0').getBoundingClientRect().bottom<=innerHeight"));await pg.wait_for_timeout(50)
-        r=await A.evaluate("(()=>{const r=document.querySelector('.barra i').getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2,innerWidth]})()");await A.mouse.move(r[0],r[1]);await A.mouse.down();await A.mouse.move(r[2]-5,r[1],steps=6);await A.mouse.up()
-        ok('barrinha arrasta até o fim da lista',await A.evaluate("(()=>{const l=document.getElementById('roupa');return l.scrollLeft>50&&l.scrollWidth-l.clientWidth-l.scrollLeft<3})()"));await foto(A,'arrastada')
-        await A.click('[data-v="qua1"]');await A.click('#fm [data-v=ata]');await A.click('[data-levo] [data-v="%s"]'%('jar' if acampo else 'sal'));await A.uncheck('#timed')
-        await B.click('[data-v="esc0"]');await B.click('[data-levo] [data-v="%s"]'%('qua' if acampo else 'gar'))
+        await escolhe(A,'time','jar1');await A.click('[data-sel="time"] [data-d="1"]');ok('dá a volta na lista',await A.get_attribute('[data-sel="time"]','data-v')=='');await foto(A,'setas')
+        await escolhe(A,'time','qua1');await A.click('#fm [data-v=ata]');await escolhe(A,'campo' if acampo else 'bola','jar' if acampo else 'sal');await A.uncheck('#timed')
+        await escolhe(B,'time','esc0');await escolhe(B,'bola' if acampo else 'campo','qua' if acampo else 'gar')
         await A.click('#c0');ok('A espera',await ate(A,"/Tudo pronto/.test(document.getElementById('card').innerText)"));ok('B sabe que A está pronto',await ate(B,"/já está pronto/.test(document.getElementById('card').innerText)"));await foto(A,'pronto')
         ok('B não vê o que A escolheu',await B.evaluate("Online.plan('0_0',0).then(()=>false,()=>true)"))
         await A.click('#c0');ok('A muda de ideia',await ate(A,"!!document.querySelector('.campo')"));await A.click('#fm [data-v=ret]')
