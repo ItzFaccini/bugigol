@@ -108,6 +108,8 @@ body:not(.slim) #over #card:has(.campo),body.low:not(.slim) #over:not(.home) #ca
 /* Tela inicial: online, offline e LAN em destaque; o resto embaixo */
 .home #card .b.casab,.low .home #card .b.casab{grid-template-columns:repeat(6,1fr)}.home #card .b.casab button{grid-column:span 2!important}.home #card .b.casab .g{grid-column:1/-1!important;font-size:20px;min-height:58px}.home #card .b.casab .on{background:#3b7f1f!important;color:#fff!important}.home #card .b.casab .btut.main{background:#ffc21a!important}.low .home #card .b.casab .g{min-height:46px;font-size:18px}.low .home #card .b.casab .m{grid-column:span 3!important}.home #card .b.casab .d{grid-column:span 3!important}.home #card .b.casab .btut:not(.main) small{display:none}
 .breve{font:700 12px/1 Figtree,sans-serif;background:#ffc21a;color:#14213d;border-radius:99px;padding:4px 8px;margin-left:8px;display:inline-block}
+/* O que mudou */
+#card.novas{width:min(760px,100%)}.mudou{max-height:calc(100dvh - 150px);overflow:auto;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:left}.mudou li{display:grid;gap:2px;align-content:start;background:#eaf0fd;border-radius:14px;padding:10px 14px}.mudou b{font:400 19px/1.15 "Lilita One",Figtree,sans-serif;color:#17438f}.mudou span{line-height:1.3}.slim .mudou{grid-template-columns:1fr}.low .mudou{gap:6px}.low .mudou li{padding:7px 12px}.low .mudou b{font-size:17px}.low .mudou span{font-size:14px}
 /* Tutorial */
 #pula{display:none;pointer-events:auto;min-height:44px;padding:0 18px;background:#fff;color:#14213d;border-radius:14px}.tuto #pula{display:block}.tuto header .t,.tuto #info{display:none}.tuto header{grid-template-columns:1fr}.passos{display:flex;gap:5px;flex:none}.passos i{width:11px;height:11px;border-radius:50%;background:#c3d2ee}.passos .foi{background:#3b7f1f}.passos .vez{background:#ffc21a;box-shadow:0 0 0 2px #b57c00}.tuto #tip{font-size:17px;top:8px;max-width:min(600px,calc(100% - 340px))}.low.tuto #tip{font-size:15.5px;max-width:min(560px,calc(100% - 330px))}.slim.tuto header .dir{margin-left:auto}.slim.tuto #tip{top:58px;max-width:94%;flex-direction:column;gap:6px;width:94%}
 #card.avisao{width:min(620px,100%);text-align:center;gap:16px}#card.avisao h2{font-size:clamp(34px,6vw,52px)!important}.regras{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.regras>div{display:grid;gap:4px;align-content:start;background:#ffc21a;color:#14213d;border-radius:16px;padding:16px 10px}.regras b{font:400 clamp(26px,4.4vw,38px)/1 "Lilita One",Figtree,sans-serif}.regras span{font-weight:600;line-height:1.25}.slim .regras{grid-template-columns:1fr}.low #card.avisao{gap:10px!important;padding:16px 20px!important}.low #card.avisao h2{font-size:38px!important}#card.avisao .b .main{min-height:56px;font-size:20px}
@@ -181,8 +183,9 @@ const roomId=()=>G?.room||'coz';
 let worn='';function dress(g=G){const k=g?.skin?g.skin.join():'';if(k===worn)return;worn=k;for(const t of [0,1]){wear(t,g?.skin?.[t]);const b=$('s'+t);b.style.background=COL[t];b.style.color=INK[t];b.nextElementSibling.firstElementChild.textContent=NAME[t]}}
 let c=cv.getContext('2d');
 const LAR=COMODOS({get c(){return c},get view(){return view},get box(){return box},fill:(...a)=>fill(...a),line:(...a)=>line(...a),path:(...a)=>path(...a),rect:(...a)=>rect(...a),ring:(...a)=>ring(...a),prism:(...a)=>prism(...a),cyl:(...a)=>cyl(...a)});
-const SAVE='peteleco-times',S={team:[['sal','tpa','gel','man'],['sal','tpa','gel','man']],form:['equ','equ'],level:1,timed:true,mute:false,vol:{fx:1,mu:.5},esc:{eu:false,ele:false},nome:'',jogos:0,baixe:{n:0,em:3},tut:false,dicas:{},skin:'',vis:{eq:['',''],campo:'coz',bola:'coz'},rede:{campo:'',bola:''}};
-try{const o=JSON.parse(localStorage.getItem(SAVE));if(o&&o.team.every(t=>t.length===4&&t.every(k=>TYPES[k])&&okTeam(t))&&o.form.every(f=>FORMS[f])&&LEVEL[o.level])Object.assign(S,o,{dicas:{...o.dicas},vol:{...S.vol,...o.vol},esc:{...S.esc,...o.esc},baixe:{...S.baixe,...o.baixe},vis:{...S.vis,...o.vis},rede:{...S.rede,...o.rede}})}catch{}
+const SAVE='peteleco-times',S={team:[['sal','tpa','gel','man'],['sal','tpa','gel','man']],form:['equ','equ'],level:1,timed:true,mute:false,vol:{fx:1,mu:.5},esc:{eu:false,ele:false},nome:'',jogos:0,baixe:{n:0,em:3},tut:false,nov:0,dicas:{},skin:'',vis:{eq:['',''],campo:'coz',bola:'coz'},rede:{campo:'',bola:''}};
+let JAERA=false; // já tinha jogado antes de abrir agora
+try{const o=JSON.parse(localStorage.getItem(SAVE));JAERA=!!o;if(o&&o.team.every(t=>t.length===4&&t.every(k=>TYPES[k])&&okTeam(t))&&o.form.every(f=>FORMS[f])&&LEVEL[o.level])Object.assign(S,o,{dicas:{...o.dicas},vol:{...S.vol,...o.vol},esc:{...S.esc,...o.esc},baixe:{...S.baixe,...o.baixe},vis:{...S.vis,...o.vis},rede:{...S.rede,...o.rede}})}catch{}
 const keep=()=>{try{localStorage.setItem(SAVE,JSON.stringify(S))}catch{}};
 let G=null,bodies=kickoff(S.team,S.form),anim=null,deadline=0,drag=null,sel=-1,pick=null,note='',view={s:1};
 const PACE=.8; // velocidade em que a jogada é mostrada; não muda a física
@@ -830,6 +833,20 @@ function estreia(){
   clearTimeout(auto);const team=[['sal','tpa','gel','man'],['sal','tpa','gel','man']],form=['equ','equ'];S.tut=true;keep();
   G={v:5,solo:true,prim:true,level:0,timed:true,team,form,score:[0,0],round:1,turn:0,phase:'done',b:kickoff(team,form),items:[],inv:[[],[]],aims:blank(),use:[null,null],nomes:['','Computador']};G.end={b:copy(G.b),items:[],inv:[[],[]]};bodies=copy(G.b);note='';hud();fit();
   aviso('Agora é para valer!',[['15 s','para definir cada jogada'],['3 gols','e você ganha na hora'],['20 rodadas','e ganha quem tiver mais gols']],'Você é o Ketchup, contra o computador.','Começar',openRound);
+}
+/* "O que mudou", só no app, uma vez depois de cada atualização. A cada versão na loja: some 1 em NOVA e troque a lista.
+   Quem está abrindo o jogo pela primeira vez não vê: para essa pessoa, nada mudou. */
+const NOVA=1,MUDOU=[
+  ['Tutorial novo','Cinco passos e uma partida de estreia.'],
+  ['Campeonato maior','Pontos corridos, terceiro lugar, festa e pódio.'],
+  ['Salão','Reserve mesa para um amigo. E acabou o empate!'],
+  ['Computador','Fácil, Médio e Difícil bem diferentes.'],
+  ['Música e replay','Música no jogo e gols em câmera lenta.'],
+  ['Nomes no placar','Veja contra quem você joga.']];
+function novidades(){
+  if(!App.on||S.nov>=NOVA)return;
+  if(!JAERA){S.nov=NOVA;keep();return}
+  show(`<h2>O que mudou</h2><ul class="mudou">${MUDOU.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul>`,[['Continuar',()=>{S.nov=NOVA;keep();menu()}]],true);$('card').classList.add('novas');
 }
 function aviso(tit,linhas,txt,bt,vai){
   show(`<h2>${tit}</h2><div class="regras">${linhas.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('')}</div>${txt?`<p>${txt}</p>`:''}`,[[bt,()=>{$('over').hidden=true;vai()}]]);$('card').classList.add('avisao');
@@ -1563,7 +1580,7 @@ App.link(u=>{try{const q=new URL(u);if(q.origin===new URL(App.site).origin&&!G)a
 function start(d){
   if(d&&d.v===5&&!d.tut){G=d;bodies=copy(G.b);hud();
     if(G.phase==='pass')pass(G.turn);else if(G.phase==='plan'||G.phase==='think')plan(G.turn);else if(G.phase==='play')play();else{bodies=copy(G.end.b);after(G.last)}}
-  else{menu();abreLink(location.search,true)}
+  else{menu();abreLink(location.search,true);if($('over').className==='home')novidades()}
   requestAnimationFrame(frame);
 }
 /* Botão voltar do Android: fecha a tela de cima; na partida, abre as opções; na tela inicial, sai do app */
