@@ -124,7 +124,7 @@ body:not(.casa) #canto,main:not(:has(#over.home:not([hidden]))) #canto{display:n
 @media(hover:hover){#chips button:hover .balao{display:block}}#chips button:focus-visible .balao{display:block}
 .dir{justify-self:end;display:flex;align-items:center;gap:8px}#gear{pointer-events:auto;flex:none;width:46px;height:46px;min-height:0;padding:0;display:grid;place-items:center;background:#0f2c61cc;color:#fff;border-radius:14px}#gear svg{width:26px;height:26px}.low #gear{width:44px;height:38px}.slim #gear{width:42px;height:42px}.slim .dir{gap:5px}.slim header{grid-template-columns:1fr 1fr}.slim #info{grid-row:2;grid-column:1/-1;justify-self:center}
 #tv{position:fixed;inset:0;z-index:20;background:#0b2350;display:grid;place-items:center}#tv[hidden]{display:none}#tv #tvf{position:absolute;inset:-12%;width:124%;height:124%;filter:blur(18px) brightness(.55)}@media(min-aspect-ratio:1/1){#stop{left:auto;right:max(24px,var(--cr));transform:none}}
-#tv #tvc{position:absolute;inset:0;margin:auto;height:min(100%,calc(100vw*16/9));width:auto;aspect-ratio:9/16}
+#tve{position:relative;font-weight:700;font-size:20px;color:#fff}#tve[hidden]{display:none}#tv #tvc{position:absolute;inset:0;margin:auto;height:min(100%,calc(100vw*16/9));width:auto;aspect-ratio:9/16}
 #card video{display:block;margin:auto;height:min(400px,46vh);width:auto;aspect-ratio:9/16;border-radius:12px;background:#0f2c61}.low:not(.slim) .campo{margin-right:14px}.low #card:has(video){grid-template-columns:auto 1fr;column-gap:24px!important;align-content:center}.low #card:has(video)>*{grid-column:2}.low #card:has(video) video{grid-column:1;grid-row:1/6;height:min(330px,82vh);margin:0 18px 0 0}.low #card:has(video) h2{align-self:end}.low #card:has(video) .b{grid-template-columns:1fr}
 #card a{color:#17438f;font-weight:600}#perto{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}#card #perto button{background:#ffc21a;color:#14213d}
 #cod{width:100%;height:60px;font:400 34px/1 "Lilita One",Figtree,sans-serif;text-align:center;text-transform:uppercase;letter-spacing:.2em;border:2px solid #1f56b3;border-radius:12px;background:var(--panel);color:var(--ink)}.code{font:400 64px/1 "Lilita One",Figtree,sans-serif;letter-spacing:.12em;text-align:center;margin:0}.low .code{font-size:44px}
@@ -157,9 +157,9 @@ body:not(.casa) #canto,main:not(:has(#over.home:not([hidden]))) #canto{display:n
 <div id="over" class="solid"><div id="card" role="dialog" aria-live="polite">
 </div></div></main>
 <footer><span id="msg"></span><div id="chips"><button id="p0"></button><button id="p1"></button></div><div><button id="undo">Voltar atrás</button><button id="clear">Limpar</button><button class="main" id="ok">Confirmar</button></div></footer>
-<div id="tv" hidden><canvas id="tvf" width="48" height="27" aria-hidden="true"></canvas><canvas id="tvc" aria-label="Replay do gol"></canvas><button id="stop">Voltar</button></div>
+<div id="tv" hidden><canvas id="tvf" width="48" height="27" aria-hidden="true"></canvas><canvas id="tvc" aria-label="Replay do gol"></canvas><p id="tve" role="status">Preparando o replay...</p><button id="stop">Voltar</button></div>
 <script src="app.js?v=6"></script>
-<script src="regras.js?v=8"></script>
+<script src="regras.js?v=9"></script>
 <script src="som.js?v=3"></script>
 <script src="video.js?v=2"></script>
 <script src="comodos.js?v=17"></script>
@@ -462,17 +462,24 @@ let tv=null,upright=false; // upright: telas dos gols ficam em pé também no ce
 function closeTV(){job++;if(tv)Som.slide(0);tv=null;$('tv').hidden=true;Som.musica(G?'jogo':'menu')}
 function stand(v){if(upright!==v){upright=v;hud()}}
 function watch(L){
-  closeTV();const cvs=$('tvc'),fx=$('tvf').getContext('2d');$('tv').hidden=false;$('stop').focus({preventScroll:true});
-  const d=Math.min(1.5,Math.max(.75,cvs.clientWidth*Math.min(devicePixelRatio||1,3)/FW)),s=scene(L,60,d,cvs,Som),me=tv={},t0=performance.now();let n=0;Som.musica('jogo',true);
-  const go=now=>{
-    if(tv!==me)return;const to=Math.min(s.frames,Math.max(1,Math.floor((now-t0)/1000*60)+1));
-    while(n<to)s.step(n++);s.render();if(innerWidth>innerHeight)fx.drawImage(cvs,0,cvs.height*.3,cvs.width,cvs.width*9/16,0,0,48,27);n<s.frames?requestAnimationFrame(go):replays();
-  };requestAnimationFrame(go);
+  closeTV();const cvs=$('tvc'),fx=$('tvf').getContext('2d'),me=tv={};cvs.style.visibility='hidden';fx.clearRect(0,0,48,27);$('tve').hidden=false;$('tv').hidden=false;$('stop').focus({preventScroll:true});Som.musica('jogo',true);
+  const depois=f=>requestAnimationFrame(()=>requestAnimationFrame(()=>{if(tv===me)f()})); // espera a tela mostrar de verdade
+  depois(()=>{
+    const d=Math.min(1.25,Math.max(.75,cvs.clientWidth*Math.min(devicePixelRatio||1,3)/FW)),s=scene(L,60,d,cvs,Som);let n=0,antes=0,sobra=0;
+    const mostra=()=>{s.render();if(innerWidth>innerHeight)fx.drawImage(cvs,0,cvs.height*.3,cvs.width,cvs.width*9/16,0,0,48,27)};
+    const go=now=>{
+      if(tv!==me)return;sobra+=antes?Math.min(3,(now-antes)*.06):1;antes=now; // celular lento mostra mais devagar, mas não perde nenhum pedaço da jogada
+      while(sobra>=1&&n<s.frames){sobra--;s.step(n++)}
+      mostra();n<s.frames?requestAnimationFrame(go):replays();
+    };
+    s.step(n++);mostra();cvs.style.visibility='';$('tve').hidden=true;depois(()=>requestAnimationFrame(go));
+  });
 }
 function goalStep(q){const w=newWorld(q,q.aims,q.use);w.half=goalHalf(q.round);while(step(w)<0&&!ended(w));return w.n}
-const slow=(w,n)=>(n-w.n)*DT<.3?.3:PACE; // câmera lenta na hora do gol
+// ritmo do replay, mais lento que o do jogo a pedido do dono; no chute final, câmera lenta de verdade
+const RITMO=.6,LENTO=.2,FIM=.45,MIRA=1.4,slow=(w,n)=>(n-w.n)*DT<FIM?LENTO:RITMO;
 const ataque=q=>{if(q.t>=0)return q.t;const w=newWorld(q,q.aims,q.use);w.half=goalHalf(q.round);while(step(w)<0&&!ended(w));return w.b[8].x>W/2?0:1}; // sem gol: olha para onde a bola foi
-const dura=q=>1+goalStep(q)*DT/PACE+(q.t>=0?3.6:.6); // segundos no vídeo, mais ou menos
+const dura=q=>{const s=goalStep(q)*DT,l=q.t>=0?Math.min(s,FIM):0;return MIRA+(s-l)/RITMO+l/LENTO+(q.t>=0?2.8:.5)}; // segundos no vídeo, mais ou menos
 function replays(){ // todas as rodadas; as marcadas viram um vídeo só
   closeTV();stand(true);const L=G.plays,M=G.marca=G.marca||L.map(q=>q.t>=0),T=G.tempos=G.tempos||L.map(dura);
   const nota=q=>q.t>=0?`<b>${NAME[q.t]} marcou!</b> ${q.score[0]} a ${q.score[1]}`:[0,1].filter(t=>q.use[t]).map(t=>`${NAME[t]} usou ${POW[q.use[t].k].nome}`).join(', ')||'Sem gol';
@@ -499,8 +506,8 @@ async function shoot(L){
   const me=++job,g=G,quitted=()=>me!==job||G!==g;
   show('<h2>Montando o vídeo</h2><p>Fica pronto em instantes: <b id="pct">0%</b></p>',[['Cancelar',replays]],true);
   try{
-    let s,blob;const film1=d=>{const q=document.createElement('canvas');s=scene(L,FPS,d,q);return Video.make({w:FW*d,h:FH*d,fps:FPS,frames:s.frames,paint:i=>{s.step(i);s.render();return q},sound:n=>Som.track(s.ev,n),stop:quitted,tick:v=>{const e=$('pct');if(e&&!quitted())e.textContent=Math.floor(v*100)+'%'}})};
-    try{blob=await film1(longo?1:1.5)}catch(e){console.warn(e);if(quitted())return;blob=await film1(1)} // 1080 por 1920; se o aparelho não der conta, 720 por 1280
+    let s,blob,lento=false,ini=0,i0=0;const film1=d=>{ini=0;const q=document.createElement('canvas');s=scene(L,FPS,d,q);return Video.make({w:FW*d,h:FH*d,fps:FPS,frames:s.frames,paint:i=>{s.step(i);s.render();return q},sound:n=>Som.track(s.ev,n),stop:()=>quitted()||d>1&&lento,tick:v=>{const i=Math.round(v*s.frames),t=performance.now();if(!ini&&i>5){ini=t;i0=i}else if(d>1&&i>=30&&i<60&&i>i0&&(t-ini)/(i-i0)*s.frames>12000){lento=true;S.leve=true;keep()}const e=$('pct');if(e&&!quitted())e.textContent=Math.floor(v*100)+'%'}})};
+    try{blob=await film1(longo||S.leve?1:1.5);if(!blob&&lento&&!quitted())blob=await film1(1)}catch(e){console.warn(e);if(quitted())return;blob=await film1(1)} // 1080 por 1920; se o aparelho não der conta, 720 por 1280
     if(!blob||quitted())return;
     pronto(blob,name,L.length>1?L.length+' rodadas, ':'',replays);if(G.net)onRoom(R);
   }catch(e){console.warn(e);if(!quitted())show('<h2>O vídeo não saiu</h2><p>Não deu para montar o vídeo neste aparelho. Tente de novo ou abra o jogo no Chrome atualizado.</p>',[['Tentar de novo',()=>shoot(L)],['Voltar',replays]],true)}
@@ -512,25 +519,26 @@ function pronto(blob,name,nota,volta){ // baixar ou compartilhar um vídeo já m
   const bt=[['Baixar',save]];if(App.on)bt.push(['Compartilhar',()=>feito(App.mandar,'')]);else if(navigator.canShare?.({files:[file]}))bt.push(['Compartilhar',()=>navigator.share({files:[file]}).catch(()=>{})]);bt.push(['Voltar',volta]);
   show(`<h2>Vídeo pronto</h2><video src="${film}" controls playsinline loop></video><p>${nota}${(blob.size/1048576).toFixed(1).replace('.',',')} MB</p><p id="salvo" aria-live="polite"></p>`,bt,true);
 }
+const FUNDO={k:'',c:null}; // o último cenário pronto, para o próximo replay abrir na hora
 function scene(L,fps,d,can,live){ // step(i) anda um quadro, render() desenha; com live, o som sai na hora
-  can.width=FW*d;can.height=FH*d;const back=document.createElement('canvas');back.width=can.width;back.height=can.height;
-  const ev=[],sec=1/fps,AIM_T=1,FEST=2.8;let T=0,F=null,cur=null,zoom=0,mudo=true,num=0,abre=0;
+  can.width=FW*d;can.height=FH*d;const casa=[L[0].room,d].join(),pronta=FUNDO.k===casa,back=pronta?FUNDO.c:document.createElement('canvas');if(!pronta){back.width=can.width;back.height=can.height}
+  const ev=[],sec=1/fps,FEST=2.8;let T=0,F=null,cur=null,zoom=0,mudo=true,num=0,abre=0;
   const say=(k,v)=>{if(mudo)return;live?live[k](v):ev.push([T,k,v])},log={slide:v=>say('slide',v),knock:v=>say('knock',v),toast:()=>say('toast')};
   // troca a mesa do jogo pela do filme, faz fn e devolve tudo ao lugar
   const on=fn=>{const o=[c,box,view,bg,bodies,anim,party,parts,G,drag,pick,snd];[c,box,view,bg,bodies,anim,party,parts,G,drag,pick,snd]=F;try{return fn()}finally{F=[c,box,view,bg,bodies,anim,party,parts,G,drag,pick,snd];[c,box,view,bg,bodies,anim,party,parts,G,drag,pick,snd]=o}};
   function* play(q){
     box.att=ataque(q);aimCamera();zoom=0;
-    G={...JSON.parse(JSON.stringify(q)),phase:'play'};parts=[];party=null;const n=goalStep(q),w=newWorld(q,q.aims,q.use);w.half=goalHalf(q.round);bodies=w.b;anim={w,wait:0,go:false};let goal=false;num=G.round;abre=.95;const fez=q.t>=0,before=q.score.map((v,t)=>v-(t===q.t));
-    for(let t=0;t<AIM_T;t+=sec)yield before;
+    G={...JSON.parse(JSON.stringify(q)),phase:'play'};parts=[];party=null;const n=goalStep(q),w=newWorld(q,q.aims,q.use);w.half=goalHalf(q.round);bodies=w.b;anim={w,wait:0,go:false};let goal=false;num=G.round;abre=MIRA-.05;const fez=q.t>=0,before=q.score.map((v,t)=>v-(t===q.t));
+    for(let t=0;t<MIRA;t+=sec)yield before;
     anim.go=true;let acc=0;
-    while(!goal){const old=w.b.map(o=>[o.vx,o.vy]);acc+=sec*slow(w,fez?n:1e9);while(acc>=DT&&!goal){acc-=DT;goal=step(w)>=0||ended(w)}noise(w.b,old,sec);if(fez&&(n-w.n)*DT<.55)zoom=Math.min(1,zoom+sec/1.1);if(!goal)yield before}
+    while(!goal){const old=w.b.map(o=>[o.vx,o.vy]);acc+=sec*slow(w,fez?n:1e9);while(acc>=DT&&!goal){acc-=DT;goal=step(w)>=0||ended(w)}noise(w.b,old,sec);if(fez&&(n-w.n)*DT<.65)zoom=Math.min(1,zoom+sec/1.1);if(!goal)yield before}
     if(!fez){snd.slide(0);for(let t=0;t<.5;t+=sec)yield q.score;return}
     G.phase='done';G.end={items:w.items.map(o=>({...o}))};w.items=[];anim=null;party={t:q.t,at:0,w,acc:0};snd.toast();
     while(party.at<FEST){const old=w.b.map(o=>[o.vx,o.vy]);cheering(sec);noise(w.b,old,sec);salt(sec,T*1000);if(party.at>.5)zoom=Math.max(0,zoom-sec/1.1);yield q.score}
     snd.slide(0);
   }
   function* all(){for(const q of L)yield* play(q)}
-  const init=()=>{F=[can.getContext('2d'),{w:FW,h:FH,d,att:0},view,back,[],null,null,[],{round:1,room:L[0].room,bola:L[0].bola},null,null,log];on(()=>{aimCamera();const f=c,v=view;c=back.getContext('2d');c.setTransform(d,0,0,d,0,0);c.lineCap=c.lineJoin='round';view=v.room;kitchen();view=v;c=f})};
+  const init=fundo=>{F=[can.getContext('2d'),{w:FW,h:FH,d,att:0},view,back,[],null,null,[],{round:1,room:L[0].room,bola:L[0].bola},null,null,log];on(()=>{aimCamera();if(!fundo||pronta)return;const f=c,v=view;c=back.getContext('2d');c.setTransform(d,0,0,d,0,0);c.lineCap=c.lineJoin='round';view=v.room;kitchen();view=v;c=f;FUNDO.k=casa;FUNDO.c=back})};
   const pill=(x,y,w,h,col,q=16)=>{c.beginPath();c.roundRect(x,y,w,h,q);c.fillStyle=col;c.fill()},LF='"Lilita One",Figtree,sans-serif';
   function board(sc){
     c.setTransform(d,0,0,d,0,0);c.textBaseline='middle';const y=168;
@@ -541,7 +549,7 @@ function scene(L,fps,d,can,live){ // step(i) anda um quadro, render() desenha; c
   }
   // primeiro só conta os quadros, para saber o tamanho; depois desenha de verdade
   init();let frames=0;{const it=all();while(!on(()=>it.next().done))frames++}
-  mudo=false;T=0;init();const it=all();
+  mudo=false;T=0;init(true);const it=all();
   const step1=i=>{T=i/fps;on(()=>{const v=it.next();if(!v.done)cur=v.value})};
   const render=()=>on(()=>{
     const e=zoom*zoom*(3-2*zoom),z=1+.45*e,[gx,gy]=view.pr(box.att?0:W,H/2); // aproxima do gol na hora do chute final

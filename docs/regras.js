@@ -126,8 +126,8 @@ function randomTeam(){for(;;){const t=[0,0,0,0].map(()=>KINDS[Math.floor(Math.ra
 
 /* Computador: imagina jogadas, simula e fica com a melhor. Nunca vê a mira de quem joga contra ele. */
 /* Níveis do computador. n: jogadas que imagina; noise: erro ao escolher entre elas; pow: vontade de usar poder; opp: respostas do adversário que considera;
-   erro: tremida na mira (em radianos) ; para: chance de um boneco ficar parado; fino: retoques na melhor jogada; preve: jogadas do adversário que testa para adivinhar a mais perigosa */
-const LEVEL=[{n:3,noise:500,pow:.12,opp:1,erro:.42,para:.35,fino:0,preve:0},{n:40,noise:60,pow:.4,opp:1,erro:.1,para:0,fino:0,preve:0},{n:170,noise:0,pow:.5,opp:2,erro:0,para:0,fino:70,preve:14}];
+   erro: tremida na mira (em radianos) ; solto: chance de um boneco sair para um lado qualquer, em vez de ir na jogada; fino: retoques na melhor jogada; preve: jogadas do adversário que testa para adivinhar a mais perigosa */
+const LEVEL=[{n:5,noise:350,pow:.2,opp:1,erro:.3,solto:.3,fino:0,preve:0},{n:40,noise:60,pow:.4,opp:1,erro:.1,solto:0,fino:0,preve:0},{n:170,noise:0,pow:.5,opp:2,erro:0,solto:0,fino:70,preve:14}];
 function idea(g,t,pow){
   const R=()=>Math.random()*2-1,d=t?-1:1,ball=g.b[8],a=Array(9).fill(null),o0=t*4;
   for(let i=o0+1;i<o0+4;i++){
@@ -159,7 +159,10 @@ function botPlan(g,t,level,budget=900){
     for(let k=0;k<=n%2;k++){const i=o0+Math.floor(Math.random()*4),v=m.a[i]||[0,0];m.a[i]=clampAim(v[0]+R()*z,v[1]+R()*z)}
     const v=nota(m);if(v>top){top=v;best=m}
   }
-  if(L.erro||L.para)best={use:best.use,a:best.a.map(v=>{
-    if(!v||Math.random()<L.para)return null;const a=R()*L.erro,f=1-Math.random()*L.erro,c=Math.cos(a)*f,s=Math.sin(a)*f;return [v[0]*c-v[1]*s,v[0]*s+v[1]*c]})};
+  if(L.solto)best={use:best.use,a:best.a.map((v,i)=>{ // ninguém fica parado: quem não tem jogada anda para um lado qualquer
+    if(i<o0||i>=o0+4||i>o0&&v&&Math.random()>=L.solto||i===o0&&v&&Math.hypot(...v)>30)return v;
+    const a=Math.random()*6.283,f=AIM*(i===o0?.2:.3+Math.random()*.4);return [Math.cos(a)*f,Math.sin(a)*f]})};
+  if(L.erro)best={use:best.use,a:best.a.map(v=>{
+    if(!v)return null;const a=R()*L.erro,f=1-Math.random()*L.erro,c=Math.cos(a)*f,s=Math.sin(a)*f;return [v[0]*c-v[1]*s,v[0]*s+v[1]*c]})};
   return best;
 }
