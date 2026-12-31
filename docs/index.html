@@ -108,6 +108,8 @@ body:not(.slim) #over #card:has(.campo),body.low:not(.slim) #over:not(.home) #ca
 /* Tela inicial: online, offline e LAN em destaque; o resto embaixo */
 .home #card .b.casab,.low .home #card .b.casab{grid-template-columns:repeat(6,1fr)}.home #card .b.casab button{grid-column:span 2!important}.home #card .b.casab .g{grid-column:1/-1!important;font-size:20px;min-height:58px}.home #card .b.casab .on{background:#3b7f1f!important;color:#fff!important}.home #card .b.casab .btut.main{background:#ffc21a!important}.low .home #card .b.casab .g{min-height:46px;font-size:18px}.low .home #card .b.casab .m{grid-column:span 3!important}.home #card .b.casab .d{grid-column:span 3!important}.home #card .b.casab .btut:not(.main) small{display:none}
 .breve{font:700 12px/1 Figtree,sans-serif;background:#ffc21a;color:#14213d;border-radius:99px;padding:4px 8px;margin-left:8px;display:inline-block}
+/* Novo campeonato */
+.slim #card.novacopa .sel{order:0!important}#card.novacopa .sel{min-width:0}body.low:not(.slim) #card.novacopa{column-gap:14px}
 /* O que mudou */
 @media(prefers-color-scheme:dark){#card:not(.home #card) a{color:#9cc3ff}}
 #card.novas{width:min(760px,100%)}#card.novas h2{text-align:center}.mudou{max-height:calc(100dvh - 150px);overflow:auto;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:left}.mudou li{color:#14213d;display:grid;gap:2px;align-content:start;background:#eaf0fd;border-radius:14px;padding:10px 14px}.mudou b{font:400 19px/1.15 "Lilita One",Figtree,sans-serif;color:#17438f}.mudou span{line-height:1.3}.slim .mudou{grid-template-columns:1fr}.low .mudou{gap:6px}.low .mudou li{padding:7px 12px}.low .mudou b{font-size:17px}.low .mudou span{font-size:14px}
@@ -605,9 +607,9 @@ function jogos(){ // as partidas da vez
 const rodada=r=>K.liga[r]||(dois()?[0,8]:[0]).flatMap(g=>RODIZIO(lote())[r].map(m=>m.map(i=>K.ids[g+i]))); // jogos de uma rodada da tabela; os que já foram trazem o placar
 const foe=()=>{const m=jogos().find(q=>q.includes(K.eu));return m&&m.find(i=>i!==K.eu)};
 function newCup(eu,n,dif,corrido){ // com 16, os dois times de cada cômodo caem em grupos diferentes
-  const s=Object.keys(LAR).filter(k=>k!=='coz').map(k=>k+Math.floor(Math.random()*2)),A=[eu,...s];
+  const s=Object.keys(LAR).filter(k=>k!==eu.slice(0,3)).map(k=>k+Math.floor(Math.random()*2)),A=[eu,...s];
   K={v:2,eu,...(corrido?{corrido:true}:{}),ids:corrido?mix([...A,...A.map(irmao)]):n===16?[...mix(A),...mix(A.map(irmao))]:mix(A),liga:[],mata:[],fim:'',tacas:TACAS,f:{},dif};for(const i of K.ids)K.f[i]=.6+Math.random();sorteio()}
-function sorteio(){const a=foe();K.campo=a?Math.random()<.5?'coz':a.slice(0,3):'coz';saveCup()} // sorteia o campo
+function sorteio(){const a=foe();const casa=K.eu.slice(0,3);K.campo=a&&Math.random()<.5?a.slice(0,3):casa;saveCup()} // sorteia o campo: o nosso ou o do adversário
 function sorte(a,b,mata){ // placar de um jogo entre os outros times
   const p=K.f[a]/(K.f[a]+K.f[b]),s=[0,0];for(let i=0;i<5&&Math.max(...s)<3;i++)if(Math.random()<.62)s[Math.random()<p?0:1]++;
   if(mata&&s[0]===s[1])s[Math.random()<p?0:1]++;return s;
@@ -642,12 +644,13 @@ function jogosRodada(r,ver){ // quem joga contra quem, em qualquer rodada da tab
   $('card').classList.add('larga');$('ra').onclick=()=>jogosRodada(r-1,ver);$('rp').onclick=()=>jogosRodada(r+1,ver);pics();
 }
 function pickCup(){ // antes de começar: quem joga, quantos times e a dificuldade
-  const o={eu:0,n:8,dif:3,corrido:false,...S.copa},SOBRE=['O computador erra bastante, do começo ao fim.','O computador joga direitinho, do começo ao fim.','O computador joga para valer, até nas primeiras rodadas.','Fácil nas primeiras rodadas, médio até o fim da tabela e difícil no mata-mata.'];
-  show(`<h2>Novo campeonato</h2><fieldset><legend>Quem representa a Cozinha</legend><div class="escolha">${[0,1].map(v=>`<button id="eq${v}" aria-pressed="${o.eu===v}"><canvas data-c="1" data-s="coz${v}"></canvas><b>${LAR.coz.eq[v].nome}</b></button>`).join('')}</div></fieldset>
+  const o={eu:'coz0',n:8,dif:3,corrido:false,...S.copa},SOBRE=['O computador erra bastante, do começo ao fim.','O computador joga direitinho, do começo ao fim.','O computador joga para valer, até nas primeiras rodadas.','Fácil nas primeiras rodadas, médio até o fim da tabela e difícil no mata-mata.'];
+  if(!TIMES().includes(o.eu)||!Colecao.tem(String(o.eu).slice(0,3),'time'))o.eu=o.eu===1?'coz1':'coz0'; // antes era só 0 ou 1
+  show(`<h2>Novo campeonato</h2>${seletor('time','Seu time',itensTime(false),o.eu)}
 <fieldset><legend>Tamanho</legend><div class="tam" id="tam">${[[8,'8 times','Um grupo, semifinal e final.','Até 9 jogos.'],[16,'16, em grupos','Dois grupos de 8 e quartas.','Até 10 jogos.'],[15,'16, todos contra todos','Os 8 melhores vão às quartas.','Até 18 jogos.']].map(([n,q,a,b])=>`<button data-v="${n}" aria-pressed="${n===(o.corrido?15:o.n)}"><b>${q}</b><span>${a}</span><small>${b}</small></button>`).join('')}</div></fieldset>
-<fieldset><legend>Dificuldade</legend>${seg('dif',DIFIC.map((n,i)=>[i,n]),o.dif)}<p id="sobre" aria-live="polite">${SOBRE[o.dif]}</p></fieldset>`,[['Começar',()=>{newCup('coz'+o.eu,o.n,o.dif,o.corrido);cup()}],['Voltar',()=>K?cup():offline()]],true);
+<fieldset><legend>Dificuldade</legend>${seg('dif',DIFIC.map((n,i)=>[i,n]),o.dif)}<p id="sobre" aria-live="polite">${SOBRE[o.dif]}</p></fieldset>`,[['Começar',()=>{newCup(o.eu,o.n,o.dif,o.corrido);cup()}],['Voltar',()=>K?cup():offline()]],true);
   $('card').classList.add('larga','novacopa');const guarda=()=>{S.copa=o;keep()};
-  for(const v of [0,1])$('eq'+v).onclick=()=>{o.eu=v;for(const w of [0,1])$('eq'+w).setAttribute('aria-pressed',w===v);guarda()};
+  ligaSeletor('time',q=>{$('c0').disabled=!!q.falta;$('sobre').innerHTML=q.falta?comoGanha('time',q.v.slice(0,3)):SOBRE[o.dif];if(!q.falta){o.eu=q.v;guarda()}});
   $('tam').onclick=e=>{const b=e.target.closest('button');if(!b)return;o.corrido=b.dataset.v==='15';o.n=o.corrido?16:+b.dataset.v;for(const q of $('tam').children)q.setAttribute('aria-pressed',q===b);guarda()};
   onSeg('dif',v=>{o.dif=+v;$('sobre').textContent=SOBRE[v];guarda()});pics();
 }
@@ -850,9 +853,9 @@ function estreia(){
 }
 /* "O que mudou", só no app, uma vez depois de cada atualização. A cada versão na loja: some 1 em NOVA e troque a lista.
    Quem está abrindo o jogo pela primeira vez não vê: para essa pessoa, nada mudou. */
-const NOVA=1,MUDOU=[
+const NOVA=2,MUDOU=[
   ['Tutorial novo','Cinco passos e uma partida de estreia.'],
-  ['Campeonato maior','Pontos corridos, terceiro lugar, festa e pódio.'],
+  ['Campeonato maior','Jogue com qualquer time. Tem pontos corridos e pódio.'],
   ['Salão','Reserve mesa para um amigo. E acabou o empate!'],
   ['Computador','Fácil, Médio e Difícil bem diferentes.'],
   ['Música e replay','Música no jogo e gols em câmera lenta.'],

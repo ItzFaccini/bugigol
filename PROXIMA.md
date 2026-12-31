@@ -23,9 +23,9 @@
 ## Confirmado pelo dono em 31/12/2026 para a próxima atualização
 1. Traduções: inglês e espanhol. Todas as telas, nomes dos 32 bonecos e dos times, descrições, tutorial, avisos e política de privacidade. Abre no idioma do celular, com troca na engrenagem.
 2. Campeonato em LAN com amigos (detalhes acima).
-3. Diminuir o pacote da loja (5,8 MB em 31/12/2026) para menos de 3,8 MB, o limite do envio pelo navegador, para o Claude conseguir subir sozinho. Caminho: ligar a compactação do código Android (R8, `minifyEnabled`), com regras para o Capacitor, a `Casa` e o Play Games não quebrarem, e testar tudo de novo.
 
-## Correção urgente (31/12/2026, falta publicar no site e na loja, com o ok do dono)
+## Correção urgente (31/12/2026, com o ok do dono)
+- Campeonato com qualquer um dos 16 times, por setas, a pedido do dono.
 - Campeonato travava em "Continuar" quando o adversário era o outro time da Cozinha (sempre acontecia no todos contra todos). `cupCard` lia `nomes`, que a Cozinha não tem.
 - Tema escuro: textos do "O que mudou" e link da política de privacidade em Configurações.
 - Ainda falta olhar no tema escuro: tabela, jogos da rodada, replays, salão e festa.

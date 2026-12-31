@@ -29,9 +29,11 @@ android {
             applicationIdSuffix '.teste'
             versionNameSuffix '-teste'
             signingConfig signingConfigs.teste
+            minifyEnabled true // igual ao da loja, para o celular virtual testar o mesmo código
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
         release {
-            minifyEnabled false
+            minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
     }
