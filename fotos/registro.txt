@@ -1,0 +1,471 @@
+t-without-sha-xsaves, tremont, kabylake, default
+E/rrierdefaultapp( 6312): Not starting debugger since process cannot load the jdwp agent.
+W/ContextImpl(  563): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcastMultiplePermissions:1332 android.content.Context.sendBroadcastMultiplePermissions:2468 android.content.Context.sendBroadcastMultiplePermissions:2456 com.android.server.TelephonyRegistry.broadcastDataConnectionStateChanged:3916 com.android.server.TelephonyRegistry.notifyDataConnectionForSubscriber:2228 
+E/ApfFilter(  990): Read error
+E/ApfFilter(  990): android.system.ErrnoException: read failed: ENETDOWN (Network is down)
+E/ApfFilter(  990): 	at libcore.io.Linux.readBytes(Native Method)
+E/ApfFilter(  990): 	at libcore.io.Linux.read(Linux.java:190)
+E/ApfFilter(  990): 	at libcore.io.ForwardingOs.read(ForwardingOs.java:613)
+E/ApfFilter(  990): 	at libcore.io.BlockGuardOs.read(BlockGuardOs.java:325)
+E/ApfFilter(  990): 	at libcore.io.ForwardingOs.read(ForwardingOs.java:613)
+E/ApfFilter(  990): 	at android.system.Os.read(Os.java:571)
+E/ApfFilter(  990): 	at com.android.networkstack.android.net.apf.ApfFilter$ReceiveThread.run(ApfFilter.java:229)
+W/IPCThreadState(  563): Sending oneway calls to frozen process.
+E/libgoldfish-rild(  498): IRadio HAL 1.0 not supported
+W/SupplicantStaIfaceHalAidlImpl(  563): ISupplicant binder died. who=android.os.BinderProxy@a39a3e2, service=android.os.BinderProxy@a39a3e2
+W/SupplicantStaIfaceHalAidlImpl(  563): Handle supplicant death
+E/ConnectivityPacketTracker.wlan0(  990): readPacket error: 
+E/ConnectivityPacketTracker.wlan0(  990): android.system.ErrnoException: read failed: ENETDOWN (Network is down)
+E/ConnectivityPacketTracker.wlan0(  990): 	at libcore.io.Linux.readBytes(Native Method)
+E/ConnectivityPacketTracker.wlan0(  990): 	at libcore.io.Linux.read(Linux.java:190)
+E/ConnectivityPacketTracker.wlan0(  990): 	at libcore.io.ForwardingOs.read(ForwardingOs.java:613)
+E/ConnectivityPacketTracker.wlan0(  990): 	at libcore.io.BlockGuardOs.read(BlockGuardOs.java:325)
+E/ConnectivityPacketTracker.wlan0(  990): 	at libcore.io.ForwardingOs.read(ForwardingOs.java:613)
+E/ConnectivityPacketTracker.wlan0(  990): 	at android.system.Os.read(Os.java:571)
+E/ConnectivityPacketTracker.wlan0(  990): 	at com.android.networkstack.com.android.net.module.util.PacketReader.readPacket(PacketReader.java:57)
+E/ConnectivityPacketTracker.wlan0(  990): 	at com.android.networkstack.com.android.net.module.util.PacketReader.readPacket(PacketReader.java:32)
+E/ConnectivityPacketTracker.wlan0(  990): 	at com.android.networkstack.com.android.net.module.util.FdEventsReader.handleInput(FdEventsReader.java:248)
+E/ConnectivityPacketTracker.wlan0(  990): 	at com.android.networkstack.com.android.net.module.util.FdEventsReader.lambda$createAndRegisterFd$0(FdEventsReader.java:228)
+E/ConnectivityPacketTracker.wlan0(  990): 	at com.android.networkstack.com.android.net.module.util.FdEventsReader.$r8$lambda$jjSC4hVD2AlVH3T-DbWnF2T3fK8(FdEventsReader.java:0)
+E/ConnectivityPacketTracker.wlan0(  990): 	at com.android.networkstack.com.android.net.module.util.FdEventsReader$$ExternalSyntheticLambda0.onFileDescriptorEvents(R8$$SyntheticClass:0)
+E/ConnectivityPacketTracker.wlan0(  990): 	at android.os.MessageQueue.dispatchEvents(MessageQueue.java:304)
+E/ConnectivityPacketTracker.wlan0(  990): 	at android.os.MessageQueue.nativePollOnce(Native Method)
+E/ConnectivityPacketTracker.wlan0(  990): 	at android.os.MessageQueue.next(MessageQueue.java:346)
+E/ConnectivityPacketTracker.wlan0(  990): 	at android.os.Looper.loopOnce(Looper.java:189)
+E/ConnectivityPacketTracker.wlan0(  990): 	at android.os.Looper.loop(Looper.java:317)
+E/ConnectivityPacketTracker.wlan0(  990): 	at android.os.HandlerThread.run(HandlerThread.java:85)
+W/resolv  (  361): resolv_stats_set_addrs: Network 101 not found for PROTO_DOT
+W/igol.jogo.teste( 6203): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~el1NQaOaTNAjQctef9UnEQ==/com.google.android.webview-1j5iMSyyafdr9ESIEpgvjA==/WebViewGoogle.apk' with 2 weak references
+W/resolv  (  361): resolv_stats_set_addrs: Network 101 not found for PROTO_DOH
+E/SupplicantStaIfaceHalAidlImpl(  563): Can't call disableCurrentNetwork, SupplicantStaNetwork for iface=wlan0 is null.
+E/SupplicantStaIfaceHalAidlImpl(  563): Can't call listNetworks, ISupplicantStaIface is null for iface=wlan0
+E/SupplicantStaIfaceHalAidlImpl(  563): removeAllNetworks failed, got null networks
+E/WifiClientModeImpl[37134:wlan0](  563): Failed to remove networks on exiting connect mode
+E/DhcpClient(  990): readPacket error: 
+E/DhcpClient(  990): android.system.ErrnoException: read failed: ENETDOWN (Network is down)
+E/DhcpClient(  990): 	at libcore.io.Linux.readBytes(Native Method)
+E/DhcpClient(  990): 	at libcore.io.Linux.read(Linux.java:190)
+E/DhcpClient(  990): 	at libcore.io.ForwardingOs.read(ForwardingOs.java:613)
+E/DhcpClient(  990): 	at libcore.io.BlockGuardOs.read(BlockGuardOs.java:325)
+E/DhcpClient(  990): 	at libcore.io.ForwardingOs.read(ForwardingOs.java:613)
+E/DhcpClient(  990): 	at android.system.Os.read(Os.java:571)
+E/DhcpClient(  990): 	at com.android.networkstack.android.net.dhcp.DhcpClient$DhcpPacketHandler.readPacket(DhcpClient.java:721)
+E/DhcpClient(  990): 	at com.android.networkstack.android.net.dhcp.DhcpClient$DhcpPacketHandler.readPacket(DhcpClient.java:667)
+E/DhcpClient(  990): 	at com.android.networkstack.com.android.net.module.util.FdEventsReader.handleInput(FdEventsReader.java:248)
+E/DhcpClient(  990): 	at com.android.networkstack.com.android.net.module.util.FdEventsReader.lambda$createAndRegisterFd$0(FdEventsReader.java:228)
+E/DhcpClient(  990): 	at com.android.networkstack.com.android.net.module.util.FdEventsReader.$r8$lambda$jjSC4hVD2AlVH3T-DbWnF2T3fK8(FdEventsReader.java:0)
+E/DhcpClient(  990): 	at com.android.networkstack.com.android.net.module.util.FdEventsReader$$ExternalSyntheticLambda0.onFileDescriptorEvents(R8$$SyntheticClass:0)
+E/DhcpClient(  990): 	at android.os.MessageQueue.dispatchEvents(MessageQueue.java:304)
+E/DhcpClient(  990): 	at android.os.MessageQueue.nativePollOnce(Native Method)
+E/DhcpClient(  990): 	at android.os.MessageQueue.next(MessageQueue.java:346)
+E/DhcpClient(  990): 	at android.os.Looper.loopOnce(Looper.java:189)
+E/DhcpClient(  990): 	at android.os.Looper.loop(Looper.java:317)
+E/DhcpClient(  990): 	at android.os.HandlerThread.run(HandlerThread.java:85)
+E/SupplicantStaIfaceHalAidlImpl(  563): Can't call setPowerSave, ISupplicantStaIface is null for iface=wlan0
+E/SupplicantStaIfaceHalAidlImpl(  563): Can't call setBtCoexistenceMode, ISupplicantStaIface is null for iface=wlan0
+W/ContextImpl(  563): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendStickyBroadcast:1655 com.android.server.wifi.ClientModeImpl.sendNetworkChangeBroadcast:3121 com.android.server.wifi.ClientModeImpl.lambda$sendNetworkChangeBroadcastWithCurrentState$14:3098 com.android.server.wifi.ClientModeImpl.$r8$lambda$mtuS9ulugUkTxNA_sDDnAioo66w:0 com.android.server.wifi.ClientModeImpl$$ExternalSyntheticLambda13.send:0 
+W/ContextImpl(  563): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcastMultiplePermissions:1299 android.content.Context.sendBroadcastMultiplePermissions:2522 com.android.server.TelephonyRegistry.broadcastServiceStateChanged:3697 com.android.server.TelephonyRegistry.notifyServiceStateForPhoneId:1759 com.android.internal.telephony.ITelephonyRegistry$Stub.onTransact:546 
+W/WifiDiags(  563): Fail to reset log handler
+W/ContextImpl(  563): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcastMultiplePermissions:1332 com.android.server.TelephonyRegistry.broadcastServiceStateChanged:3702 com.android.server.TelephonyRegistry.notifyServiceStateForPhoneId:1759 com.android.internal.telephony.ITelephonyRegistry$Stub.onTransact:546 android.os.Binder.execTransactInternal:1500 
+W/ContextImpl(  563): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcastMultiplePermissions:1332 com.android.server.TelephonyRegistry.broadcastServiceStateChanged:3711 com.android.server.TelephonyRegistry.notifyServiceStateForPhoneId:1759 com.android.internal.telephony.ITelephonyRegistry$Stub.onTransact:546 android.os.Binder.execTransactInternal:1500 
+W/ContextImpl(  563): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcastMultiplePermissions:1332 com.android.server.TelephonyRegistry.broadcastServiceStateChanged:3717 com.android.server.TelephonyRegistry.notifyServiceStateForPhoneId:1759 com.android.internal.telephony.ITelephonyRegistry$Stub.onTransact:546 android.os.Binder.execTransactInternal:1500 
+W/IPCThreadState(  563): Sending oneway calls to frozen process.
+W/IPCThreadState(  563): Sending oneway calls to frozen process.
+W/oadcastreceiver( 6327): Unexpected CPU variant for x86: x86_64.
+W/oadcastreceiver( 6327): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+E/oadcastreceiver( 6327): Not starting debugger since process cannot load the jdwp agent.
+W/libgoldfish-rild(  498): Multi-element reporting criteria are not supported with HIDL HAL
+E/libgoldfish-rild(  498): IRadio HAL 1.0 not supported
+W/ContextImpl(  563): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendStickyBroadcast:1655 android.net.connectivity.com.android.server.ConnectivityService.sendStickyBroadcast:3944 android.net.connectivity.com.android.server.ConnectivityService.sendLegacyNetworkBroadcast:11525 android.net.connectivity.com.android.server.ConnectivityService$LegacyTypeTracker.remove:1296 android.net.connectivity.com.android.server.ConnectivityService$LegacyTypeTracker.remove:1313 
+E/libgoldfish-rild(  498): IRadio HAL 1.0 not supported
+W/Settings( 1226): Setting airplane_mode_on has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+W/Settings( 1226): Setting airplane_mode_on has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+W/AlarmManager( 1226): alarm window unlikely to be respected [CONTEXT service_id=231 ]
+W/AlarmManager( 1226): java.lang.IllegalArgumentException: alarm "NetworkLocationLocator" has short window length
+W/AlarmManager( 1226): 	at boaw.b(:com.google.android.gms@242335041@24.23.35 (190800-646585959):52)
+W/AlarmManager( 1226): 	at ehbk.f(:com.google.android.gms@242335041@24.23.35 (190800-646585959):119)
+W/AlarmManager( 1226): 	at egxu.q(:com.google.android.gms@242335041@24.23.35 (190800-646585959):107)
+W/AlarmManager( 1226): 	at egxu.j(:com.google.android.gms@242335041@24.23.35 (190800-646585959):1231)
+W/AlarmManager( 1226): 	at egxu.h(:com.google.android.gms@242335041@24.23.35 (190800-646585959):70)
+W/AlarmManager( 1226): 	at ehje.a(:com.google.android.gms@242335041@24.23.35 (190800-646585959):13)
+W/AlarmManager( 1226): 	at ehit.a(:com.google.android.gms@242335041@24.23.35 (190800-646585959):22)
+W/AlarmManager( 1226): 	at ehad.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):752)
+W/AlarmManager( 1226): 	at android.os.Handler.handleCallback(Handler.java:959)
+W/AlarmManager( 1226): 	at android.os.Handler.dispatchMessage(Handler.java:100)
+W/AlarmManager( 1226): 	at bphk.nR(:com.google.android.gms@242335041@24.23.35 (190800-646585959):1)
+W/AlarmManager( 1226): 	at bphk.dispatchMessage(:com.google.android.gms@242335041@24.23.35 (190800-646585959):138)
+W/AlarmManager( 1226): 	at android.os.Looper.loopOnce(Looper.java:232)
+W/AlarmManager( 1226): 	at android.os.Looper.loop(Looper.java:317)
+W/AlarmManager( 1226): 	at android.os.HandlerThread.run(HandlerThread.java:85)
+W/ContextImpl(  563): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcastMultiplePermissions:1299 android.content.Context.sendBroadcastMultiplePermissions:2522 com.android.server.TelephonyRegistry.broadcastServiceStateChanged:3697 com.android.server.TelephonyRegistry.notifyServiceStateForPhoneId:1759 com.android.internal.telephony.ITelephonyRegistry$Stub.onTransact:546 
+W/Settings( 1226): Setting airplane_mode_on has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+W/resolv  (  361): resolv_stats_set_addrs: Network 100 not found for PROTO_DOT
+W/resolv  (  361): resolv_stats_set_addrs: Network 100 not found for PROTO_DOH
+E/WakeLock( 1226): GCM_HB_ALARM release without a matched acquire!
+W/ContextImpl(  563): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcastMultiplePermissions:1332 com.android.server.TelephonyRegistry.broadcastServiceStateChanged:3702 com.android.server.TelephonyRegistry.notifyServiceStateForPhoneId:1759 com.android.internal.telephony.ITelephonyRegistry$Stub.onTransact:546 android.os.Binder.execTransactInternal:1500 
+W/ContextImpl(  563): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcastMultiplePermissions:1332 com.android.server.TelephonyRegistry.broadcastServiceStateChanged:3711 com.android.server.TelephonyRegistry.notifyServiceStateForPhoneId:1759 com.android.internal.telephony.ITelephonyRegistry$Stub.onTransact:546 android.os.Binder.execTransactInternal:1500 
+W/WakeLock( 1226): GCM_HB_ALARM counter does not exist
+W/ContextImpl(  563): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcastMultiplePermissions:1332 com.android.server.TelephonyRegistry.broadcastServiceStateChanged:3717 com.android.server.TelephonyRegistry.notifyServiceStateForPhoneId:1759 com.android.internal.telephony.ITelephonyRegistry$Stub.onTransact:546 android.os.Binder.execTransactInternal:1500 
+E/WifiNl80211Manager(  563): No valid wificond scanner interface handler for iface=wlan0
+W/AlarmManager(  563): Unrecognized alarm listener com.android.server.wifi.hotspot2.ANQPRequestManager$1@88a0753
+W/m.android.phone( 1081): Missing inline cache for void android.net.NetworkAgent$NetworkAgentHandler.handleMessage(android.os.Message)
+W/Settings( 1226): Setting airplane_mode_on has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+W/gclk    ( 1226): [{0}] Failed to resolve name. status={1}
+E/AppOps  (  563): attributionTag VCN not declared in manifest of android
+E/WakeLock( 1226): GCM_CONN_ALARM release without a matched acquire!
+W/WakeLock( 1226): GCM_CONN_ALARM counter does not exist
+W/AlarmManager(  563): Window length 1383505805528054528ms too long; limiting to 1 day
+E/WifiDataStall(  563): onDataConnectionStateChanged unexpected State: 4
+W/Telephony( 1081): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+W/AlarmManager( 1081): Unrecognized alarm listener com.android.internal.telephony.data.AutoDataSwitchController$$ExternalSyntheticLambda0@c1909ac
+W/ScanResultUtil(  563): Empty or null ScanResult list
+W/WifiService(  563): Attempt to retrieve WifiConfiguration with invalid scanResult List
+W/EmergencyAffordanceService(  563): Ignore empty countryIso report when APM is on.
+W/ScanResultUtil(  563): Empty or null ScanResult list
+W/WifiService(  563): Attempt to retrieve WifiConfiguration with invalid scanResult List
+W/ScanResultUtil(  563): Empty or null ScanResult list
+E/WifiService(  563): Attempt to retrieve passpoint with invalid scanResult List
+W/ScanResultUtil(  563): Empty or null ScanResult list
+W/WifiService(  563): Attempt to retrieve OsuProviders with invalid scanResult List
+W/ContextImpl(  563): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcastMultiplePermissions:1299 android.content.Context.sendBroadcastMultiplePermissions:2522 com.android.server.TelephonyRegistry.broadcastServiceStateChanged:3697 com.android.server.TelephonyRegistry.notifyServiceStateForPhoneId:1759 com.android.internal.telephony.ITelephonyRegistry$Stub.onTransact:546 
+W/ContextImpl(  563): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcastMultiplePermissions:1332 com.android.server.TelephonyRegistry.broadcastServiceStateChanged:3702 com.android.server.TelephonyRegistry.notifyServiceStateForPhoneId:1759 com.android.internal.telephony.ITelephonyRegistry$Stub.onTransact:546 android.os.Binder.execTransactInternal:1500 
+W/ContextImpl(  563): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcastMultiplePermissions:1332 com.android.server.TelephonyRegistry.broadcastServiceStateChanged:3711 com.android.server.TelephonyRegistry.notifyServiceStateForPhoneId:1759 com.android.internal.telephony.ITelephonyRegistry$Stub.onTransact:546 android.os.Binder.execTransactInternal:1500 
+W/ContextImpl(  563): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcastMultiplePermissions:1332 com.android.server.TelephonyRegistry.broadcastServiceStateChanged:3717 com.android.server.TelephonyRegistry.notifyServiceStateForPhoneId:1759 com.android.internal.telephony.ITelephonyRegistry$Stub.onTransact:546 android.os.Binder.execTransactInternal:1500 
+W/IPCThreadState(  563): Sending oneway calls to frozen process.
+W/Telephony( 1081): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+W/Telephony( 1081): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+W/Telephony( 1081): registerImsRegistrationCallback: registration failed, no ImsService available. Exception: code: 1
+W/Telephony( 1081): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+W/Telephony( 1081): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+W/Telephony( 1081): registerImsRegistrationCallback: registration failed, no ImsService available. Exception: code: 1
+W/FeatureConnection( 1081): getRegistrationTech: ImsRegistration is null
+W/libgoldfish-rild(  498): Multi-element reporting criteria are not supported with HIDL HAL
+W/Telephony( 1081): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+W/HeadsetPhoneState( 1055): startListenForPhoneState, no event to listen
+W/droid.bluetooth( 1055): Long monitor contention with owner HeadsetService.StateMachines (1253) at int com.android.bluetooth.hfp.HeadsetPhoneState.getTelephonyEventsToListen()(HeadsetPhoneState.java:122) waiters=0 in void com.android.bluetooth.hfp.HeadsetPhoneState.cleanup() for 459ms
+W/libgoldfish-rild(  498): Multi-element reporting criteria are not supported with HIDL HAL
+W/BluetoothHidHostServiceJni( 1055): android/app/jni/com_android_bluetooth_hid_host.cpp:257 cleanupNative: Cleaning up Bluetooth HID Interface...
+W/BluetoothHidHostServiceJni( 1055): android/app/jni/com_android_bluetooth_hid_host.cpp:263 cleanupNative: Cleaning up Bluetooth GID callback object
+W/ProximityAuth( 1226): [PhoneHubNotificationProcessor] shutdown(): context is null.
+W/ChimeraUtils( 1226): Module com.google.android.gms.auth_proximity missing resource null(0)
+W/bt_shim_scanner( 1055): system/main/shim/le_scanning_manager.cc:200 Scan: Invalid state: start:false, current scan state: false
+W/BtGatt.ScanManager( 1055): There is no scan radio to stop
+E/gatt_api( 1055): system/stack/gatt/gatt_api.cc:345 is_active_service: Active Service Found: 00001849-0000-1000-8000-00805f9b34fb
+E/bluetooth( 1055): system/bta/gatt/bta_gatts_main.cc:93 bta_gatts_hdl_event: can't delete service - no srvc_cb found
+W/LeAudioService( 1055): getLeAudioService(): service is NULL
+W/BluetoothPanServiceJni( 1055): android/app/jni/com_android_bluetooth_pan.cpp:141 cleanupNative: Cleaning up Bluetooth PAN Interface...
+W/BluetoothPanServiceJni( 1055): android/app/jni/com_android_bluetooth_pan.cpp:147 cleanupNative: Cleaning up Bluetooth PAN callback object
+W/BtGatt.ScanManager( 1055): exception when invoking removeOnUidImportanceListener
+W/BtGatt.ScanManager( 1055): java.lang.IllegalArgumentException: Listener not registered: com.android.bluetooth.le_scan.ScanManager$2@9630b4f
+W/BtGatt.ScanManager( 1055): 	at android.app.ActivityManager.removeOnUidImportanceListener(ActivityManager.java:4730)
+W/BtGatt.ScanManager( 1055): 	at com.android.bluetooth.le_scan.ScanManager.cleanup(ScanManager.java:218)
+W/BtGatt.ScanManager( 1055): 	at com.android.bluetooth.le_scan.TransitionalScanHelper.cleanup(TransitionalScanHelper.java:220)
+W/BtGatt.ScanManager( 1055): 	at com.android.bluetooth.gatt.GattService.cleanup(GattService.java:268)
+W/BtGatt.ScanManager( 1055): 	at com.android.bluetooth.btservice.AdapterService.stopGattProfileService(AdapterService.java:1150)
+W/BtGatt.ScanManager( 1055): 	at com.android.bluetooth.btservice.AdapterService.bringDownBle(AdapterService.java:1047)
+W/BtGatt.ScanManager( 1055): 	at com.android.bluetooth.btservice.AdapterState$TurningBleOffState.enter(AdapterState.java:393)
+W/BtGatt.ScanManager( 1055): 	at com.android.bluetooth.jarjar.com.android.internal.util.StateMachine$SmHandler.invokeEnterMethods(StateMachine.java:1042)
+W/BtGatt.ScanManager( 1055): 	at com.android.bluetooth.jarjar.com.android.internal.util.StateMachine$SmHandler.performTransitions(StateMachine.java:888)
+W/BtGatt.ScanManager( 1055): 	at com.android.bluetooth.jarjar.com.android.internal.util.StateMachine$SmHandler.handleMessage(StateMachine.java:828)
+W/BtGatt.ScanManager( 1055): 	at android.os.Handler.dispatchMessage(Handler.java:107)
+W/BtGatt.ScanManager( 1055): 	at android.os.Looper.loopOnce(Looper.java:232)
+W/BtGatt.ScanManager( 1055): 	at android.os.Looper.loop(Looper.java:317)
+W/BtGatt.ScanManager( 1055): 	at android.app.ActivityThread.main(ActivityThread.java:8705)
+W/BtGatt.ScanManager( 1055): 	at java.lang.reflect.Method.invoke(Native Method)
+W/BtGatt.ScanManager( 1055): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)
+W/BtGatt.ScanManager( 1055): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)
+W/BtGatt.ScanManager( 1055): exception when invoking unregisterReceiver(mLocationReceiver)
+W/BtGatt.ScanManager( 1055): java.lang.IllegalArgumentException: Receiver not registered: com.android.bluetooth.le_scan.ScanManager$3@ab812dc
+W/BtGatt.ScanManager( 1055): 	at android.app.LoadedApk.forgetReceiverDispatcher(LoadedApk.java:1674)
+W/BtGatt.ScanManager( 1055): 	at android.app.ContextImpl.unregisterReceiver(ContextImpl.java:1901)
+W/BtGatt.ScanManager( 1055): 	at android.content.ContextWrapper.unregisterReceiver(ContextWrapper.java:822)
+W/BtGatt.ScanManager( 1055): 	at android.content.ContextWrapper.unregisterReceiver(ContextWrapper.java:822)
+W/BtGatt.ScanManager( 1055): 	at com.android.bluetooth.le_scan.ScanManager.cleanup(ScanManager.java:239)
+W/BtGatt.ScanManager( 1055): 	at com.android.bluetooth.le_scan.TransitionalScanHelper.cleanup(TransitionalScanHelper.java:220)
+W/BtGatt.ScanManager( 1055): 	at com.android.bluetooth.gatt.GattService.cleanup(GattService.java:268)
+W/BtGatt.ScanManager( 1055): 	at com.android.bluetooth.btservice.AdapterService.stopGattProfileService(AdapterService.java:1150)
+W/BtGatt.ScanManager( 1055): 	at com.android.bluetooth.btservice.AdapterService.bringDownBle(AdapterService.java:1047)
+W/BtGatt.ScanManager( 1055): 	at com.android.bluetooth.btservice.AdapterState$TurningBleOffState.enter(AdapterState.java:393)
+W/BtGatt.ScanManager( 1055): 	at com.android.bluetooth.jarjar.com.android.internal.util.StateMachine$SmHandler.invokeEnterMethods(StateMachine.java:1042)
+W/BtGatt.ScanManager( 1055): 	at com.android.bluetooth.jarjar.com.android.internal.util.StateMachine$SmHandler.performTransitions(StateMachine.java:888)
+W/BtGatt.ScanManager( 1055): 	at com.android.bluetooth.jarjar.com.android.internal.util.StateMachine$SmHandler.handleMessage(StateMachine.java:828)
+W/BtGatt.ScanManager( 1055): 	at android.os.Handler.dispatchMessage(Handler.java:107)
+W/BtGatt.ScanManager( 1055): 	at android.os.Looper.loopOnce(Looper.java:232)
+W/BtGatt.ScanManager( 1055): 	at android.os.Looper.loop(Looper.java:317)
+W/BtGatt.ScanManager( 1055): 	at android.app.ActivityThread.main(ActivityThread.java:8705)
+W/BtGatt.ScanManager( 1055): 	at java.lang.reflect.Method.invoke(Native Method)
+W/BtGatt.ScanManager( 1055): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)
+W/BtGatt.ScanManager( 1055): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)
+W/ContextImpl(  563): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcastMultiplePermissions:1299 android.content.Context.sendBroadcastMultiplePermissions:2522 com.android.server.TelephonyRegistry.broadcastServiceStateChanged:3697 com.android.server.TelephonyRegistry.notifyServiceStateForPhoneId:1759 com.android.internal.telephony.ITelephonyRegistry$Stub.onTransact:546 
+W/ContextImpl(  563): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcastMultiplePermissions:1332 com.android.server.TelephonyRegistry.broadcastServiceStateChanged:3702 com.android.server.TelephonyRegistry.notifyServiceStateForPhoneId:1759 com.android.internal.telephony.ITelephonyRegistry$Stub.onTransact:546 android.os.Binder.execTransactInternal:1500 
+W/ContextImpl(  563): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcastMultiplePermissions:1332 com.android.server.TelephonyRegistry.broadcastServiceStateChanged:3711 com.android.server.TelephonyRegistry.notifyServiceStateForPhoneId:1759 com.android.internal.telephony.ITelephonyRegistry$Stub.onTransact:546 android.os.Binder.execTransactInternal:1500 
+W/bt_osi_thread( 1055): system/osi/src/thread.cc:240 run_thread: thread id 1246, thread name btif_sock exited
+W/gle.android.gms( 1501): Large reply transaction of 1056768 bytes, interface descriptor , code 46
+W/ContextImpl(  563): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcastMultiplePermissions:1332 com.android.server.TelephonyRegistry.broadcastServiceStateChanged:3717 com.android.server.TelephonyRegistry.notifyServiceStateForPhoneId:1759 com.android.internal.telephony.ITelephonyRegistry$Stub.onTransact:546 android.os.Binder.execTransactInternal:1500 
+W/Telephony( 1081): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+E/IPCThreadState( 6203): Binder transaction failure. id: 525009, BR_*: 29201, error: -28 (No space left on device)
+E/JavaBinder( 6203): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 412)
+W/ActivityManager(  563): pid 6203 com.bugigol.jogo.teste sent binder code 46 with flags 2 to frozen apps and got error -2147483646
+W/GmsClient( 6203): IGmsServiceBroker.getService failed
+W/GmsClient( 6203): android.os.DeadObjectException: Transaction failed on small parcel; remote process probably died, but this could also be caused by running out of binder buffer space
+W/GmsClient( 6203): 	at android.os.BinderProxy.transactNative(Native Method)
+W/GmsClient( 6203): 	at android.os.BinderProxy.transact(BinderProxy.java:586)
+W/GmsClient( 6203): 	at com.google.android.gms.common.internal.zzad.getService(com.google.android.gms:play-services-basement@@18.3.0:8)
+W/GmsClient( 6203): 	at com.google.android.gms.common.internal.BaseGmsClient.getRemoteService(com.google.android.gms:play-services-basement@@18.3.0:14)
+W/GmsClient( 6203): 	at com.google.android.gms.common.api.internal.zabt.run(com.google.android.gms:play-services-base@@18.4.0:7)
+W/GmsClient( 6203): 	at android.os.Handler.handleCallback(Handler.java:959)
+W/GmsClient( 6203): 	at android.os.Handler.dispatchMessage(Handler.java:100)
+W/GmsClient( 6203): 	at android.os.Looper.loopOnce(Looper.java:232)
+W/GmsClient( 6203): 	at android.os.Looper.loop(Looper.java:317)
+W/GmsClient( 6203): 	at android.os.HandlerThread.run(HandlerThread.java:85)
+W/gs.intelligence( 6366): Unexpected CPU variant for x86: x86_64.
+W/gs.intelligence( 6366): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+E/gs.intelligence( 6366): Not starting debugger since process cannot load the jdwp agent.
+W/gclk    ( 1226): [{0}] Failed to resolve name. status={1}
+W/bluetooth( 1055): system/btif/src/btif_bqr.cc:365 EnableBtQualityReport: Bluetooth Quality Report is disabled. bqr_prop_evtmask: , bqr_prop_interval_ms: 
+E/bt_l2cap( 1055): system/stack/l2cap/l2c_api.cc:286 L2CA_FreeLePSM: Invalid PSM=39 value!
+W/BluetoothSdpJni( 1055): android/app/jni/com_android_bluetooth_sdp.cpp:472 cleanupNative: Cleaning up Bluetooth SDP Interface...
+W/BluetoothSdpJni( 1055): android/app/jni/com_android_bluetooth_sdp.cpp:478 cleanupNative: Cleaning up Bluetooth SDP object
+W/bt_osi_thread( 1055): system/osi/src/thread.cc:240 run_thread: thread id 1166, thread name alarm_dispatcher exited
+W/bt_osi_thread( 1055): system/osi/src/thread.cc:240 run_thread: thread id 1165, thread name alarm_default_ca exited
+W/bluetooth( 1055): system/gd/os/handler.cc:48 Post: Posting to a handler which has been cleared
+W/bluetooth( 1055): system/gd/os/handler.cc:48 Post: Posting to a handler which has been cleared
+E/android.hardware.bluetooth.service.default(  386): unable to open /dev/rfkill: Permission denied
+E/android.hardware.bluetooth.service.default(  386): rfkill unavailable
+W/bluetooth( 1055): system/gd/hal/snoop_logger_socket.cc:145 ProcessIncomingRequest: exting from listen_fn_ thread
+E/android.hardware.bluetooth.service.default(  386): Bluetooth remote service has died
+E/android.hardware.bluetooth-service.default(  386): unlinkToDeath: removed reference to death recipient but unlink failed: DEAD_OBJECT
+W/ProximityAuth( 1226): [PhoneHubNotificationProcessor] shutdown(): context is null.
+W/ChimeraUtils( 1226): Module com.google.android.gms.auth_proximity missing resource null(0)
+W/BatterySettingsContentProvider( 6366): create content provider from null
+W/PrimesLoggerHolder( 6366): Primes not initialized, returning default (no-op) Primes instance which will ignore all calls. Please call Primes.initialize(...) before using any Primes API.
+E/SmsApplication( 1081): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+W/AppOpService(  563): Ignored setUidMode call for runtime permission app op: uid = 10138, code = READ_CELL_BROADCASTS, mode = allow, callingUid = 1001, oldMode = allow
+E/CellBroadcastUtils( 1081): getDefaultCellBroadcastReceiverPackageName: no package found
+W/AppOpService(  563): Ignored setUidMode call for runtime permission app op: uid = 1001, code = READ_SMS, mode = allow, callingUid = 1001, oldMode = allow
+W/AppOpService(  563): Ignored setUidMode call for runtime permission app op: uid = 1001, code = RECEIVE_SMS, mode = allow, callingUid = 1001, oldMode = allow
+W/AppOpService(  563): Ignored setUidMode call for runtime permission app op: uid = 1001, code = RECEIVE_WAP_PUSH, mode = allow, callingUid = 1001, oldMode = allow
+W/JobInfo ( 6366): Job 'com.google.android.settings.intelligence/.modules.routines.impl.RoutinesJobIntentService#1728' has a deadline with no functional constraints. The deadline won't improve job execution latency. Consider removing the deadline.
+W/AppOpService(  563): Ignored setUidMode call for runtime permission app op: uid = 1001, code = SEND_SMS, mode = allow, callingUid = 1001, oldMode = allow
+W/AppOpService(  563): Ignored setUidMode call for runtime permission app op: uid = 1001, code = READ_CELL_BROADCASTS, mode = allow, callingUid = 1001, oldMode = allow
+W/JobInfo (  563): Job 'com.google.android.settings.intelligence/.modules.routines.impl.RoutinesJobIntentService#1728' has a deadline with no functional constraints. The deadline won't improve job execution latency. Consider removing the deadline.
+W/ProcessStats(  563): Tracking association SourceState{27a193d system/1000 ImpFg #6368} whose proc state 5 is better than process ProcessState{4e6e150 com.google.android.permissioncontroller/10200 pkg=com.google.android.permissioncontroller} proc state 14 (11 skipped)
+W/Role    (  563): Default holder doesn't have required signing certificate: com.google.android.retaildemo:6547c73dee150c103980bfdffe55cc9a011d785dd694a5f99afd8205bcaf1f80
+E/RoleControllerServiceImpl(  563): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+W/JobInfo (  563): Job 'com.google.android.settings.intelligence/.modules.routines.impl.RoutinesJobIntentService#1728' has a deadline with no functional constraints. The deadline won't improve job execution latency. Consider removing the deadline.
+W/JobInfo (  563): Job 'com.google.android.settings.intelligence/.modules.routines.impl.RoutinesJobIntentService#1728' has a deadline with no functional constraints. The deadline won't improve job execution latency. Consider removing the deadline.
+W/Role    (  563): Default holder doesn't have required signing certificate: com.google.android.apps.work.clouddpc:23962F4B43B9857638EA66F4D419518EAE282491ACDA4B94707BD59003C45E58
+W/JobInfo (  563): Job 'com.google.android.settings.intelligence/.modules.routines.impl.RoutinesJobIntentService#1728' has a deadline with no functional constraints. The deadline won't improve job execution latency. Consider removing the deadline.
+E/RoleControllerServiceImpl(  563): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.WALLET
+E/RoleControllerServiceImpl(  563): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.devicelockcontroller, role: android.app.role.SYSTEM_FINANCED_DEVICE_CONTROLLER
+W/MagnificationConnectionManager(  563): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+W/IPCThreadState(  563): Sending oneway calls to frozen process.
+W/IPCThreadState(  563): Sending oneway calls to frozen process.
+W/IPCThreadState(  563): Sending oneway calls to frozen process.
+W/AllAppsList( 4327): updatePromiseInstallInfo: no Activities matched updated package, removing all apps from package=com.google.android.bluetooth
+W/gclk    ( 1226): [{0}] Failed to resolve name. status={1}
+W/ActivityTaskManager(  563): Force removing ActivityRecord{d15e4f5 u0 com.bugigol.jogo.teste/com.itzfaccini.housefc.MainActivity t15 f}}: app died, no saved state
+W/AppSearchIcing(  563): icing-search-engine.cc:321: Error: 5, Message: Document (com.google.android.googlequicksearchbox$OneSearchZeroStateGoogleSuggestions/default, zp) not found.
+W/InputManager-JNI(  563): Input channel object '6366e4b com.bugigol.jogo.teste/com.itzfaccini.housefc.MainActivity (client)' was disposed without first being removed with the input manager!
+W/ActivityTaskManager(  563): Unable to send transaction to client proc com.bugigol.jogo.teste: no app thread
+W/ActivityManager(  563): setHasOverlayUi called on unknown pid: 6203
+W/ActivityTaskManager(  563): callingPackage for (uid=2000, pid=6407) has no WPC
+W/OptProp (  563): Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_USER_ASPECT_RATIO_OVERRIDE
+W/OptProp (  563): Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_USER_ASPECT_RATIO_FULLSCREEN_OVERRIDE
+W/OptProp (  563): Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_ORIENTATION_OVERRIDE
+W/OptProp (  563): Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_RESIZEABLE_ACTIVITY_OVERRIDES
+W/OptProp (  563): Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_MIN_ASPECT_RATIO_OVERRIDE
+W/SplitSelectStateCtor( 4327): Missing session instanceIds
+W/ActivityTaskManager(  563): Unable to send transaction to client proc com.bugigol.jogo.teste: no app thread
+W/igol.jogo.teste( 6410): Unexpected CPU variant for x86: x86_64.
+W/igol.jogo.teste( 6410): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+W/System  ( 4327): A resource failed to call release. 
+W/System  ( 4327): A resource failed to call release. 
+W/System  ( 4327): A resource failed to call release. 
+W/ziparchive( 6410): Unable to open '/data/app/~~-zJkGdgz8WdztnTvtKYHAA==/com.bugigol.jogo.teste-uQ69a6sGAFwERUphSDANiA==/base.dm': No such file or directory
+W/ziparchive( 6410): Unable to open '/data/app/~~-zJkGdgz8WdztnTvtKYHAA==/com.bugigol.jogo.teste-uQ69a6sGAFwERUphSDANiA==/base.dm': No such file or directory
+W/system_server(  563): ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/IntentResolver/IntentResolver.apk' with 1 weak references
+W/system_server(  563): ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/LatinIMEGooglePrebuilt/LatinIMEGooglePrebuilt.apk' with 1 weak references
+W/system_server(  563): ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/GoogleTTS/GoogleTTS.apk' with 1 weak references
+W/system_server(  563): ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/InputDevices/InputDevices.apk' with 1 weak references
+W/system_server(  563): ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/app/AccessibilityMenu/AccessibilityMenu.apk' with 1 weak references
+W/system_server(  563): ApkAssets: Deleting an ApkAssets object '/product/overlay/AccessibilityMenu__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+W/system_server(  563): ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/talkback/talkback.apk' with 1 weak references
+W/system_server(  563): ApkAssets: Deleting an ApkAssets object '/vendor/overlay/EmulatorTalkBackOverlay/EmulatorTalkBackOverlay.apk' with 1 weak references
+W/system_server(  563): ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/Velvet/Velvet.apk' with 1 weak references
+W/system_server(  563): ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk' with 1 weak references
+W/system_server(  563): ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/PrebuiltGmail/PrebuiltGmail.apk' with 1 weak references
+W/system_server(  563): ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/Drive/Drive.apk' with 1 weak references
+W/system_server(  563): ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/CalendarGooglePrebuilt/CalendarGooglePrebuilt.apk' with 1 weak references
+W/OptProp (  563): Cannot read opt property android.window.PROPERTY_COMPAT_ENABLE_FAKE_FOCUS
+W/UserManagerService(  563): Requested status bar icon for non-badged user 0
+E/IPCThreadState(  563): Binder transaction failure. id: 527711, BR_*: 29189, error: -22 (Invalid argument)
+W/ActivityManager(  563): pid 563 system sent binder code 7 with flags 1 to frozen apps and got error -32
+W/WindowManager(  563): Exception thrown during dispatchAppVisibility Window{6366e4b u0 com.bugigol.jogo.teste/com.itzfaccini.housefc.MainActivity EXITING}
+W/WindowManager(  563): android.os.DeadObjectException
+W/WindowManager(  563): 	at android.os.BinderProxy.transactNative(Native Method)
+W/WindowManager(  563): 	at android.os.BinderProxy.transact(BinderProxy.java:586)
+W/WindowManager(  563): 	at android.view.IWindow$Stub$Proxy.dispatchAppVisibility(IWindow.java:553)
+W/WindowManager(  563): 	at com.android.server.wm.WindowState.sendAppVisibilityToClients(WindowState.java:3253)
+W/WindowManager(  563): 	at com.android.server.wm.WindowContainer.sendAppVisibilityToClients(WindowContainer.java:1289)
+W/WindowManager(  563): 	at com.android.server.wm.WindowToken.setClientVisible(WindowToken.java:403)
+W/WindowManager(  563): 	at com.android.server.wm.ActivityRecord.setClientVisible(ActivityRecord.java:7166)
+W/WindowManager(  563): 	at com.android.server.wm.ActivityRecord.postApplyAnimation(ActivityRecord.java:5881)
+W/WindowManager(  563): 	at com.android.server.wm.ActivityRecord.commitVisibility(ActivityRecord.java:5823)
+W/WindowManager(  563): 	at com.android.server.wm.Transition.finishTransition(Transition.java:1286)
+W/WindowManager(  563): 	at com.android.server.wm.TransitionController.finishTransition(TransitionController.java:937)
+W/WindowManager(  563): 	at com.android.server.wm.WindowOrganizerController.finishTransition(WindowOrganizerController.java:494)
+W/WindowManager(  563): 	at android.window.IWindowOrganizerController$Stub.onTransact(IWindowOrganizerController.java:289)
+W/WindowManager(  563): 	at com.android.server.wm.WindowOrganizerController.onTransact(WindowOrganizerController.java:204)
+W/WindowManager(  563): 	at android.os.Binder.execTransactInternal(Binder.java:1505)
+W/WindowManager(  563): 	at android.os.Binder.execTransact(Binder.java:1444)
+W/Process (  563): Unable to open /proc/6203/status
+W/UserManagerService(  563): Requested status bar icon for non-badged user 0
+W/UserManagerService(  563): Requested status bar icon for non-badged user 0
+W/UserManagerService(  563): Requested status bar icon for non-badged user 0
+E/BpTransactionCompletedListener(  432): Failed to transact (-32)
+W/igol.jogo.teste( 6410): Verification of boolean com.google.android.gms.common.internal.zzp.zzj() took 127.719ms (23.49 bytecodes/s) (2040B approximate peak alloc)
+W/igol.jogo.teste( 6410): Accessing hidden method Landroid/view/ViewGroup;->makeOptionalFitsSystemWindows()V (unsupported, reflection, allowed)
+W/ziparchive( 6410): Unable to open '/data/app/~~JOBJBcdFx5pCHSJLMcBwRQ==/com.google.android.trichromelibrary_636771938-j-dD5kVUfI4A9aO9nVBB2A==/TrichromeLibrary.dm': No such file or directory
+W/ziparchive( 6410): Unable to open '/data/app/~~JOBJBcdFx5pCHSJLMcBwRQ==/com.google.android.trichromelibrary_636771938-j-dD5kVUfI4A9aO9nVBB2A==/TrichromeLibrary.dm': No such file or directory
+W/igol.jogo.teste( 6410): Entry not found
+E/chromium( 6410): [1231/194753.280475:ERROR:variations_seed_loader.cc(37)] Seed missing signature.
+W/chromium( 6410): [WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+W/ConnectionStatusConfig( 6410): Dynamic lookup for intent failed for action: com.google.android.gms.games.internal.connect.service.START
+W/ocessService0:0( 6456): Unexpected CPU variant for x86: x86_64.
+W/ocessService0:0( 6456): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+W/ActivityManager(  563): Slow operation: 71ms so far, now at startProcess: returned from zygote!
+E/ocessService0:0( 6456): Not starting debugger since process cannot load the jdwp agent.
+W/ActivityManager(  563): Slow operation: 87ms so far, now at startProcess: done updating battery stats
+W/ActivityManager(  563): Slow operation: 87ms so far, now at startProcess: building log message
+W/ActivityManager(  563): Slow operation: 87ms so far, now at startProcess: starting to update pids map
+W/ActivityManager(  563): Slow operation: 87ms so far, now at startProcess: done updating pids map
+W/servicemanager(    0): Isolated app with UID 99009 requested 'network_management', but the service is not allowed for isolated apps.
+W/servicemanager(    0): Isolated app with UID 99009 requested 'connectivity', but the service is not allowed for isolated apps.
+W/servicemanager(    0): Isolated app with UID 99009 requested 'content_capture', but the service is not allowed for isolated apps.
+W/Capacitor( 6410): Unable to read file at path public/plugins
+W/WindowOnBackDispatcher( 6410): OnBackInvokedCallback is not enabled for the application.
+W/WindowOnBackDispatcher( 6410): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+W/HWUI    ( 6410): Unknown dataspace 0
+W/cr_media( 6410): BLUETOOTH_CONNECT permission is missing.
+W/cr_media( 6410): registerBluetoothIntentsIfNeeded: Requires BLUETOOTH permission
+W/WindowManager(  563): Failed looking up window session=Session{96b722e 6410:u0a10209} callers=com.android.server.wm.WindowManagerService.windowForClientLocked:6311 com.android.server.wm.Session.updateRequestedVisibleTypes:755 android.view.IWindowSession$Stub.onTransact:1078 
+W/SystemServiceRegistry( 6456): No service published for: uimode
+W/servicemanager(    0): Isolated app with UID 99009 requested 'uimode', but the service is not allowed for isolated apps.
+W/chromium( 6456): [WARNING:runtime_features.cc(694)] SharedStorage for M118+ cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI,SharedStorageAPIM118 in addition.
+W/chromium( 6456): [WARNING:runtime_features.cc(730)] AttributionReportingCrossAppWeb cannot be enabled in this configuration. Use --enable-features=ConversionMeasurement,AttributionReportingCrossAppWeb in addition.
+W/HWUI    ( 6410): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+W/ziparchive(  563): Unable to open '/data/app/~~-zJkGdgz8WdztnTvtKYHAA==/com.bugigol.jogo.teste-uQ69a6sGAFwERUphSDANiA==/base.dm': No such file or directory
+W/WindowOnBackDispatcher(  911): sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda11@75ad8bf
+W/InputManager-JNI(  563): Input channel object 'fffdd9d Splash Screen com.bugigol.jogo.teste (client)' was disposed without first being removed with the input manager!
+W/gle.android.gms( 1501): Large reply transaction of 1056768 bytes, interface descriptor , code 46
+E/IPCThreadState( 6410): Binder transaction failure. id: 529158, BR_*: 29201, error: -28 (No space left on device)
+E/JavaBinder( 6410): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 412)
+W/ActivityManager(  563): pid 6410 com.bugigol.jogo.teste sent binder code 46 with flags 2 to frozen apps and got error -2147483646
+W/GmsClient( 6410): IGmsServiceBroker.getService failed
+W/GmsClient( 6410): android.os.DeadObjectException: Transaction failed on small parcel; remote process probably died, but this could also be caused by running out of binder buffer space
+W/GmsClient( 6410): 	at android.os.BinderProxy.transactNative(Native Method)
+W/GmsClient( 6410): 	at android.os.BinderProxy.transact(BinderProxy.java:586)
+W/GmsClient( 6410): 	at com.google.android.gms.common.internal.zzad.getService(com.google.android.gms:play-services-basement@@18.3.0:8)
+W/GmsClient( 6410): 	at com.google.android.gms.common.internal.BaseGmsClient.getRemoteService(com.google.android.gms:play-services-basement@@18.3.0:14)
+W/GmsClient( 6410): 	at com.google.android.gms.common.api.internal.zabt.run(com.google.android.gms:play-services-base@@18.4.0:7)
+W/GmsClient( 6410): 	at android.os.Handler.handleCallback(Handler.java:959)
+W/GmsClient( 6410): 	at android.os.Handler.dispatchMessage(Handler.java:100)
+W/GmsClient( 6410): 	at android.os.Looper.loopOnce(Looper.java:232)
+W/GmsClient( 6410): 	at android.os.Looper.loop(Looper.java:317)
+W/GmsClient( 6410): 	at android.os.HandlerThread.run(HandlerThread.java:85)
+W/LogUtils( 1501): Could not find package info for package: com.google.android.play.games [CONTEXT service_id=1 ]
+W/LogUtils( 1501): Could not find package info for package: com.google.android.play.games [CONTEXT service_id=1 ]
+W/InteractionJankMonitor( 6410): Initializing without READ_DEVICE_CONFIG permission. enabled=true, interval=1, missedFrameThreshold=3, frameTimeThreshold=64, package=com.bugigol.jogo.teste
+W/PackageConfigPersister(  563): App-specific configuration not found for packageName: com.bugigol.jogo.teste and userId: 0
+W/ZappDownloader( 1501): No successful Zapp module downloads for requested modules [Games.optional:242335100000:permitMetered].
+W/ChimeraConfigService( 1501): Retry attempt was throttled. [CONTEXT service_id=264 ]
+W/JobInfo (  563): Job 'com.google.android.settings.intelligence/.modules.routines.impl.RoutinesJobIntentService#1728' has a deadline with no functional constraints. The deadline won't improve job execution latency. Consider removing the deadline.
+W/igol.jogo.teste( 6410): Long monitor contention with owner ThreadPoolForeg (6441) at java.lang.Object libcore.content.type.MimeMap$MemoizingSupplier.get()(MimeMap.java:475) waiters=0 in java.lang.Object libcore.content.type.MimeMap$MemoizingSupplier.get() for 572ms
+W/igol.jogo.teste( 6410): Long monitor contention with owner ThreadPoolForeg (6441) at java.lang.Object libcore.content.type.MimeMap$MemoizingSupplier.get()(MimeMap.java:475) waiters=1 in java.lang.Object libcore.content.type.MimeMap$MemoizingSupplier.get() for 572ms
+W/igol.jogo.teste( 6410): Long monitor contention with owner ThreadPoolForeg (6441) at java.lang.Object libcore.content.type.MimeMap$MemoizingSupplier.get()(MimeMap.java:475) waiters=2 in java.lang.Object libcore.content.type.MimeMap$MemoizingSupplier.get() for 575ms
+W/igol.jogo.teste( 6410): Long monitor contention with owner ThreadPoolForeg (6441) at java.lang.Object libcore.content.type.MimeMap$MemoizingSupplier.get()(MimeMap.java:475) waiters=3 in java.lang.Object libcore.content.type.MimeMap$MemoizingSupplier.get() for 576ms
+W/igol.jogo.teste( 6410): Long monitor contention with owner ThreadPoolForeg (6441) at java.lang.Object libcore.content.type.MimeMap$MemoizingSupplier.get()(MimeMap.java:475) waiters=4 in java.lang.Object libcore.content.type.MimeMap$MemoizingSupplier.get() for 576ms
+W/gclk    ( 1226): [{0}] Failed to resolve name. status={1}
+W/rules.WifiRx( 6366): FenceState currentState is not true
+E/TaskPersister(  563): File error accessing recents directory (directory doesn't exist?).
+W/LogUtils( 1501): Could not find package info for package: com.google.android.play.games [CONTEXT service_id=1 ]
+W/gclk    ( 1226): [{0}] Failed to resolve name. status={1}
+W/PageIndicator(  911): Total number of pages invalid: 0. Assuming 1 page.
+W/healthd (    0): battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+W/gle.android.gms( 1501): Large reply transaction of 1056768 bytes, interface descriptor , code 46
+E/IPCThreadState( 6410): Binder transaction failure. id: 530747, BR_*: 29201, error: -28 (No space left on device)
+E/JavaBinder( 6410): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 412)
+W/GmsClient( 6410): IGmsServiceBroker.getService failed
+W/GmsClient( 6410): android.os.DeadObjectException: Transaction failed on small parcel; remote process probably died, but this could also be caused by running out of binder buffer space
+W/GmsClient( 6410): 	at android.os.BinderProxy.transactNative(Native Method)
+W/GmsClient( 6410): 	at android.os.BinderProxy.transact(BinderProxy.java:586)
+W/GmsClient( 6410): 	at com.google.android.gms.common.internal.zzad.getService(com.google.android.gms:play-services-basement@@18.3.0:8)
+W/GmsClient( 6410): 	at com.google.android.gms.common.internal.BaseGmsClient.getRemoteService(com.google.android.gms:play-services-basement@@18.3.0:14)
+W/GmsClient( 6410): 	at com.google.android.gms.common.api.internal.zabt.run(com.google.android.gms:play-services-base@@18.4.0:7)
+W/GmsClient( 6410): 	at android.os.Handler.handleCallback(Handler.java:959)
+W/GmsClient( 6410): 	at android.os.Handler.dispatchMessage(Handler.java:100)
+W/GmsClient( 6410): 	at android.os.Looper.loopOnce(Looper.java:232)
+W/GmsClient( 6410): 	at android.os.Looper.loop(Looper.java:317)
+W/GmsClient( 6410): 	at android.os.HandlerThread.run(HandlerThread.java:85)
+W/igol.jogo.teste( 6410): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~el1NQaOaTNAjQctef9UnEQ==/com.google.android.webview-1j5iMSyyafdr9ESIEpgvjA==/WebViewGoogle.apk' with 2 weak references
+W/gclk    ( 1226): [{0}] Failed to resolve name. status={1}
+W/BpBinder( 6508): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+W/ProcessState( 6508): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+W/View    (  911): requestLayout() improperly called by ModernStatusBarMobileView(slot='mobile', subId=1, isCollecting=true, visibleState=ICON); viewString=com.android.systemui.statusbar.pipeline.mobile.ui.view.ModernStatusBarMobileView{67be734 V.E...... ......ID 0,0-58,58 #7f0a04fb app:id/mobile_combo} during layout: running second layout pass
+W/android.hardware.wifi-service(  385): AIBinder_linkToDeath is being called with a non-null cookie and no onUnlink callback set. This might not be intended. AIBinder_DeathRecipient_setOnUnlinked should be called first.
+E/WifiChipAidlImpl(  563): getMode failed with service-specific exception: android.os.ServiceSpecificException:  (code 5)
+W/android.hardware.wifi-service(  385): No active wlan interfaces in use! Using default
+E/android.hardware.wifi-service(  385): Unknown iface name: wlan0
+E/android.hardware.wifi-service(  385): Unknown iface name: wlan0
+E/WifiChipAidlImpl(  563): getMode failed with service-specific exception: android.os.ServiceSpecificException:  (code 5)
+W/android.hardware.wifi-service(  385): No active wlan interfaces in use! Using default
+E/android.hardware.wifi-service(  385): Unknown iface name: wlan0
+E/android.hardware.wifi-service(  385): Unknown iface name: wlan0
+W/android.hardware.wifi-service(  385): No active wlan interfaces in use! Using default
+E/android.hardware.wifi-service(  385): Failed to register radio mode change callback
+W/android.hardware.wifi-service(  385): No active wlan interfaces in use! Using default
+E/android.hardware.wifi-service(  385): Failed to get SupportedIfaceCombinations matrix from legacy HAL: NOT_SUPPORTED
+W/android.hardware.wifi-service(  385): No active wlan interfaces in use! Using default
+E/android.hardware.wifi-service(  385): Failed to set DFS flag; DFS channels may be unavailable.
+W/android.hardware.wifi-service(  385): AIBinder_linkToDeath is being called with a non-null cookie and no onUnlink callback set. This might not be intended. AIBinder_DeathRecipient_setOnUnlinked should be called first.
+E/android.hardware.wifi-service(  385): twtRegisterEvents failed - %d-4
+W/android.hardware.wifi-service(  385): AIBinder_linkToDeath is being called with a non-null cookie and no onUnlink callback set. This might not be intended. AIBinder_DeathRecipient_setOnUnlinked should be called first.
+E/SupplicantStaIfaceHalAidlImpl(  563): Can't call getKeyMgmtCapabilities, ISupplicantStaIface is null for iface=wlan0
+W/ActivityManager(  563): Slow operation: 52ms so far, now at startProcess: done updating battery stats
+W/ActivityManager(  563): Slow operation: 52ms so far, now at startProcess: building log message
+W/ActivityManager(  563): Slow operation: 52ms so far, now at startProcess: starting to update pids map
+W/ActivityManager(  563): Slow operation: 52ms so far, now at startProcess: done updating pids map
+E/SupplicantStaIfaceHalAidlImpl(  563): Can't call getWpaDriverCapabilities, ISupplicantStaIface is null for iface=wlan0
+E/WifiStaIfaceAidlImpl(  563): getTwtCapabilities failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+E/WifiChipAidlImpl(  563): getUsableChannels failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+W/droid.bluetooth( 6523): Unexpected CPU variant for x86: x86_64.
+W/droid.bluetooth( 6523): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+E/WifiChipAidlImpl(  563): enableStaChannelForPeerNetwork failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+E/droid.bluetooth( 6523): Not starting debugger since process cannot load the jdwp agent.
+W/FeatureConnection( 1081): getRegistrationTech: ImsRegistration is null
+W/libgoldfish-rild(  498): Multi-element reporting criteria are not supported with HIDL HAL
+W/ContextImpl(  563): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcastMultiplePermissions:1299 android.content.Context.sendBroadcastMultiplePermissions:2522 com.android.server.TelephonyRegistry.broadcastServiceStateChanged:3697 com.android.server.TelephonyRegistry.notifyServiceStateForPhoneId:1759 com.android.internal.telephony.ITelephonyRegistry$Stub.onTransact:546 
+W/ContextImpl(  563): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcastMultiplePermissions:1332 com.android.server.TelephonyRegistry.broadcastServiceStateChanged:3702 com.android.server.TelephonyRegistry.notifyServiceStateForPhoneId:1759 com.android.internal.telephony.ITelephonyRegistry$Stub.onTransact:546 android.os.Binder.execTransactInternal:1500 
+W/ContextImpl(  563): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcastMultiplePermissions:1332 com.android.server.TelephonyRegistry.broadcastServiceStateChanged:3711 com.android.server.TelephonyRegistry.notifyServiceStateForPhoneId:1759 com.android.internal.telephony.ITelephonyRegistry$Stub.onTransact:546 android.os.Binder.execTransactInternal:1500 
+W/ContextImpl(  563): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcastMultiplePermissions:1332 com.android.server.TelephonyRegistry.broadcastServiceStateChanged:3717 com.android.server.TelephonyRegistry.notifyServiceStateForPhoneId:1759 com.android.internal.telephony.ITelephonyRegistry$Stub.onTransact:546 android.os.Binder.execTransactInternal:1500 
+E/AppOps  (  563): attributionTag VCN not declared in manifest of android
+E/wpa_supplicant( 6536): nl80211: kernel reports: Registration to specific type not supported
+E/AppOps  (  563): attributionTag VCN not declared in manifest of android
+E/WifiStaIfaceAidlImpl(  563): getTwtCapabilities failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+E/WifiChipAidlImpl(  563): getUsableChannels failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+E/WifiStaIfaceAidlImpl(  563): getBackgroundScanCapabilities failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+E/WifiChipAidlImpl(  563): setMultiStaUseCase failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+E/WifiChipAidlImpl(  563): setMultiStaPrimaryConnection failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+E/CellBroadcastConfigService( 6327): fails to setCellBroadcastRanges, result = 2
+E/WifiScanningService(  563): wifi driver loaded received while already loaded
+W/Settings( 1226): Setting airplane_mode_on has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+W/Settings( 1226): Setting airplane_mode_on has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+W/Settings( 1226): Setting airplane_mode_on has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+W/Bugle   ( 5204): BuglePhoneNumberUtils: canonicalizeMccMnc: invalid mccmnc. mcc: null, mnc: null
+E/WifiScoringParams(  563): Invalid frequency(-1), using 5G as default rssi array
+E/WifiScanningService(  563): wifi driver loaded received while already loaded
+W/Telephony( 1081): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+W/Telephony( 1081): registerImsRegistrationCallback: registration failed, no ImsService available. Exception: code: 1
+E/WifiChipAidlImpl(  563): getUsableChannels failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+E/WifiChipAidlImpl(  563): getUsableChannels failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
