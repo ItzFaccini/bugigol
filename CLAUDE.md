@@ -72,3 +72,4 @@
 - "Jogos da rodada" (`jogosRodada`), a pedido do dono: botão ao lado do próximo jogo, na tabela do campeonato; mostra todas as rodadas, com placar nas que já foram.
 - "O que mudou" (`NOVA`, `MUDOU`, `novidades`), a pedido do dono: aviso só no app, uma vez, na primeira abertura depois de uma atualização; jogador novo não vê. A cada versão enviada à loja, some 1 em `NOVA` e troque a lista `MUDOU`.
 - Replay e vídeos (`logo`), a pedido do dono: o nome Bugigol aparece grande, com a bola do "o" trocando, igual à tela inicial. As bolas vêm de `bolaPronta`.
+- A Cozinha (`LAR.coz`) não tem `nomes` nem `dicas` próprios: use `TYPES[k]` como reserva. Isso já travou o campeonato na versão 34. Tela nova: teste nos temas claro e escuro do celular.

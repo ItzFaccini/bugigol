@@ -8,7 +8,7 @@ SIMULA="""([n,dif,forca,cor])=>{ // joga até o fim, com placares sorteados para
   ok(K.ids.length===n&&new Set(K.ids).size===n,'times');if(n===16&&!cor)for(const g of [0,8])ok(new Set(K.ids.slice(g,g+8).map(i=>i.slice(0,3))).size===8,'um time por cômodo no grupo');
   while(!K.fim&&feitos<30){
     const f=fase(),adv=foe(),j=jogos();ok(adv&&adv!==K.eu,'adversário');ok(new Set(j.flat()).size===j.length*2&&!j.flat().includes(undefined),'jogos da vez');
-    niveis+=nivel();G=cupMatch();const v=Math.random()<forca;G.score=f?(v?[2,1]:[1,2]):(v?[2,0]:Math.random()<.4?[1,1]:[0,1]);feitos++;cupEnd();G=null;cup();
+    niveis+=nivel();try{cup();cupCard()}catch(e){ok(false,'apresentar '+adv+': '+e.message)}G=cupMatch();const v=Math.random()<forca;G.score=f?(v?[2,1]:[1,2]):(v?[2,0]:Math.random()<.4?[1,1]:[0,1]);feitos++;cupEnd();G=null;cup();
   }
   ok(K.fim==='fora'||K.fim==='perdeu'||(K.mata.at(-1).length===2&&K.mata.at(-1).flat().includes(K.eu)),'joga a final ou o terceiro lugar');if(K.mata.at(-1).length===2){const L=lugares();ok(new Set(L).size===3,'três no pódio');ok((K.fim==='ganhou')===(L[0]===K.eu)&&(K.fim==='segundo')===(L[1]===K.eu)&&(K.fim==='terceiro')===(L[2]===K.eu),'lugar certo '+K.fim)}const t=[0,1].slice(0,cor?1:n/8).map(g=>tabela(g).map(q=>q.id));ok(K.liga.length===RR&&K.liga.every(r=>r.length===n/2),'rodadas');t.forEach((l,g)=>tabela(g).forEach(q=>ok(q.j===RR,'jogos por time')));
   const cl=t.flatMap(l=>l.slice(0,CL));ok(K.mata.length===(n===16?3:2)&&K.mata[0].length===(n===16?4:2),'mata');ok(JSON.stringify([...new Set(K.mata[0].flatMap(m=>m.slice(0,2)))].sort())===JSON.stringify([...cl].sort()),'classificados certos');

@@ -25,7 +25,7 @@
 2. Campeonato em LAN com amigos (detalhes acima).
 3. Diminuir o pacote da loja (5,8 MB em 31/12/2026) para menos de 3,8 MB, o limite do envio pelo navegador, para o Claude conseguir subir sozinho. Caminho: ligar a compactação do código Android (R8, `minifyEnabled`), com regras para o Capacitor, a `Casa` e o Play Games não quebrarem, e testar tudo de novo.
 
-## Erros para corrigir na próxima atualização
-- "O que mudou" com o celular no tema escuro: o texto de cada quadro fica branco em fundo quase branco (print do dono, 31/12/2026). `.mudou li` tem fundo claro fixo, mas herda a cor de letra do tema: dê cor fixa ao texto ou fundo escuro no tema escuro.
-- Configurações no tema escuro: o link "Política de privacidade" quase não aparece (azul-escuro sobre azul-escuro).
-- Ao testar qualquer tela nova, olhe também no tema escuro. Falta conferir assim: tabela, jogos da rodada, replays, salão e festa.
+## Correção urgente (31/12/2026, falta publicar no site e na loja, com o ok do dono)
+- Campeonato travava em "Continuar" quando o adversário era o outro time da Cozinha (sempre acontecia no todos contra todos). `cupCard` lia `nomes`, que a Cozinha não tem.
+- Tema escuro: textos do "O que mudou" e link da política de privacidade em Configurações.
+- Ainda falta olhar no tema escuro: tabela, jogos da rodada, replays, salão e festa.
