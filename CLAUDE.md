@@ -71,3 +71,4 @@
 - A loja assina o app com três chaves válidas (atual, anterior e a de nova geração): as três precisam estar em `docs/.well-known/assetlinks.json` e nas credenciais do Play Games (Google Cloud, projeto `peteleco-fc-d6dce`, nome de exibição Bugigol). Trocou a chave na Play Console? Atualize os dois lugares.
 - "Jogos da rodada" (`jogosRodada`), a pedido do dono: botão ao lado do próximo jogo, na tabela do campeonato; mostra todas as rodadas, com placar nas que já foram.
 - "O que mudou" (`NOVA`, `MUDOU`, `novidades`), a pedido do dono: aviso só no app, uma vez, na primeira abertura depois de uma atualização; jogador novo não vê. A cada versão enviada à loja, some 1 em `NOVA` e troque a lista `MUDOU`.
+- Replay e vídeos (`logo`), a pedido do dono: o nome Bugigol aparece grande, com a bola do "o" trocando, igual à tela inicial. As bolas vêm de `bolaPronta`.

@@ -225,10 +225,22 @@ const seg=(id,opts,cur)=>`<div class="seg" id="${id}">${opts.map(([v,n])=>`<butt
 const onSeg=(id,f)=>{$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;for(const x of $(id).children)x.setAttribute('aria-pressed',x===b);f(b.dataset.v);keep()}};
 /* O último "o" do título é uma bola do jogo, que troca a cada 4 segundos */
 const BOLAS={};let qualBola=Math.floor(Math.random()*8);
+function bolaPronta(id){ // retrato de cada bola, desenhado uma vez só
+  if(!BOLAS[id]){const n=document.createElement('canvas');n.dataset.b=id;n.style.cssText='position:absolute;left:-999px;width:180px;height:180px';document.body.append(n);pics([n]);BOLAS[id]=n;n.remove()}
+  return BOLAS[id];
+}
+const bolasProntas=()=>Object.keys(LAR).forEach(bolaPronta);
+function logo(c,x,y,h,t){ // o título da tela inicial dentro do replay e dos vídeos: a bola do "o" troca a cada segundo e meio
+  const l=Object.keys(LAR),n=Math.floor(t/1.5),k=Math.min(1,(t/1.5-n)*3.4),s=n?k*(2-k):1,r=h*.3;
+  c.save();c.font=`400 ${h}px "Lilita One",Figtree,sans-serif`;c.textAlign='left';c.textBaseline='alphabetic';c.lineJoin='round';c.lineWidth=h*.2;
+  const a=c.measureText('Bugig').width,b=c.measureText('l').width,m=h*.05,x0=x-(a+b+2*r+2*m)/2,bx=x0+a+m+r,by=y+h*.045-r;
+  for(const [dy,cor] of [[h*.06,'#0f2c61'],[0,'#17438f']]){c.strokeStyle=c.fillStyle=cor;c.strokeText('Bugig',x0,y+dy);c.strokeText('l',bx+r+m,y+dy);c.beginPath();c.arc(bx,by+dy,r+h*.09,0,7);c.fill()}
+  c.fillStyle='#fff';c.fillText('Bugig',x0,y);c.fillText('l',bx+r+m,y);
+  c.translate(bx,by);c.rotate((s-1)*2.4);c.scale(s,s);const q=h*.936;c.drawImage(bolaPronta(l[n%l.length]),-q/2,-q/2,q,q);c.restore();
+}
 function bolaTitulo(){
   const e=$('card').querySelector('h1 .bola');if(!e)return;const l=Object.keys(LAR),id=l[qualBola++%l.length];
-  if(!BOLAS[id]){const n=document.createElement('canvas');n.dataset.b=id;n.style.cssText='position:absolute;left:-999px;width:180px;height:180px';document.body.append(n);pics([n]);BOLAS[id]=n.toDataURL();n.remove()}
-  const m=new Image();m.alt='';m.src=BOLAS[id];e.replaceChildren(m);
+  const m=new Image();m.alt='';m.src=bolaPronta(id).toDataURL();e.replaceChildren(m);
 }
 setInterval(bolaTitulo,4000);
 function menu(){
@@ -548,10 +560,10 @@ function scene(L,fps,d,can,live){ // step(i) anda um quadro, render() desenha; c
     [0,1].forEach(t=>{const w=232,x=t?FW/2+8:FW/2-w-8;pill(x,y,w,62,'#0f2c61e6');pill(t?x+6:x+w-56,y+6,50,50,COL[t],12);c.font='400 36px '+LF;c.textAlign='center';c.fillStyle=INK[t];c.fillText(sc[t],t?x+31:x+w-31,y+33);c.font='700 26px Figtree,sans-serif';c.fillStyle='#fff';c.fillText(NAME[t],t?x+w/2+27:x+w/2-27,y+32)});
     if(party){const k=Math.min(1,party.at/.18),s=.7+.3*k*(2-k);c.save();c.translate(FW/2,930);c.scale(s,s);c.font='400 56px '+LF;const m=`${NAME[party.t]} marcou!`,w=c.measureText(m).width+60;pill(-w/2,-36,w,84,'#0003');pill(-w/2,-42,w,84,COL[party.t]);c.fillStyle=INK[party.t];c.fillText(m,0,0);c.restore()}
     else if(abre>0){abre-=sec;c.globalAlpha=Math.min(1,abre*6);c.font='400 44px '+LF;c.textAlign='center';const m=num>20?'Gol de ouro':'Rodada '+num,w=c.measureText(m).width+52;pill(FW/2-w/2,896,w,68,'#0f2c61e6');c.fillStyle='#fff';c.fillText(m,FW/2,931);c.globalAlpha=1}
-    c.font='400 44px '+LF;c.textAlign='center';c.lineWidth=10;c.strokeStyle='#17438f';c.strokeText('Bugigol',FW/2,1092);c.fillStyle='#fff';c.fillText('Bugigol',FW/2,1092);c.textAlign='left';c.textBaseline='alphabetic';
+    logo(c,FW/2,1104,92,T);c.textAlign='left';c.textBaseline='alphabetic';
   }
   // primeiro só conta os quadros, para saber o tamanho; depois desenha de verdade
-  init();let frames=0;{const it=all();while(!on(()=>it.next().done))frames++}
+  bolasProntas();init();let frames=0;{const it=all();while(!on(()=>it.next().done))frames++}
   mudo=false;T=0;init(true);const it=all();
   const step1=i=>{T=i/fps;on(()=>{const v=it.next();if(!v.done)cur=v.value})};
   const render=()=>on(()=>{
@@ -678,6 +690,7 @@ function cupEnd(){
 const PODIO=()=>['ganhou','segundo','terceiro'].includes(K?.fim)&&K.mata.at(-1).length===2||K?.fim==='ganhou',CENA=7;let palco=null;
 function lugares(){const [f,t]=K.mata.at(-1);return [venceu(f),perdeu(f),t?venceu(t):'']}
 function pintaFesta(cx,w,h,d,T,video){
+  if(video)bolasProntas();
   const o=[c,box,view,bodies,anim,party,parts,G,drag,pick],cores=[NAME,DE,COL,SIDE,EDGE,INK,LITE].map(a=>[...a]),camp=K.fim==='ganhou',L=lugares(),eu=eqDe(K.eu);
   try{
     c=cx;c.setTransform(d,0,0,d,0,0);c.lineCap=c.lineJoin='round';G={skin:[K.eu,K.eu],room:K.eu.slice(0,3),use:[null,null],aims:blank(),turn:0,round:1,score:[0,0]};anim=party=drag=pick=null;parts=[];wear(0,camp?K.eu:L[0]);
@@ -710,7 +723,7 @@ function pintaFesta(cx,w,h,d,T,video){
     papel(true);
     if(video){ // título e assinatura, só no vídeo
       const LF='"Lilita One",Figtree,sans-serif',esc=(t,y,n,col='#fff',b='#0f2c61')=>{c.font=`400 ${n}px ${LF}`;c.textAlign='center';c.lineWidth=n*.2;c.strokeStyle=b;c.strokeText(t,w/2,y);c.fillStyle=col;c.fillText(t,w/2,y)};
-      esc(camp?'Campeão da casa!':`${K.fim==='segundo'?2:3}º lugar!`,270,74,'#ffc21a');esc(eu.nome,350,54);esc('Bugigol',1092,44,'#fff','#17438f');c.textAlign='left';
+      esc(camp?'Campeão da casa!':`${K.fim==='segundo'?2:3}º lugar!`,270,74,'#ffc21a');esc(eu.nome,350,54);logo(c,FW/2,1104,92,T);c.textAlign='left';
     }
   }finally{[c,box,view,bodies,anim,party,parts,G,drag,pick]=o;[NAME,DE,COL,SIDE,EDGE,INK,LITE].forEach((a,i)=>{a[0]=cores[i][0];a[1]=cores[i][1]})}
 }
