@@ -125,7 +125,9 @@ const okTeam=t=>KINDS.every(k=>t.filter(x=>x===k).length<3);
 function randomTeam(){for(;;){const t=[0,0,0,0].map(()=>KINDS[Math.floor(Math.random()*4)]);if(okTeam(t))return t}}
 
 /* Computador: imagina jogadas, simula e fica com a melhor. Nunca vê a mira de quem joga contra ele. */
-const LEVEL=[{n:14,noise:260,pow:0,opp:1},{n:32,noise:150,pow:.4,opp:1},{n:260,noise:0,pow:.4,opp:2}];
+/* Níveis do computador. n: jogadas que imagina; noise: erro ao escolher entre elas; pow: vontade de usar poder; opp: respostas do adversário que considera;
+   erro: tremida na mira (em radianos) ; para: chance de um boneco ficar parado; fino: retoques na melhor jogada; preve: jogadas do adversário que testa para adivinhar a mais perigosa */
+const LEVEL=[{n:3,noise:500,pow:.12,opp:1,erro:.42,para:.35,fino:0,preve:0},{n:40,noise:60,pow:.4,opp:1,erro:.1,para:0,fino:0,preve:0},{n:170,noise:0,pow:.5,opp:2,erro:0,para:0,fino:70,preve:14}];
 function idea(g,t,pow){
   const R=()=>Math.random()*2-1,d=t?-1:1,ball=g.b[8],a=Array(9).fill(null),o0=t*4;
   for(let i=o0+1;i<o0+4;i++){
@@ -144,15 +146,20 @@ function idea(g,t,pow){
   return {a,use};
 }
 function botPlan(g,t,level,budget=900){
-  const L=LEVEL[level],d=t?-1:1,t0=Date.now(),foes=Array.from({length:L.opp},(_,i)=>i?idea(g,1-t,0).a:Array(9).fill(null));
-  let best=null,top=-1e9;
-  for(let n=0;n<L.n&&(n<8||Date.now()-t0<budget);n++){
-    const m=idea(g,t,L.pow);let v=(Math.random()*2-1)*L.noise;
-    for(const f of foes){
-      const s=simulate(g,m.a.map((x,i)=>x||f[i]),t?[null,m.use]:[m.use,null]),e=s.w.b[8];
-      v+=((s.g===t?900:s.g===1-t?-2000:0)+d*e.x-Math.abs(e.y-H/2)*.4+(s.w.inv[t].length-g.inv[t].length)*110)/foes.length;
-    }
-    if(v>top){top=v;best=m}
+  const L=LEVEL[level],o0=t*4,d=t?-1:1,t0=Date.now(),foes=Array.from({length:L.opp},(_,i)=>i?idea(g,1-t,0).a:Array(9).fill(null)),R=()=>Math.random()*2-1;
+  const conta=(s,t,d)=>(s.g===t?900:s.g===1-t?-2000:0)+d*s.w.b[8].x-Math.abs(s.w.b[8].y-H/2)*.4+(s.w.inv[t].length-g.inv[t].length)*110;
+  if(L.preve){ // adivinha a jogada mais perigosa do outro, sem ver a mira dele
+    let q=-1e9;for(let n=0;n<L.preve;n++){const m=idea(g,1-t,0),v=conta(simulate(g,m.a,[null,null]),1-t,-d);if(v>q){q=v;foes[1]=m.a}}
   }
+  const nota=m=>{let v=R()*L.noise;for(const f of foes)v+=conta(simulate(g,m.a.map((x,i)=>x||f[i]),t?[null,m.use]:[m.use,null]),t,d)/foes.length;return v};
+  let best=null,top=-1e9;
+  for(let n=0;n<L.n&&(n<8||Date.now()-t0<budget*.7);n++){const m=idea(g,t,L.pow),v=nota(m);if(v>top){top=v;best=m}}
+  for(let n=0;n<L.fino&&Date.now()-t0<budget;n++){ // retoca a mira de um ou dois bonecos e fica com o que melhorar
+    const m={a:best.a.slice(),use:best.use},z=n<L.fino/2?70:25;
+    for(let k=0;k<=n%2;k++){const i=o0+Math.floor(Math.random()*4),v=m.a[i]||[0,0];m.a[i]=clampAim(v[0]+R()*z,v[1]+R()*z)}
+    const v=nota(m);if(v>top){top=v;best=m}
+  }
+  if(L.erro||L.para)best={use:best.use,a:best.a.map(v=>{
+    if(!v||Math.random()<L.para)return null;const a=R()*L.erro,f=1-Math.random()*L.erro,c=Math.cos(a)*f,s=Math.sin(a)*f;return [v[0]*c-v[1]*s,v[0]*s+v[1]*c]})};
   return best;
 }
