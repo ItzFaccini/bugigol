@@ -1,8 +1,8 @@
 # Próxima atualização (só publicar quando o dono disser)
 
-## Falta desta atualização (depende do dono)
-- Play Games: criar o projeto na Play Console, pôr o número em `game_services_project_id` e refazer o formulário de segurança dos dados antes de enviar.
-- Publicar o site (`git push origin HEAD:main`) só depois de o dono testar o APK (pedido dele, 30/12/2026). As regras do Firebase já foram publicadas nesse dia. O `assetlinks.json` vai junto.
+## Versão 34 (31/12/2026)
+- Site publicado. Versão 34 e formulário de segurança dos dados enviados para revisão do Google no teste fechado, com o ok do dono. Se aprovar, sai na hora para os testadores.
+- Play Games publicado, e a tela de permissão do Google (Google Cloud) em produção. Não ponha logotipo nela: exigiria verificação.
 
 ## A fazer
 - Campeonato em LAN com amigos (pedido do dono, 30/12/2026).
