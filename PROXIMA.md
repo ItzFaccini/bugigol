@@ -18,4 +18,8 @@
 ## Ideias, esperando decisão do dono
 - Novos desafios da Coleção, pela planilha "Bugigol"; prêmio pelo 3º lugar.
 - Pedir avaliação na loja depois de uma vitória.
-- Botão de opinião, reações rápidas, desafio do dia, inglês e espanhol.
+- Botão de opinião, reações rápidas, desafio do dia.
+
+## Confirmado pelo dono em 31/12/2026 para a próxima atualização
+1. Traduções: inglês e espanhol. Todas as telas, nomes dos 32 bonecos e dos times, descrições, tutorial, avisos e política de privacidade. Abre no idioma do celular, com troca na engrenagem.
+2. Campeonato em LAN com amigos (detalhes acima).
