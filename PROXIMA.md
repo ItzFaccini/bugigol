@@ -1,7 +1,7 @@
 # Próxima atualização (só publicar quando o dono disser)
 
 ## Versão 34 (31/12/2026)
-- Site publicado. Versão 34 e formulário de segurança dos dados enviados para revisão do Google no teste fechado, com o ok do dono. Se aprovar, sai na hora para os testadores.
+- Site publicado. Versão 34 e formulário de segurança dos dados aprovados pelo Google e publicados no teste fechado às 15:11, com o ok do dono.
 - Play Games publicado, e a tela de permissão do Google (Google Cloud) em produção. Não ponha logotipo nela: exigiria verificação.
 
 ## A fazer
